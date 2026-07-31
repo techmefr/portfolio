@@ -1,0 +1,95 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import { getCollection } from 'astro:content';
+import CssGlowBorder from '../components/demos/CssGlowBorder.astro';
+
+const demos = (await getCollection('demos')).sort((a, b) => a.data.order - b.data.order);
+
+// One live component per demo slug — css-tricks/Josh-Comeau style: writeup
+// next to the real interactive thing, no external sandbox embeds.
+const DEMO_COMPONENTS: Record<string, any> = {
+	'css-glow-border': CssGlowBorder,
+};
+
+// Demos tirées de HeryJs vivent dans des apps indépendantes — une démo cassée
+// ne doit jamais faire tomber ce site. Liens à brancher une fois publiées.
+const linkedDemos = [
+	{
+		title: 'Pourquoi une recherche multi-tenant fuit en silence',
+		description:
+			'Index partagé, top-N global, élagage après coup — la démo montre où la fuite se produit.',
+		status: 'à venir',
+	},
+	{
+		title: "Où meurt une requête dans une chaîne d'autorisation",
+		description:
+			'Inspector : rejeu par couche, passé / passé-vide / échec / jamais atteint.',
+		status: 'à venir',
+	},
+];
+---
+
+<Layout
+	title="Demos — gcompi"
+	description="Explications interactives, à manipuler, pas à lire seulement."
+>
+	<Nav />
+	<main class="mx-auto max-w-2xl px-6 py-12">
+		<h1 class="reveal mb-2 font-display text-2xl font-semibold tracking-tight">Demos</h1>
+		<p class="reveal mb-10 text-sm text-[var(--color-ink)]/70" style="animation-delay:40ms">
+			Le cœur du site — pas de code à écrire, des contrôles à bouger pour voir
+			la conséquence.
+		</p>
+
+		<section class="mb-16">
+			<h2 class="mb-4 font-display text-xs font-medium tracking-widest text-[var(--color-active)] uppercase">
+				Depuis HeryJs
+			</h2>
+			<ul class="space-y-4">
+				{
+					linkedDemos.map((demo, i) => (
+						<li class="reveal octo-frame p-5" style={`animation-delay:${i * 80}ms`}>
+							<div class="flex items-start justify-between gap-4">
+								<h3 class="font-display font-medium">{demo.title}</h3>
+								<span class="shrink-0 rounded-full border border-[var(--color-line)] px-2 py-0.5 text-xs text-[var(--color-ink)]/50">
+									{demo.status}
+								</span>
+							</div>
+							<p class="mt-2 text-sm text-[var(--color-ink)]/60">{demo.description}</p>
+						</li>
+					))
+				}
+			</ul>
+		</section>
+
+		<section>
+			<h2 class="mb-4 font-display text-xs font-medium tracking-widest text-[var(--color-ink)]/40 uppercase">
+				Essais CSS/JS
+			</h2>
+			<ul class="space-y-16">
+				{
+					demos.map((demo) => {
+						const DemoComponent = DEMO_COMPONENTS[demo.id];
+						return (
+							<li>
+								<h3 class="font-display font-medium">{demo.data.title}</h3>
+								<p class="mt-1 mb-4 text-sm text-[var(--color-ink)]/60">
+									{demo.data.description}
+								</p>
+								{DemoComponent && <DemoComponent />}
+								<div class="mt-3 flex flex-wrap gap-2">
+									{demo.data.tags.map((tag: string) => (
+										<span class="rounded-full border border-[var(--color-line)] px-2 py-0.5 text-xs text-[var(--color-ink)]/50">
+											{tag}
+										</span>
+									))}
+								</div>
+							</li>
+						);
+					})
+				}
+			</ul>
+		</section>
+	</main>
+</Layout>

@@ -1,0 +1,24 @@
+---
+const links = [
+	{ href: '/', label: 'Accueil' },
+	{ href: '/blog', label: 'Blog' },
+	{ href: '/demos', label: 'Demos' },
+];
+const current = Astro.url.pathname;
+---
+
+<nav class="mx-auto flex max-w-2xl gap-6 px-6 pt-10 font-display text-sm">
+	{
+		links.map((link) => (
+			<a
+				href={link.href}
+				class:list={[
+					'text-[var(--color-ink)]/60 hover:text-[var(--color-signal)]',
+					{ 'text-[var(--color-active)]': current === link.href },
+				]}
+			>
+				{link.label}
+			</a>
+		))
+	}
+</nav>

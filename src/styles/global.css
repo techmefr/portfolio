@@ -1,1 +1,95 @@
 @import "tailwindcss";
+
+@theme {
+	--color-void: #08070b;
+	--color-ink: #f2eefb;
+	--color-signal: #c01cff;
+	--color-active: #44d62c;
+	--color-line: #2a2531;
+
+	--font-display: "Chakra Petch", sans-serif;
+	--font-mono: "Share Tech Mono", monospace;
+}
+
+:root {
+	color-scheme: dark;
+}
+
+body {
+	background: var(--color-void);
+	color: var(--color-ink);
+	font-family: var(--font-mono);
+}
+
+h1,
+h2,
+h3,
+h4 {
+	font-family: var(--font-display);
+}
+
+/* Visible keyboard focus everywhere — never suppressed. */
+:focus-visible {
+	outline: 2px solid var(--color-active);
+	outline-offset: 3px;
+}
+
+/* Signature element: octagon frame, cut corners instead of a rounded card.
+   Reads as a HUD panel — one class instead of a clip-path per component. */
+.octo-frame {
+	--octo-cut: 14px;
+	position: relative;
+	clip-path: polygon(
+		var(--octo-cut) 0,
+		calc(100% - var(--octo-cut)) 0,
+		100% var(--octo-cut),
+		100% calc(100% - var(--octo-cut)),
+		calc(100% - var(--octo-cut)) 100%,
+		var(--octo-cut) 100%,
+		0 calc(100% - var(--octo-cut)),
+		0 var(--octo-cut)
+	);
+	background: color-mix(in srgb, var(--color-ink) 4%, transparent);
+}
+
+.octo-frame::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	padding: 1px;
+	background: linear-gradient(
+		135deg,
+		var(--color-signal),
+		color-mix(in srgb, var(--color-signal) 20%, transparent)
+	);
+	clip-path: inherit;
+	-webkit-mask:
+		linear-gradient(#000 0 0) content-box,
+		linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	pointer-events: none;
+}
+
+.octo-frame:hover::before,
+.octo-frame:focus-within::before {
+	background: linear-gradient(135deg, var(--color-active), var(--color-signal));
+}
+
+/* Entrance motion — orchestrated once on load, never on every scroll tick. */
+@media (prefers-reduced-motion: no-preference) {
+	.reveal {
+		animation: reveal-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+	}
+
+	@keyframes reveal-up {
+		from {
+			opacity: 0;
+			transform: translateY(12px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+}

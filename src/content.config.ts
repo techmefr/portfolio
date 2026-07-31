@@ -10,12 +10,14 @@ const projects = defineCollection({
 		repo: z.url(),
 		stack: z.array(z.string()),
 		featured: z.boolean().default(false),
+		backend: z.boolean().default(false),
 		order: z.number().default(0),
 	}),
 });
 
-// V2: filterable component gallery (Uiverse/CodePen-style), one entry per
-// component with a variant per framework it's been ported to.
+// Personal stock, not routed on the public site (out of scope per brief —
+// genre already saturated by uiverse.io). Kept here only as a versioned
+// reference; a local, unrouted page can list them side by side later.
 const components = defineCollection({
 	loader: glob({ pattern: '**/*.md', base: './src/content/components' }),
 	schema: z.object({
@@ -28,4 +30,29 @@ const components = defineCollection({
 	}),
 });
 
-export const collections = { projects, components };
+// Live CSS/JS experiments, css-tricks/Josh-Comeau style: a short writeup next
+// to a real interactive demo (no external sandbox embeds).
+const demos = defineCollection({
+	loader: glob({ pattern: '**/*.md', base: './src/content/demos' }),
+	schema: z.object({
+		title: z.string(),
+		description: z.string(),
+		tags: z.array(z.string()).default([]),
+		order: z.number().default(0),
+	}),
+});
+
+// Blog: Markdown only, no CMS — an article is a decision worth arguing, not
+// a news post, so it doesn't need a runtime backend to be edited rarely.
+const blog = defineCollection({
+	loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+	schema: z.object({
+		title: z.string(),
+		excerpt: z.string(),
+		publishedAt: z.string(),
+		tags: z.array(z.string()).default([]),
+		draft: z.boolean().default(false),
+	}),
+});
+
+export const collections = { projects, components, demos, blog };

@@ -7,13 +7,13 @@ interface Props {
 }
 
 const {
-	title = 'techmefr — full-stack dev, UX/DX',
-	description = 'Full-stack developer portfolio: open-source SDKs, testing doctrines for AI agents, and developer tooling.',
+	title = 'gcompi — j\'ai compris',
+	description = 'Explications interactives, arbitrages d\'architecture et projets front — un site de compréhension, pas de vitrine.',
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -21,8 +21,14 @@ const {
 		<meta name="description" content={description} />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Share+Tech+Mono&display=swap"
+			rel="stylesheet"
+		/>
 	</head>
-	<body class="bg-neutral-950 text-neutral-100 antialiased">
+	<body class="antialiased">
 		<slot />
 	</body>
 </html>

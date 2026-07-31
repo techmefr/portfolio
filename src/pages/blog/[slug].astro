@@ -1,0 +1,29 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
+	return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Layout title={`${post.data.title} — gcompi`} description={post.data.excerpt}>
+	<Nav />
+	<main class="mx-auto max-w-2xl px-6 py-12">
+		<a href="/blog" class="text-sm text-[var(--color-ink)]/50 hover:text-[var(--color-signal)]"
+			>&larr; Blog</a
+		>
+		<h1 class="mt-4 mb-2 font-display text-2xl font-semibold tracking-tight">
+			{post.data.title}
+		</h1>
+		<time class="mb-8 block text-xs text-[var(--color-ink)]/40">{post.data.publishedAt}</time>
+		<div class="prose prose-invert max-w-none text-[var(--color-ink)]/90">
+			<Content />
+		</div>
+	</main>
+</Layout>

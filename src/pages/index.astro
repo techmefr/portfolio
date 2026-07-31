@@ -1,53 +1,144 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
 
-const projects = (await getCollection('projects')).sort(
+const featured = (await getCollection('projects', ({ data }) => data.featured)).sort(
 	(a, b) => a.data.order - b.data.order,
 );
+const backend = (await getCollection('projects', ({ data }) => data.backend)).sort(
+	(a, b) => a.data.order - b.data.order,
+);
+const publishedPosts = (
+	await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft)
+).sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt));
+const latestPosts = publishedPosts.slice(0, 2);
+
+// Le vrai travail sur un projet backend est souvent dans les arbitrages
+// racontés au blog, pas dans une description d'une ligne — relier les deux.
+function postsFor(projectTitle: string) {
+	const tag = projectTitle.toLowerCase();
+	return publishedPosts.filter((post) => post.data.tags.includes(tag));
+}
+const featuredNames = new Set(
+	[...featured, ...backend].map((p) => p.data.repo.split('/').pop()?.toLowerCase()),
+);
+
+// Curation, not automation: la liste GitHub reste utile pour ne rien oublier,
+// mais certains dépôts ne sont pas des "projets" à montrer (outillage de test,
+// scaffolding, essais jetables) — les exclure ici, à la main, un par un.
+const EXCLUDED_FROM_LIST = new Set([
+	'test-casebook-back-php',
+	'test-casebook-back-js',
+	'worktree-manager',
+]);
+
+interface GhRepo {
+	name: string;
+	description: string | null;
+	html_url: string;
+	language: string | null;
+	fork: boolean;
+	archived: boolean;
+}
+
+let others: GhRepo[] = [];
+try {
+	const res = await fetch(
+		'https://api.github.com/users/techmefr/repos?sort=updated&per_page=100',
+	);
+	if (res.ok) {
+		const repos: GhRepo[] = await res.json();
+		others = repos.filter(
+			(r) =>
+				!r.fork &&
+				!r.archived &&
+				r.name.toLowerCase() !== 'techmefr' &&
+				!featuredNames.has(r.name.toLowerCase()) &&
+				!EXCLUDED_FROM_LIST.has(r.name.toLowerCase()),
+		);
+	}
+} catch {
+	// Build-time-only fetch — an offline build just skips the auto-generated list.
+}
 ---
 
 <Layout>
-	<main class="mx-auto max-w-3xl px-6 py-20">
-		<header class="mb-16">
-			<h1 class="text-3xl font-semibold tracking-tight">techmefr</h1>
-			<p class="mt-3 text-neutral-400">
-				Full-stack developer, into UX/DX. Vue/Nuxt, React, Svelte, Astro,
-				Laravel, Node — building test methodologies for AI agents and
-				developer tooling. 18 years in sales/events before that.
+	<Nav />
+	<main class="mx-auto max-w-2xl px-6 py-12">
+		<header class="reveal mb-16">
+			<h1 class="font-display text-3xl font-semibold tracking-tight">
+				gcompi<span class="text-[var(--color-signal)]">.</span>
+			</h1>
+			<p class="mt-3 text-[var(--color-ink)]/70">
+				J'ai compris — et j'explique. Arbitrages d'architecture argumentés,
+				démos manipulables, et des outils open-source utilisés au-delà de mon
+				propre travail — pas une vitrine, un partage.
 			</p>
 			<div class="mt-4 flex gap-4 text-sm">
 				<a
 					href="https://github.com/techmefr"
-					class="text-neutral-400 underline decoration-neutral-700 underline-offset-4 hover:text-neutral-100"
+					class="text-[var(--color-ink)]/60 underline decoration-[var(--color-line)] underline-offset-4 hover:text-[var(--color-signal)]"
 					>GitHub</a
 				>
 				<a
 					href="https://linkedin.com/in/gaetancompigni"
-					class="text-neutral-400 underline decoration-neutral-700 underline-offset-4 hover:text-neutral-100"
+					class="text-[var(--color-ink)]/60 underline decoration-[var(--color-line)] underline-offset-4 hover:text-[var(--color-signal)]"
 					>LinkedIn</a
 				>
 			</div>
 		</header>
 
-		<section>
-			<h2 class="mb-6 text-sm font-medium uppercase tracking-wide text-neutral-500">
-				Projects
+		{
+			latestPosts.length > 0 && (
+				<section class="mb-16">
+					<div class="mb-4 flex items-baseline justify-between">
+						<h2 class="font-display text-xs font-medium tracking-widest text-[var(--color-active)] uppercase">
+							Derniers articles
+						</h2>
+						<a
+							href="/blog"
+							class="text-xs text-[var(--color-ink)]/50 hover:text-[var(--color-signal)]"
+						>
+							Tout le blog →
+						</a>
+					</div>
+					<ul class="space-y-4">
+						{latestPosts.map((post, i) => (
+							<li class="reveal octo-frame p-5" style={`animation-delay:${i * 80}ms`}>
+								<a href={`/blog/${post.id}`} class="group block">
+									<h3 class="font-display font-medium group-hover:text-[var(--color-signal)]">
+										{post.data.title}
+									</h3>
+									<p class="mt-2 text-sm text-[var(--color-ink)]/65">
+										{post.data.excerpt}
+									</p>
+								</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			)
+		}
+
+		<section class="mb-16">
+			<h2 class="mb-6 font-display text-xs font-medium tracking-widest text-[var(--color-active)] uppercase">
+				Projets — utilisés au-delà de mon travail
 			</h2>
 			<ul class="space-y-8">
 				{
-					projects.map((project) => (
-						<li>
+					featured.map((project, i) => (
+						<li class="reveal octo-frame p-5" style={`animation-delay:${i * 80}ms`}>
 							<a href={project.data.repo} class="group block">
-								<h3 class="text-lg font-medium group-hover:underline">
+								<h3 class="font-display text-lg font-medium group-hover:text-[var(--color-signal)]">
 									{project.data.title}
 								</h3>
-								<p class="mt-1 text-sm text-neutral-400">
+								<p class="mt-2 text-sm text-[var(--color-ink)]/70">
 									{project.data.description}
 								</p>
-								<div class="mt-2 flex flex-wrap gap-2">
+								<div class="mt-3 flex flex-wrap gap-2">
 									{project.data.stack.map((tech: string) => (
-										<span class="rounded-full border border-neutral-800 px-2 py-0.5 text-xs text-neutral-400">
+										<span class="rounded-full border border-[var(--color-line)] px-2 py-0.5 text-xs text-[var(--color-ink)]/60">
 											{tech}
 										</span>
 									))}
@@ -58,5 +149,85 @@ const projects = (await getCollection('projects')).sort(
 				}
 			</ul>
 		</section>
+
+		{
+			backend.length > 0 && (
+				<section class="mb-16">
+					<h2 class="mb-6 font-display text-xs font-medium tracking-widest text-[var(--color-active)] uppercase">
+						Backend
+					</h2>
+					<ul class="space-y-8">
+						{backend.map((project, i) => {
+							const related = postsFor(project.data.title);
+							return (
+								<li class="reveal octo-frame p-5" style={`animation-delay:${i * 80}ms`}>
+									<a href={project.data.repo} class="group block">
+										<h3 class="font-display text-lg font-medium group-hover:text-[var(--color-signal)]">
+											{project.data.title}
+										</h3>
+										<p class="mt-2 text-sm text-[var(--color-ink)]/70">
+											{project.data.description}
+										</p>
+										<div class="mt-3 flex flex-wrap gap-2">
+											{project.data.stack.map((tech: string) => (
+												<span class="rounded-full border border-[var(--color-line)] px-2 py-0.5 text-xs text-[var(--color-ink)]/60">
+													{tech}
+												</span>
+											))}
+										</div>
+									</a>
+									{related.length > 0 && (
+										<div class="mt-4 border-t border-[var(--color-line)] pt-4">
+											<p class="mb-2 text-xs text-[var(--color-ink)]/40 uppercase tracking-widest">
+												Les arbitrages, racontés
+											</p>
+											<ul class="space-y-1">
+												{related.map((post) => (
+													<li>
+														<a
+															href={`/blog/${post.id}`}
+															class="text-sm text-[var(--color-ink)]/70 underline decoration-[var(--color-line)] underline-offset-4 hover:text-[var(--color-signal)]"
+														>
+															{post.data.title}
+														</a>
+													</li>
+												))}
+											</ul>
+										</div>
+									)}
+								</li>
+							);
+						})}
+					</ul>
+				</section>
+			)
+		}
+
+		{
+			others.length > 0 && (
+				<section>
+					<h2 class="mb-4 font-display text-xs font-medium tracking-widest text-[var(--color-ink)]/40 uppercase">
+						Autres dépôts publics
+					</h2>
+					<ul class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+						{others.map((repo) => (
+							<li>
+								<a
+									href={repo.html_url}
+									class="block rounded border border-[var(--color-line)] p-3 text-sm hover:border-[var(--color-signal)]"
+								>
+									<span class="font-display font-medium">{repo.name}</span>
+									{repo.description && (
+										<p class="mt-1 text-xs text-[var(--color-ink)]/50">
+											{repo.description}
+										</p>
+									)}
+								</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			)
+		}
 	</main>
 </Layout>

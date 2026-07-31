@@ -1,6 +1,6 @@
 ---
 title: test-casebook
-description: An exhaustive testing doctrine for AI coding agents — plan every case from the source first, weight the persona matrix on refused cases, gate every block behind an independent review, enforce a real coverage floor. Ported across frontend, Node/TS and PHP backends, validated on 18 frameworks.
+description: La couverture de lignes se joue facilement — un projet à 93% peut tomber à 34% de mutation score. La doctrine ne mesure donc jamais le volume de tests, elle gate chaque bloc derrière une review indépendante et un vrai plancher de mutation. Portée sur frontend, Node/TS et PHP, validée sur 18 frameworks.
 repo: https://github.com/techmefr/test-casebook
 stack: ["TypeScript", "PHP", "Node.js", "Vitest", "PHPUnit"]
 featured: true
