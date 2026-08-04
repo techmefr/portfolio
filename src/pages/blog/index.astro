@@ -11,25 +11,37 @@ const posts = (await getCollection('blog', ({ data }) => import.meta.env.DEV || 
 <Layout title="Blog — gcompi" description="Des arbitrages argumentés, pas de l'actualité.">
 	<Nav />
 	<main class="mx-auto max-w-2xl px-6 py-12">
-		<h1 class="mb-2 font-display text-2xl font-semibold tracking-tight">Blog</h1>
-		<p class="mb-10 text-sm text-[var(--color-ink)]/60">
-			Un article, une décision qui a demandé un vrai arbitrage — pas de la veille.
-		</p>
+		<header class="reveal mb-12 border-b-4 border-double border-[var(--color-ink)]/30 pb-6 text-center">
+			<p class="mb-2 font-display text-xs tracking-[0.3em] text-[var(--color-accent)] uppercase">
+				gcompi — édition du web
+			</p>
+			<h1 class="font-headline text-3xl tracking-tight sm:text-4xl">
+				J'ai compris, vous aussi
+			</h1>
+			<p class="mt-3 font-serif text-sm text-[var(--color-ink)]/60 italic">
+				Un article, une décision qui a demandé un vrai arbitrage — pas de la veille.
+			</p>
+		</header>
 		{
 			posts.length === 0 ? (
 				<p class="text-sm text-[var(--color-ink)]/50">Rien pour l'instant.</p>
 			) : (
-				<ul class="space-y-8">
+				<ul class="divide-y divide-[var(--color-ink)]/15">
 					{posts.map((post, i) => (
-						<li class="reveal octo-frame p-5" style={`animation-delay:${i * 60}ms`}>
+						<li class="reveal py-8 first:pt-0" style={`animation-delay:${i * 60}ms`}>
 							<a href={`/blog/${post.id}`} class="group block">
-								<h2 class="font-display text-lg font-medium group-hover:text-[var(--color-signal)]">
-									{post.data.title}
-								</h2>
-								<p class="mt-2 text-sm text-[var(--color-ink)]/65">{post.data.excerpt}</p>
-								<time class="mt-3 block text-xs text-[var(--color-ink)]/40">
+								<time class="font-mono text-xs tracking-widest text-[var(--color-ink)]/40 uppercase">
 									{post.data.publishedAt}
 								</time>
+								<h2 class="mt-2 font-headline text-xl leading-tight group-hover:text-[var(--color-accent)]">
+									{post.data.title}
+								</h2>
+								<p class="mt-3 font-serif text-[var(--color-ink)]/70">
+									{post.data.excerpt}
+								</p>
+								<span class="mark-underline mt-3 inline-block font-display text-xs tracking-widest text-[var(--color-ink)]/50 uppercase">
+									Lire →
+								</span>
 							</a>
 						</li>
 					))}

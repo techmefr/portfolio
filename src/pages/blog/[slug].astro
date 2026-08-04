@@ -15,14 +15,20 @@ const { Content } = await render(post);
 <Layout title={`${post.data.title} — gcompi`} description={post.data.excerpt}>
 	<Nav />
 	<main class="mx-auto max-w-2xl px-6 py-12">
-		<a href="/blog" class="text-sm text-[var(--color-ink)]/50 hover:text-[var(--color-signal)]"
+		<a
+			href="/blog"
+			class="mark-underline font-display text-xs tracking-widest text-[var(--color-ink)]/50 uppercase hover:text-[var(--color-accent)]"
 			>&larr; Blog</a
 		>
-		<h1 class="mt-4 mb-2 font-display text-2xl font-semibold tracking-tight">
-			{post.data.title}
-		</h1>
-		<time class="mb-8 block text-xs text-[var(--color-ink)]/40">{post.data.publishedAt}</time>
-		<div class="prose prose-invert max-w-none text-[var(--color-ink)]/90">
+		<header class="mt-6 mb-8 border-b-4 border-double border-[var(--color-ink)]/30 pb-6">
+			<time class="font-mono text-xs tracking-widest text-[var(--color-ink)]/40 uppercase">
+				{post.data.publishedAt}
+			</time>
+			<h1 class="mt-2 font-headline text-3xl leading-tight tracking-tight">
+				{post.data.title}
+			</h1>
+		</header>
+		<div class="prose prose-invert max-w-none font-serif text-[var(--color-ink)]/85">
 			<Content />
 		</div>
 	</main>

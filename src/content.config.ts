@@ -55,4 +55,21 @@ const blog = defineCollection({
 	}),
 });
 
-export const collections = { projects, components, demos, blog };
+// Log: fréquent, court — évolutions de projets et veille commentée. Séparé du
+// blog exprès : /blog reste 100% profond (Comeau), /log absorbe le rythme
+// Korben sans diluer le positionnement du blog.
+const log = defineCollection({
+	loader: glob({ pattern: '**/*.md', base: './src/content/log' }),
+	schema: z.object({
+		title: z.string(),
+		publishedAt: z.string(),
+		type: z.enum(['projet', 'veille']),
+		// 'veille' posts are a weekly digest à la Codrops Collective — plusieurs
+		// liens commentés dans un seul post. 'projet' posts utilisent le corps
+		// Markdown à la place (une seule mise à jour, pas une liste).
+		links: z.array(z.object({ url: z.url(), comment: z.string() })).optional(),
+		draft: z.boolean().default(false),
+	}),
+});
+
+export const collections = { projects, components, demos, blog, log };

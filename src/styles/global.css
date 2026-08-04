@@ -1,14 +1,22 @@
 @import "tailwindcss";
 
+/* Thème repris tel quel du repo HeryJs (docs/src/styles/custom.css) : même
+   fond, même accent unique, même aurora+grain, même sous-lignement organique,
+   même carte à blob de coin. Un seul design system entre les deux projets. */
 @theme {
-	--color-void: #08070b;
-	--color-ink: #f2eefb;
-	--color-signal: #c01cff;
-	--color-active: #44d62c;
-	--color-line: #2a2531;
+	--color-void: #14150f;
+	--color-ink: #eef1ee;
+	--color-accent: #00e05e;
+	--color-accent-high: #b6ffd8;
+	--color-line: #34372f;
 
-	--font-display: "Chakra Petch", sans-serif;
-	--font-mono: "Share Tech Mono", monospace;
+	--font-display: "Familjen Grotesk", sans-serif;
+	--font-headline: "Familjen Grotesk", sans-serif;
+	--font-mono: "JetBrains Mono", monospace;
+	--font-serif: "PT Serif", serif;
+
+	--aurora-a: #1fbf6f;
+	--aurora-b: #2fa7b0;
 }
 
 :root {
@@ -16,7 +24,8 @@
 }
 
 body {
-	background: var(--color-void);
+	position: relative;
+	background-color: var(--color-void);
 	color: var(--color-ink);
 	font-family: var(--font-mono);
 }
@@ -26,54 +35,128 @@ h2,
 h3,
 h4 {
 	font-family: var(--font-display);
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+/* Aurora + grain, identiques au thème HeryJs : quelques taches de couleur
+   floues qui dérivent lentement derrière tout le site, plus un grain animé
+   par-dessus — jamais confinées à un bandeau hero. */
+body::before,
+body::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+}
+
+body::before {
+	background-color: var(--color-void);
+	background-image:
+		radial-gradient(38rem 30rem at 8% 0%, var(--aurora-a), transparent 60%),
+		radial-gradient(34rem 28rem at 92% 18%, var(--aurora-b), transparent 62%),
+		radial-gradient(30rem 26rem at 15% 92%, var(--aurora-b), transparent 65%);
+	opacity: 0.28;
+	filter: blur(60px) saturate(115%);
+}
+
+body::after {
+	opacity: 0.05;
+	mix-blend-mode: overlay;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	background-size: 180px 180px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	body::before {
+		animation: aurora-drift 50s ease-in-out infinite alternate;
+	}
+
+	@keyframes aurora-drift {
+		from {
+			transform: translate3d(0, 0, 0) scale(1);
+		}
+		to {
+			transform: translate3d(-2%, 2%, 0) scale(1.06);
+		}
+	}
 }
 
 /* Visible keyboard focus everywhere — never suppressed. */
 :focus-visible {
-	outline: 2px solid var(--color-active);
+	outline: 2px solid var(--color-accent);
 	outline-offset: 3px;
 }
 
-/* Signature element: octagon frame, cut corners instead of a rounded card.
-   Reads as a HUD panel — one class instead of a clip-path per component. */
-.octo-frame {
-	--octo-cut: 14px;
+/* Sous-lignement organique, dessiné à la main plutôt qu'une barre CSS
+   propre — repris tel quel du thème HeryJs (masque SVG en squiggle). */
+.mark-underline {
 	position: relative;
-	clip-path: polygon(
-		var(--octo-cut) 0,
-		calc(100% - var(--octo-cut)) 0,
-		100% var(--octo-cut),
-		100% calc(100% - var(--octo-cut)),
-		calc(100% - var(--octo-cut)) 100%,
-		var(--octo-cut) 100%,
-		0 calc(100% - var(--octo-cut)),
-		0 var(--octo-cut)
-	);
+	text-decoration: none;
+}
+
+.mark-underline::after {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset-inline: -0.1em;
+	inset-block-end: 0;
+	height: 0.5em;
+	background-color: var(--color-accent);
+	opacity: 0.45;
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 4.5 Q3 1 6 4.5 T12 4.5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 4.5 Q3 1 6 4.5 T12 4.5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+	-webkit-mask-repeat: repeat-x;
+	mask-repeat: repeat-x;
+	-webkit-mask-size: 12px 100%;
+	mask-size: 12px 100%;
+	transition: opacity 0.15s ease, height 0.15s ease;
+	pointer-events: none;
+}
+
+.mark-underline:hover::after,
+.mark-underline:focus-visible::after {
+	opacity: 0.8;
+	height: 0.6em;
+}
+
+/* Signature element: carte terminal — bordure épaisse arrondie, un blob de
+   couleur flouté dans le coin (repris du .card HeryJs), plus une barre de
+   "traffic lights" façon fenêtre de terminal. */
+.octo-frame {
+	position: relative;
+	overflow: hidden;
+	border: 2px solid var(--color-line);
+	border-radius: 0.75rem;
 	background: color-mix(in srgb, var(--color-ink) 4%, transparent);
+	padding-block-start: 2rem !important;
 }
 
 .octo-frame::before {
 	content: "";
 	position: absolute;
-	inset: 0;
-	padding: 1px;
-	background: linear-gradient(
-		135deg,
-		var(--color-signal),
-		color-mix(in srgb, var(--color-signal) 20%, transparent)
-	);
-	clip-path: inherit;
-	-webkit-mask:
-		linear-gradient(#000 0 0) content-box,
-		linear-gradient(#000 0 0);
-	-webkit-mask-composite: xor;
-	mask-composite: exclude;
-	pointer-events: none;
+	top: 0.9rem;
+	left: 1.1rem;
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: #ff5f56;
+	box-shadow: 17px 0 0 #ffbd2e, 34px 0 0 var(--color-accent);
 }
 
-.octo-frame:hover::before,
-.octo-frame:focus-within::before {
-	background: linear-gradient(135deg, var(--color-active), var(--color-signal));
+.octo-frame::after {
+	content: "";
+	position: absolute;
+	top: -3rem;
+	inset-inline-end: -3rem;
+	width: 8rem;
+	height: 8rem;
+	background: var(--color-accent);
+	opacity: 0.12;
+	border-radius: 61% 39% 44% 56% / 51% 44% 56% 49%;
+	filter: blur(6px);
+	pointer-events: none;
 }
 
 /* Entrance motion — orchestrated once on load, never on every scroll tick. */

@@ -68,7 +68,7 @@ try {
 	<main class="mx-auto max-w-2xl px-6 py-12">
 		<header class="reveal mb-16">
 			<h1 class="font-display text-3xl font-semibold tracking-tight">
-				gcompi<span class="text-[var(--color-signal)]">.</span>
+				gcompi<span class="text-[var(--color-accent)]">.</span>
 			</h1>
 			<p class="mt-3 text-[var(--color-ink)]/70">
 				J'ai compris — et j'explique. Arbitrages d'architecture argumentés,
@@ -78,12 +78,12 @@ try {
 			<div class="mt-4 flex gap-4 text-sm">
 				<a
 					href="https://github.com/techmefr"
-					class="text-[var(--color-ink)]/60 underline decoration-[var(--color-line)] underline-offset-4 hover:text-[var(--color-signal)]"
+					class="text-[var(--color-ink)]/60 underline decoration-[var(--color-line)] underline-offset-4 hover:text-[var(--color-accent)]"
 					>GitHub</a
 				>
 				<a
 					href="https://linkedin.com/in/gaetancompigni"
-					class="text-[var(--color-ink)]/60 underline decoration-[var(--color-line)] underline-offset-4 hover:text-[var(--color-signal)]"
+					class="text-[var(--color-ink)]/60 underline decoration-[var(--color-line)] underline-offset-4 hover:text-[var(--color-accent)]"
 					>LinkedIn</a
 				>
 			</div>
@@ -93,12 +93,12 @@ try {
 			latestPosts.length > 0 && (
 				<section class="mb-16">
 					<div class="mb-4 flex items-baseline justify-between">
-						<h2 class="font-display text-xs font-medium tracking-widest text-[var(--color-active)] uppercase">
+						<h2 class="font-display text-xs font-medium tracking-widest text-[var(--color-accent)] uppercase">
 							Derniers articles
 						</h2>
 						<a
 							href="/blog"
-							class="text-xs text-[var(--color-ink)]/50 hover:text-[var(--color-signal)]"
+							class="text-xs text-[var(--color-ink)]/50 hover:text-[var(--color-accent)]"
 						>
 							Tout le blog →
 						</a>
@@ -107,7 +107,7 @@ try {
 						{latestPosts.map((post, i) => (
 							<li class="reveal octo-frame p-5" style={`animation-delay:${i * 80}ms`}>
 								<a href={`/blog/${post.id}`} class="group block">
-									<h3 class="font-display font-medium group-hover:text-[var(--color-signal)]">
+									<h3 class="font-display font-medium group-hover:text-[var(--color-accent)]">
 										{post.data.title}
 									</h3>
 									<p class="mt-2 text-sm text-[var(--color-ink)]/65">
@@ -122,7 +122,7 @@ try {
 		}
 
 		<section class="mb-16">
-			<h2 class="mb-6 font-display text-xs font-medium tracking-widest text-[var(--color-active)] uppercase">
+			<h2 class="mb-6 font-display text-xs font-medium tracking-widest text-[var(--color-accent)] uppercase">
 				Projets — utilisés au-delà de mon travail
 			</h2>
 			<ul class="space-y-8">
@@ -130,7 +130,7 @@ try {
 					featured.map((project, i) => (
 						<li class="reveal octo-frame p-5" style={`animation-delay:${i * 80}ms`}>
 							<a href={project.data.repo} class="group block">
-								<h3 class="font-display text-lg font-medium group-hover:text-[var(--color-signal)]">
+								<h3 class="font-display text-lg font-medium group-hover:text-[var(--color-accent)]">
 									{project.data.title}
 								</h3>
 								<p class="mt-2 text-sm text-[var(--color-ink)]/70">
@@ -153,7 +153,7 @@ try {
 		{
 			backend.length > 0 && (
 				<section class="mb-16">
-					<h2 class="mb-6 font-display text-xs font-medium tracking-widest text-[var(--color-active)] uppercase">
+					<h2 class="mb-6 font-display text-xs font-medium tracking-widest text-[var(--color-accent)] uppercase">
 						Backend
 					</h2>
 					<ul class="space-y-8">
@@ -162,7 +162,7 @@ try {
 							return (
 								<li class="reveal octo-frame p-5" style={`animation-delay:${i * 80}ms`}>
 									<a href={project.data.repo} class="group block">
-										<h3 class="font-display text-lg font-medium group-hover:text-[var(--color-signal)]">
+										<h3 class="font-display text-lg font-medium group-hover:text-[var(--color-accent)]">
 											{project.data.title}
 										</h3>
 										<p class="mt-2 text-sm text-[var(--color-ink)]/70">
@@ -186,7 +186,7 @@ try {
 													<li>
 														<a
 															href={`/blog/${post.id}`}
-															class="text-sm text-[var(--color-ink)]/70 underline decoration-[var(--color-line)] underline-offset-4 hover:text-[var(--color-signal)]"
+															class="text-sm text-[var(--color-ink)]/70 underline decoration-[var(--color-line)] underline-offset-4 hover:text-[var(--color-accent)]"
 														>
 															{post.data.title}
 														</a>
@@ -214,7 +214,7 @@ try {
 							<li>
 								<a
 									href={repo.html_url}
-									class="block rounded border border-[var(--color-line)] p-3 text-sm hover:border-[var(--color-signal)]"
+									class="block rounded border border-[var(--color-line)] p-3 text-sm hover:border-[var(--color-accent)]"
 								>
 									<span class="font-display font-medium">{repo.name}</span>
 									{repo.description && (

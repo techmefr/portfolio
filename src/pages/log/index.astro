@@ -1,0 +1,70 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import { getCollection, render } from 'astro:content';
+
+const entries = (
+	await getCollection('log', ({ data }) => import.meta.env.DEV || !data.draft)
+).sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt));
+
+const rendered = await Promise.all(
+	entries.map(async (entry) => ({ entry, Content: (await render(entry)).Content })),
+);
+
+const TYPE_LABEL: Record<string, string> = { projet: 'Projet', veille: 'Veille' };
+---
+
+<Layout
+	title="Log — gcompi"
+	description="Évolutions de projets et veille commentée, au fil de l'eau."
+>
+	<Nav />
+	<main class="mx-auto max-w-2xl px-6 py-12">
+		<h1 class="mb-2 font-display text-2xl font-semibold tracking-tight">Log</h1>
+		<p class="mb-10 text-sm text-[var(--color-ink)]/60">
+			Court et fréquent — l'évolution de mes projets, et ce que je repère en
+			veille. Pour du profond et argumenté, c'est <a
+				href="/blog"
+				class="mark-underline"
+			>le blog</a>.
+		</p>
+		{
+			rendered.length === 0 ? (
+				<p class="text-sm text-[var(--color-ink)]/50">Rien pour l'instant.</p>
+			) : (
+				<ul class="space-y-6">
+					{rendered.map(({ entry, Content }, i) => (
+						<li class="reveal octo-frame p-5" style={`animation-delay:${i * 50}ms`}>
+							<div class="mb-2 flex items-center justify-between text-xs">
+								<span class="rounded-full border border-[var(--color-line)] px-2 py-0.5 text-[var(--color-accent)] uppercase tracking-widest">
+									{TYPE_LABEL[entry.data.type]}
+								</span>
+								<time class="text-[var(--color-ink)]/40">{entry.data.publishedAt}</time>
+							</div>
+							<h2 class="font-display font-medium">{entry.data.title}</h2>
+							{entry.data.type === 'veille' && entry.data.links ? (
+								<ul class="mt-3 space-y-3">
+									{entry.data.links.map((link) => (
+										<li>
+											<a
+												href={link.url}
+												class="mark-underline text-sm font-medium text-[var(--color-ink)]/85"
+											>
+												{link.url.replace(/^https?:\/\//, '')}
+											</a>
+											<p class="mt-1 text-sm text-[var(--color-ink)]/60">{link.comment}</p>
+										</li>
+									))}
+								</ul>
+							) : (
+								<div class="prose prose-invert prose-sm mt-2 max-w-none text-[var(--color-ink)]/70">
+									<Content />
+								</div>
+							)}
+						</li>
+					))}
+				</ul>
+			)
+		}
+	</main>
+</Layout>

@@ -2,6 +2,7 @@
 const links = [
 	{ href: '/', label: 'Accueil' },
 	{ href: '/blog', label: 'Blog' },
+	{ href: '/log', label: 'Log' },
 	{ href: '/demos', label: 'Demos' },
 ];
 const current = Astro.url.pathname;
@@ -13,8 +14,8 @@ const current = Astro.url.pathname;
 			<a
 				href={link.href}
 				class:list={[
-					'text-[var(--color-ink)]/60 hover:text-[var(--color-signal)]',
-					{ 'text-[var(--color-active)]': current === link.href },
+					'mark-underline pb-0.5 text-[var(--color-ink)]/60 hover:text-[var(--color-accent)]',
+					{ 'text-[var(--color-accent)]': current === link.href },
 				]}
 			>
 				{link.label}
