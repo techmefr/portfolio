@@ -1,6 +1,6 @@
 # Gcompi — Design system & experience specification
 
-Version: 1.0 · 2026-12-02
+Version: 1.1 · 2026-12-02
 Status: approved direction; proposed implementation tokens and budgets to validate in the showcase.
 
 > Explorer, expérimenter et approfondir,
@@ -23,6 +23,8 @@ Voice: curious, precise, pragmatic, approachable, occasionally playful. Explain 
 | [Oxide Computer](https://oxide.computer/) | Primary editorial art direction, generous whitespace, typography, technical illustrations | Copying brand assets or layouts verbatim |
 | [Loudcloth / 8b](https://8b.com/demos/clothing-brand.html) | Section-by-section composition, changes in scale, layers, rhythm, scroll choreography | Mandatory JS effects or homogeneous cards |
 | [shadcn charts](https://www.shadcn.io/charts) | ASCII header imagery, technical editorial presentation | Treating the site as an analytics dashboard |
+| [Nothing](https://nothing.tech/) | Primary graphic language: dot matrices, restrained monochrome graphics, technical numerals and pictograms | Copying brand assets, product UI or distinctive wordmarks; sacrificing legibility |
+| [Dots Engine](https://dotsengine.dev/) | Research reference for dot-based graphic rendering | Assuming its API, license, performance or framework support before review |
 | [HUD Vue](https://seantheme.com/hud-vue/ui/buttons) | Cut corners, open frames, technical controls, borders | Dense military/game HUD or neon everywhere |
 | [8b Architect Homes](https://8b.com/demos/architect-homes.html) | Shapes 01 and 04, elements extending beyond frame 03 | Arbitrary decorative clipping |
 | [Fera UI](https://feralui.dev/gradients) | Restrained gradients and surface treatments | Generic rainbow gradients |
@@ -31,11 +33,12 @@ Voice: curious, precise, pragmatic, approachable, occasionally playful. Explain 
 
 These are inspiration references, not verified inventories of their current implementations. Review the actual pages and motion before reproducing a pattern. Use original assets or appropriately licensed assets.
 
-Principle: Oxide for visual restraint, Loudcloth for composition, HUD for geometry, shadcn for interaction foundations, ASCII for illustration, CSS for motion, Anime.js for exceptional choreography, Astro for delivery.
+Principle: Oxide for visual restraint, Loudcloth for composition, HUD for geometry, shadcn for interaction foundations, Nothing-inspired dot matrices for graphics, ASCII and dithering for complementary illustration treatments, CSS for motion, Anime.js for exceptional choreography, Astro for delivery.
 
 ## 3. Experience principles
 
 - Editorial first, interface second. A page is a composition, not a collection of identical boxes.
+- Graphic identity: dot-matrix rendering is the preferred signature for charts, statistics, diagrams, pictograms and suitable illustrations, not just photographic effects. Preserve accurate data encoding and editorial readability; see sections 17–19.
 - Functional ornament: annotations, rulers, section indexes and borders must communicate hierarchy or context.
 - Prefer readable, spacious surfaces to excessive effects; documentation may be denser than magazine pages.
 - Make the content navigable without JavaScript; interactive enhancements are optional.
@@ -140,6 +143,21 @@ Use sentence case for text; uppercase reserved for short technical labels. Readi
 - Border widths 1px default, 2px focus/emphasis. Shadows subtle; no glassmorphism by default. Overlap must preserve reading and focus.
 - Layer scale: base 0, decorative 1, sticky section 10, header 30, popover 40, modal 50, toast 60. Local stacking contexts where required.
 
+### Graphic tokens (proposed)
+
+| Token | Default | Purpose |
+|---|---|---|
+| `--dot-pitch` | 6px | Default matrix cell spacing |
+| `--dot-radius` | 1.5px | Default dot radius |
+| `--dot-pitch-compact` | 4px | Compact graphics |
+| `--dot-pitch-display` | 10px | Large editorial graphics |
+| `--dot-idle-opacity` | 0.12 | Optional decorative inactive cells only |
+| `--dot-ink` | current section accent | Active marks |
+| `--dot-muted-ink` | semantic muted foreground | Secondary marks |
+| `--dot-surface` | semantic surface | Graphic canvas |
+
+These are initial optical defaults, not fixed resolutions or tested accessibility values. Data marks must remain distinguishable independently of decorative idle dots. Use responsive viewBox coordinates or CSS units as appropriate. Maintain spacing/radius relationships across scales and themes. Doto (https://fonts.google.com/specimen/Doto) is a candidate for large technical counters only; evaluate font availability, license, weight and legibility before adoption. Keep editorial and monospace fonts for general content.
+
 ## 6. Shapes and graphic primitives
 
 Build reusable CSS/SVG primitives: rectangle, single cut, double cut, notch, stepped corner, open frame, HUD corner brackets, dotted frame, annotated frame, folder tab, ruler, blueprint grid, section index, technical connector, technical figure. Provide size, orientation and accent variants. Prefer pseudo-elements and SVG strokes for clipped borders; avoid clipping keyboard focus rings or interactive content. Decorative primitives are aria-hidden and pointer-events none. External annotations must remain readable and reflow inside the layout on narrow screens.
@@ -151,6 +169,8 @@ Texture library: ASCII, dithering, halftone dots, grain, blueprint grid, linewor
 Support original ASCII landscapes, abstract geometry, photographs, static 3D renders, technical diagrams and screenshots. Header illustrations vary per section and reflect its subject. Avoid repeating a single illustration everywhere.
 
 Photo pattern: static duotone/dithered/ASCII rendition, transition to original color on hover and focus where meaningful; touch users can access the original without hover. Generate expensive ASCII/dither variants at build time whenever possible; use CSS opacity/masks to transition between layers. Do not claim CSS filters alone convert arbitrary images into true ASCII. Keep essential screenshots legible from the start. Technical diagrams need text alternatives; captions may use FIG. 01, references and callouts. Use responsive image sources, explicit dimensions, optimized formats; lazy-load below-fold media. 3D is optional and static by default; live 3D loads on demand and has a fallback.
+
+The default graphic vocabulary now includes Nothing-inspired dot matrices alongside ASCII, dithering and duotone. Use a single dominant rendering treatment per figure rather than applying every effect simultaneously. See sections 17–19 for graphic grammar, quantitative accuracy and the optional renderer architecture.
 
 ## 8. Component system
 
@@ -194,6 +214,8 @@ Variants: primary, secondary, outline, ghost, destructive when applicable; visua
 
 ### Folder stack — signature pattern
 A sequence of document folders, not merely an accordion. Each folder has a tab protruding above the body. As folders stack on scroll, previous tabs remain visible and usable. Clicking a tab returns to the corresponding section through a native anchor. Use sticky positioning, cumulative offsets based on tab/header height, scroll-margin or scroll-padding, and clipped decorative backgrounds. Keep a distinct active state; use IntersectionObserver only if CSS/native navigation cannot provide reliable enhancement. Preserve keyboard order and focus; avoid obscuring focused links behind sticky content. If there are too many folders or insufficient viewport height, switch to a normal list with a compact anchor index. On small screens reduce stack complexity. No scroll locking. Validate long titles, translated tabs and varying content heights.
+
+Extend the component catalog with the graphic and chart families defined in sections 17–19. Dot variants should share the same data contract as conventional chart variants, not introduce duplicate datasets or separate business logic.
 
 ## 9. Editorial blocks and composition
 
@@ -290,6 +312,8 @@ Separate Gcompi's visual theme from a general reusable headless UI core. A frame
 
 Each registry item should include ID/version, description, category, dependencies, framework targets, token requirements, variants, examples, accessibility contract, tests and license/provenance. Provide SPEC.md, README, registry metadata and agent skill instructions when useful. Gcompi is the first visual showcase, not a prerequisite to finish a universal library. Preserve separation between design tokens and behavior.
 
+The optional graphics core and renderers are specified in section 19. Keep graphics generation independent of React hydration and of any external rendering service; Astro static SVG is the preferred first implementation.
+
 ## 14. Performance and quality
 
 Proposed budgets to measure, not current metrics: LCP ≤2.5s, INP ≤200ms, CLS ≤0.1 at p75 when field data is available; Lighthouse/mobile lab checks as development proxies only. Aim for zero client JS on static content routes except justified shared enhancements, initial compressed JS ≤75 KiB on article/home routes as a review budget (exceptions documented). Lazy-load demo, 3D and exceptional animation code. Optimize font and image payloads; avoid third-party trackers by default. Site must remain useful offline after load and when optional integrations fail; full offline/PWA support is not implied.
@@ -298,7 +322,7 @@ Testing: Astro type/build checks, unit tests for logic, interaction tests for ke
 
 ## 15. Agent implementation rules
 
-Read DESIGN.md before generating UI. Inspect existing components, tokens and registry before creating anything. Reuse an existing block or extend its contract instead of duplicating. Prefer Astro/HTML and CSS; justify any hydrated island or animation dependency. Keep semantic HTML and progressive enhancement. Use theme/section tokens, not arbitrary hex values or one-off utility combinations. Match existing component variants; document additions in the showcase. Preserve French/English strings and keyboard behavior. Never fabricate content, stars, metrics, reactions or external endorsements.
+Read DESIGN.md before generating UI. Inspect existing components, tokens and registry before creating anything. Reuse an existing block or extend its contract instead of duplicating. Prefer Astro/HTML and CSS; justify any hydrated island or animation dependency. Keep semantic HTML and progressive enhancement. Use theme/section tokens, not arbitrary hex values or one-off utility combinations. Match existing component variants; document additions in the showcase. Preserve French/English strings and keyboard behavior. Never fabricate content, stars, metrics, reactions or external endorsements. For graphics, use the dot-matrix variant by default when appropriate; preserve the exact source values, provide accessible alternatives, and switch to conventional marks when the matrix impairs interpretation. Do not copy Nothing assets or install Dots Engine without a dependency review.
 
 For each new page:
 1. Identify content type and user task.
@@ -316,7 +340,7 @@ Anti-patterns: generic SaaS landing pages, identical rounded bento everywhere, e
 ## 16. Delivery and acceptance
 
 Phase 1: align README and tokens, validate fonts/palette, create theme and typography foundations.
-Phase 2: visual primitives, shadcn component variants and accessible states; showcase with light/dark toggle.
+Phase 2: visual primitives, shadcn component variants and accessible states; showcase with light/dark toggle. Prototype the matrix tokens, static SVG dot charts and technical figures with conventional equivalents before expanding the renderer catalog.
 Phase 3: CSS motion catalog, folder navigation prototype, editorial block library; audit Loudcloth section by section.
 Phase 4: home and content templates, bilingual navigation/search, preserve legacy routes and existing content.
 Phase 5: project/repository pages, lab and release presentation; optional registry publication after visibility/license decision.
@@ -325,3 +349,118 @@ Phase 6: extract reusable headless contracts and feature registry independently.
 Definition of done for a reusable component: documented purpose, variants, states, semantic structure, keyboard behavior, responsive examples, both themes, locale-safe labels, reduced-motion behavior where applicable, tests and dependency justification. For a page: real content, clear navigation, stable URLs, useful without optional JS, no overflow, accessible focus and measured performance.
 
 Open validation items: final font choice; exact section accents and contrast; actual folder stack behavior on small viewports; per-section Loudcloth motion audit; public/private showcase scope; final localized route policy; persistence policy for reactions; library license and distribution strategy. These do not prevent implementation of the foundations.
+
+
+## 17. Graphic system — Dot Matrix
+
+Nothing is the reference for graphic expression, not page composition or branding. Oxide remains the editorial reference; Loudcloth remains the composition reference; HUD remains the geometry reference. The graphic system is a Gcompi-specific interpretation using its own colors, illustrations and typography.
+
+### Graphic grammar
+
+- Regular circular dots on a consistent orthogonal lattice are the signature primitive. Prefer a single pitch within a figure; use variable dot size or density for illustrations when meaningful.
+- Monochrome and duotone are preferred. Section accents can highlight a selected item or encode a series; use legends and redundant cues.
+- Use active/inactive dot states for discrete indicators; distinguish unavailable, zero, pending and inactive states.
+- Choose one dominant treatment: matrix, ASCII, dithering, pixel grid, technical linework or original photography. Combine treatments only where they communicate something.
+- Keep axes, labels, numbers, explanatory text and essential pictograms crisp and readable. Do not turn ordinary prose into matrix typography.
+- Matrix figures should work on technical-paper light surfaces and forest-green dark surfaces using the same semantic tokens. No mandatory glow or black-only backgrounds.
+- Decorative figures may be procedural with deterministic seeds; data graphics must be generated from actual values.
+- Matrix icons are optional expressive assets. Use conventional accessible icons for small or critical controls when a matrix silhouette would be ambiguous.
+- Do not imitate Nothing's logo, proprietary font files, glyphs or product interface verbatim.
+
+### Component catalog (proposed names)
+
+| Family | Components | Default treatment |
+|---|---|---|
+| Illustrations | DotImage, DotSphere, DotGlobe, DotTerrain, AsciiImage | Build-time SVG or optimized image |
+| Patterns | DotGrid, DotBackground, DotGradient | CSS or static SVG |
+| Technical diagrams | DotNetwork, DotFlow, DotArchitecture | SVG with ordinary readable labels |
+| Typography | DotText, DotNumber, DotMarquee | Display-only matrix lettering; semantic text equivalent |
+| Indicators | DotCounter, DotGauge, DotProgress, DotRing, DotIndicator | SVG/CSS with explicit value or status |
+| Feedback | DotLoader, DotSkeleton | CSS motion; static reduced-motion alternative |
+| Effects | DotReveal, DotMorph, DotWave, DotParticles | CSS first; isolated enhancement when needed |
+
+Use the same image reveal contract as section 7: original media remains available on touch and keyboard. Essential data or meaning must never require animation to be revealed. A decorative dot background should not compete with charts or editorial text.
+
+## 18. Data visualization system
+
+All supported chart families should offer a matrix variant where it can preserve faithful encoding. A conventional SVG/HTML variant is required when the matrix is ambiguous, too coarse, or inaccessible. Visual identity must never override statistical accuracy.
+
+| Chart | Matrix treatment | Accuracy rule |
+|---|---|---|
+| DotBar | Columns or rows of dots | Zero baseline for ordinary magnitude bars; exact values available; disclose quantization |
+| DotLine | Sample markers on a common scale | Preserve true x/y positions, gaps and irregular intervals; do not imply unmeasured samples |
+| DotArea | Lattice fill under a curve | Preserve boundary and scale; conventional outline if necessary |
+| DotScatter | Data-positioned marks | Do not snap observations to misleading lattice locations; use ordinary markers if needed |
+| DotRadar | Point-based axes and outline | Consistent normalized domains; identify units and scaling |
+| DotHeatmap / DotCalendar | Cells with intensity or state | Explicit legend and distinction between zero and missing |
+| DotRing / DotGauge | Progress cells or radial marks | Define domain and denominator; provide exact numeric value |
+| DotDistribution | Unit or proportion matrix | State whether dots represent observations or rounded shares |
+| DotTimeline | Discrete event markers | Preserve chronology and distinguish elapsed time from ordinal steps |
+| DotNetwork / DotFlow | Nodes, links and optional dot textures | Preserve direction, topology and meaningful weights |
+
+### Shared chart contract
+
+- Input: typed data, units, labels, series, domain, missing-data policy and optional source/date; deterministic formatting and geometry. No fabricated repository activity or statistics.
+- Presentation: chart type, matrix/conventional variant, theme, density, legend, annotations, and responsive dimensions. These options must not mutate source values.
+- Output: a meaningful title, accessible textual summary, exact values in an accessible table or equivalent structured view where needed, and a visible source/date when applicable.
+- For quantitative matrices, distinguish decorative dots from marks. If one dot represents a unit or interval, document that unit. Use a partial mark, exact accompanying number, or conventional geometry rather than silently rounding away meaningful differences.
+- Axes and reference lines remain readable; units and denominators are explicit. Use a zero baseline where required, disclose nonzero or logarithmic scales, and never smooth or interpolate in a misleading way.
+- Use contrast, labels, marker shapes or line patterns in addition to color. Decorative inactive cells are not the sole encoding of data. Validate against WCAG requirements in both themes.
+- Interactive charts support keyboard and touch, with equivalent access to details and no hover-only essential values. Static charts do not require client JavaScript.
+- Test empty datasets, all-zero data, negative values, outliers, long translated labels, missing values, multiple series, very large ranges and small mobile widths.
+- Showcase fixtures are explicitly labeled synthetic data. Production charts use real data and do not invent metrics, sources or activity.
+
+## 19. Graphics engine — framework-neutral direction
+
+The proposed graphics engine separates pure geometry and data transformations from rendering and interaction. It may become a standalone open-source project if proven useful; this is not a requirement for shipping Gcompi. The name, package boundaries and API are provisional.
+
+Dots Engine (https://dotsengine.dev/) is an inspiration and evaluation candidate, not an approved dependency. Before adopting any code or package, inspect its current documentation, source, license, maintenance, browser/SSR support, bundle cost, rendering model and accessibility implications. No such evaluation is implied by listing the reference.
+
+### Architecture
+
+    graphics/
+      core/           # pure TypeScript: scales, lattice, geometry, seeded generation
+      charts/         # typed data-to-scene transformations
+      diagrams/       # graph layout and semantic descriptions
+      illustrations/  # raster sampling, dithering, ASCII and dot conversion
+      typography/     # optional matrix glyph construction
+      patterns/       # repeatable grids and textures
+      renderers/
+        svg/          # preferred static and accessible output
+        css/          # lightweight decorative patterns and indicators
+        canvas/       # dense raster-like graphics, optional
+      effects/        # CSS motion and justified Anime.js enhancements
+      adapters/
+        astro/        # build-time output first
+        react/
+        vue/
+        svelte/
+      tests/
+
+The core has no DOM, React, Vue, Svelte, browser storage or animation dependency. It takes typed inputs and returns deterministic geometry or scene descriptors; rendering, accessible HTML/SVG, events, focus and reactivity live in the appropriate adapter. Keep public data contracts independent of the selected renderer. Do not promise adapter support before implementing and testing it.
+
+### Renderer selection
+
+| Requirement | Preferred renderer |
+|---|---|
+| Regular decorative pattern or simple indicator | CSS |
+| Charts, diagrams, icons and static figures | SVG + semantic HTML |
+| Dense photographic matrix or large point field | Build-time raster/SVG optimization, Canvas if measured necessary |
+| Complex live 3D | Optional isolated WebGL with static fallback |
+| Simple transitions | CSS |
+| Complex point morphing or coordinated motion | Native APIs first, Anime.js only if justified |
+
+Never hydrate a static chart merely to render dots. Limit DOM node count through measured SVG optimization, shared paths/patterns or alternative renderers; no universal dot-count threshold until benchmarked. Canvas output must have an accessible HTML equivalent. No continuous animation loop for static content; pause offscreen work and respect reduced motion. Keep SSR output deterministic to prevent hydration mismatch. Record payload and rendering benchmarks in the showcase before adopting costly effects.
+
+### Delivery sequence
+
+1. Add graphic tokens and representative static matrix SVG examples in both themes.
+2. Implement DotBar, DotLine, DotProgress, DotHeatmap, DotImage and an architecture diagram using shared pure transformations and explicit data alternatives.
+3. Validate visual identity, numerical fidelity, responsiveness, accessibility and performance against conventional renderings.
+4. Add reusable patterns, further chart families and optional motion after those validations.
+5. Extract an independent core/registry only once reuse is demonstrated; evaluate Dots Engine as a possible dependency separately.
+6. Publish only after license, API, tests and framework-support decisions are resolved.
+
+### Graphics acceptance checklist
+
+Every production graphic must have a clear purpose, a justified rendering treatment, deterministic or correctly sourced data, theme tokens, readable labels, a suitable accessible equivalent, responsive behavior and a static fallback when animated. Document any rounding, scaling or density transformation that affects interpretation. The design system showcase must compare matrix and conventional variants with identical source data. The visual system remains recognizably Gcompi without requiring any external brand assets.
