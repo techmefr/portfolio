@@ -1,0 +1,5 @@
+---
+interface Props { variant?: 'primary'|'outline'|'ghost'|'destructive'|'hud'; href?: string; disabled?: boolean; type?: 'button'|'submit'|'reset'; }
+const {variant='outline',href,disabled=false,type='button'}=Astro.props;
+---
+{href && !disabled ? <a class="ds-button" data-variant={variant} href={href}><slot/></a> : <button class="ds-button" data-variant={variant} type={type} disabled={disabled}><slot/></button>}
