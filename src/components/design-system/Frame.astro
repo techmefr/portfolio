@@ -1,0 +1,5 @@
+---
+interface Props { variant?: 'standard'|'cut'|'hud'|'dotted'; }
+const {variant='standard'}=Astro.props;
+---
+<div class:list={['ds-panel',variant!=='standard' && 'ds-'+variant]}><slot/></div>

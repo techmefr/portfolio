@@ -1,0 +1,25 @@
+:root {
+  color-scheme: light;
+  --background:#f3f1eb; --foreground:#142724; --card:#faf8f3; --popover:var(--card);
+  --primary:#315e51; --primary-foreground:#fff; --secondary:#397c80; --secondary-foreground:#fff;
+  --muted:#e8e8df; --muted-foreground:#52665c; --accent:var(--muted); --accent-foreground:var(--foreground);
+  --border:#b5c2b9; --input:#70877a; --ring:#236d62; --destructive:#a12c32;
+  --destructive-foreground:#fff; --success:#24633f; --warning:#805719; --info:#245d85;
+  --magazine:#315e51; --learn:#285d80; --tools:#326c70; --open-source:#35633d; --projects:#67547b; --lab:#805719; --network:#48665d;
+  --radius:2px; --cut:12px; --dot-pitch:6px; --dot-radius:1.5px; --dot-idle-opacity:.12;
+  --dot-ink:var(--primary); --dot-muted-ink:var(--muted-foreground); --dot-surface:var(--card);
+  --font-editorial:"IBM Plex Sans",system-ui,sans-serif; --font-technical:"IBM Plex Mono",ui-monospace,monospace;
+  --motion-fast:120ms; --motion-normal:200ms; --motion-slow:360ms; --motion-ease:cubic-bezier(.16,1,.3,1);
+}
+@media(prefers-color-scheme:dark) { :root:not([data-theme="light"]) {
+  color-scheme:dark; --background:#0b1917; --foreground:#e5ebe7; --card:#132420; --muted:#1b312a; --muted-foreground:#a1b5ac;
+  --primary:#99e6bf; --primary-foreground:#10251c; --secondary:#79bdb9; --secondary-foreground:#10251c;
+  --border:#34534b; --input:#719487; --ring:#b0f4d1; --destructive:#ff9b9d; --destructive-foreground:#10251c;
+  --success:#99e6bf; --warning:#f3ce86; --info:#a2cded; --magazine:#99e6bf; --learn:#a2cded; --tools:#79bdb9; --open-source:#a7d49a; --projects:#cdb8e6; --lab:#f3ce86; --network:#abc7bc;
+}}
+:root[data-theme="dark"] {
+  color-scheme:dark; --background:#0b1917; --foreground:#e5ebe7; --card:#132420; --muted:#1b312a; --muted-foreground:#a1b5ac;
+  --primary:#99e6bf; --primary-foreground:#10251c; --secondary:#79bdb9; --secondary-foreground:#10251c;
+  --border:#34534b; --input:#719487; --ring:#b0f4d1; --destructive:#ff9b9d; --destructive-foreground:#10251c;
+  --success:#99e6bf; --warning:#f3ce86; --info:#a2cded; --magazine:#99e6bf; --learn:#a2cded; --tools:#79bdb9; --open-source:#a7d49a; --projects:#cdb8e6; --lab:#f3ce86; --network:#abc7bc;
+}

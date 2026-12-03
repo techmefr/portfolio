@@ -1,0 +1,12 @@
+---
+import {ringMatrix} from '../../lib/graphics/matrix';
+interface Props { value:number; label:string; }
+const {value,label}=Astro.props;
+const dots=ringMatrix(value);
+---
+<figure style="margin:0">
+<figcaption>{label}: <strong>{value}%</strong></figcaption>
+<svg viewBox="0 0 160 160" width="100%" style="max-width:220px;color:var(--dot-ink)" aria-hidden="true">
+{dots.map(d=><circle cx={d.x} cy={d.y} r="2.3" fill="currentColor" opacity={d.active?1:.12}/>)}
+<text x="80" y="88" text-anchor="middle" font-family="monospace" font-size="25" fill="currentColor">{value}%</text>
+</svg></figure>
