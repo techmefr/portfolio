@@ -1,0 +1,38 @@
+---
+import '../../styles/design-system/system.css';
+import Button from '../../components/design-system/Button.astro';
+import Frame from '../../components/design-system/Frame.astro';
+import DotBar from '../../components/design-system/DotBar.astro';
+import DotRing from '../../components/design-system/DotRing.astro';
+import DotTerrain from '../../components/design-system/DotTerrain.astro';
+const colors=['background','foreground','card','primary','secondary','muted','muted-foreground','border','input','ring','destructive','success','warning','info'];
+const sections=['magazine','learn','tools','open-source','projects','lab','network'];
+const folders=[{id:'magazine',title:'Magazine',text:'Articles, analyses et veille technologique.'},{id:'learn',title:'Learn & Guides',text:'Notes, techniques et ressources pratiques.'},{id:'open-source',title:'Open Source',text:'Bibliothèques, documentation et versions.'},{id:'lab',title:'Laboratory',text:'Expérimentations et prototypes.'}];
+---
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex"/><title>Design System — Gcompi</title>
+<script is:inline>
+try {const t=localStorage.getItem('gcompi-ds-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch{}
+</script>
+</head>
+<body>
+<a class="ds-skip" href="#main">Aller au contenu</a>
+<div class="ds-shell">
+<header class="ds-header"><a href="/" class="ds-brand">gcompi.</a><nav aria-label="Catalogue"><a href="#foundations">Tokens</a><a href="#components">UI</a><a href="#graphics">Graphics</a><a href="#motion">Motion</a></nav><label class="ds-meta">Thème <select id="theme"><option value="system">Système</option><option value="light">Light</option><option value="dark">Dark</option></select></label></header>
+<main id="main">
+<section class="ds-hero"><div><p class="ds-meta">DESIGN SYSTEM / 01 — PREVIEW</p><h1>Explorer, expérimenter et approfondir,<br/><span class="ds-accent">pour pouvoir dire : j’ai compris.</span></h1><p>Un langage éditorial, technique et matriciel. Astro, CSS natif et composants réutilisables.</p><Button href="#foundations" variant="primary">Explorer le système ↘</Button></div><div><DotTerrain/><p class="ds-meta">FIG. 01 / PROCEDURAL MATRIX</p></div></section>
+<section class="ds-section" id="foundations"><div class="ds-heading"><span class="ds-meta">01</span><h2>Foundations</h2></div><div class="ds-grid">{colors.map(c=><div><div class="ds-swatch" style={`background:var(--${c})`}></div><p class="ds-meta">{c}</p></div>)}</div><h3 style="margin-top:2rem">Section accents</h3><div class="ds-grid">{sections.map(c=><div><div class="ds-swatch" style={`background:var(--${c})`}></div><p class="ds-meta">{c}</p></div>)}</div><div class="ds-panel" style="margin-top:2rem"><h1>Editorial display.</h1><h2>Section heading.</h2><p>La typographie du contenu reste lisible et aérée.</p><p class="ds-meta">FIG. 02 / TECHNICAL METADATA</p></div></section>
+<section class="ds-section" id="components"><div class="ds-heading"><span class="ds-meta">02</span><h2>Components</h2></div><div class="ds-grid"><Frame variant="cut"><h3>Actions</h3><div class="ds-row"><Button variant="primary">Primary</Button><Button>Outline</Button><Button variant="ghost">Ghost</Button><Button variant="hud">HUD ↗</Button><Button variant="destructive">Destructive</Button><Button disabled>Disabled</Button></div></Frame><Frame variant="hud"><h3>Forms</h3><label class="ds-field">Nom<input placeholder="Gcompi"/></label><label class="ds-field">Email<input type="email" aria-invalid="true" aria-describedby="email-error" value="example"/></label><p class="ds-error" id="email-error">Adresse invalide (exemple).</p><label><input type="checkbox"/> Notifications</label><label class="ds-field">Catégorie<select><option>Development</option><option>Open source</option></select></label></Frame><Frame variant="dotted"><h3>Feedback</h3><div class="ds-row"><span class="ds-badge" style="color:var(--success)">● Success</span><span class="ds-badge" style="color:var(--warning)">Warning</span><span class="ds-badge" style="color:var(--info)">Info</span></div><label class="ds-field">Progression<progress max="100" value="72">72%</progress></label><details><summary>Disclosure native</summary>Accessible sans JavaScript.</details><button class="ds-button" id="dialog-open">Ouvrir le dialogue</button></Frame></div></section>
+<section class="ds-section" id="graphics"><div class="ds-heading"><span class="ds-meta">03</span><h2>Graphic system</h2></div><p>Exemples synthétiques — aucune statistique réelle.</p><div class="ds-grid" style="margin-top:1rem"><Frame><DotBar title="Dot bar" data={[{label:'A',value:4},{label:'B',value:8},{label:'C',value:6},{label:'D',value:12},{label:'E',value:9}]}/></Frame><Frame variant="hud"><DotRing label="Progression fictive" value={72}/></Frame><Frame variant="cut"><DotTerrain/><p class="ds-meta">DOT TERRAIN / STATIC SVG</p></Frame></div></section>
+<section class="ds-section" id="motion"><div class="ds-heading"><span class="ds-meta">04</span><h2>Motion &amp; folders</h2></div><p>Défilement natif, onglets accessibles et retour par ancres.</p><nav class="ds-row" aria-label="Index des dossiers" style="margin:1rem 0">{folders.map(f=><a href={'#folder-'+f.id}>{f.title}</a>)}</nav><div class="ds-folder-stack">{folders.map((f,i)=><article class="ds-folder" id={'folder-'+f.id} style={`--i:${i}`}><a class="ds-folder-tab" href={'#folder-'+f.id}><span class="ds-meta">0{i+1}</span>{f.title} ↗</a><h3>{f.title}</h3><p>{f.text}</p><p class="ds-meta">CSS STICKY / NO ANIMATION RUNTIME</p></article>)}</div><h3 style="margin:2rem 0 1rem">Scroll snap gallery</h3><div class="ds-gallery" tabindex="0" role="region" aria-label="Galerie horizontale">{folders.map(f=><div class="ds-panel ds-cut ds-reveal"><h3>{f.title}</h3><p>{f.text}</p></div>)}</div></section>
+</main><footer class="ds-header"><span class="ds-meta">GCOMPI / DESIGN SYSTEM PREVIEW</span><a href="#main">Retour en haut ↑</a></footer>
+</div>
+<dialog id="sample-dialog" aria-labelledby="dialog-title"><h2 id="dialog-title">Dialogue natif</h2><p>Focus et fermeture gérés par le navigateur.</p><form method="dialog"><button class="ds-button" autofocus>Fermer</button></form></dialog>
+<script>
+const theme=document.querySelector<HTMLSelectElement>('#theme');
+if(theme){theme.value=document.documentElement.dataset.theme||'system';theme.addEventListener('change',()=>{if(theme.value==='system')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=theme.value;try{localStorage.setItem('gcompi-ds-theme',theme.value)}catch{}})}
+const dialog=document.querySelector<HTMLDialogElement>('#sample-dialog');
+document.querySelector('#dialog-open')?.addEventListener('click',()=>dialog?.showModal());
+</script>
+</body></html>
