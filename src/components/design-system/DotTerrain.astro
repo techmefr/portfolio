@@ -1,0 +1,12 @@
+---
+const dots=Array.from({length:64},(_,x)=>Array.from({length:36},(_,y)=>{
+const ridge=19+6*Math.sin(x*.14)+3*Math.cos(x*.31);
+const visible=y>ridge && y<35;
+return {x:4+x*6,y:4+y*6,r:visible?(.65+1.65*Math.abs(Math.sin(x*.73+y*.41))):.55,opacity:visible?.85:.09};
+})).flat();
+---
+<svg viewBox="0 0 390 222" width="100%" aria-hidden="true" style="color:var(--dot-ink)">
+{dots.map(d=><circle cx={d.x} cy={d.y} r={d.r} opacity={d.opacity} fill="currentColor"/>)}
+<circle cx="290" cy="50" r="28" fill="none" stroke="currentColor" stroke-dasharray="1 5"/>
+<path d="M1 22V1H22 M368 1H389V22 M1 200V221H22 M368 221H389V200" stroke="currentColor" fill="none"/>
+</svg>
