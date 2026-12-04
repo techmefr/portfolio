@@ -1,6 +1,6 @@
 # Gcompi — Design system & experience specification
 
-Version: 1.1 · 2026-12-02
+Version: 1.2 · 2026-12-04
 Status: approved direction; proposed implementation tokens and budgets to validate in the showcase.
 
 > Explorer, expérimenter et approfondir,
@@ -33,7 +33,7 @@ Voice: curious, precise, pragmatic, approachable, occasionally playful. Explain 
 
 These are inspiration references, not verified inventories of their current implementations. Review the actual pages and motion before reproducing a pattern. Use original assets or appropriately licensed assets.
 
-Principle: Oxide for visual restraint, Loudcloth for composition, HUD for geometry, shadcn for interaction foundations, Nothing-inspired dot matrices for graphics, ASCII and dithering for complementary illustration treatments, CSS for motion, Anime.js for exceptional choreography, Astro for delivery.
+Principle: Oxide for visual restraint, Loudcloth for composition, HUD for geometry, shadcn for source-code distribution and registry inspiration, Nothing-inspired dot matrices for graphics, ASCII and dithering for complementary illustration treatments, CSS for motion, Anime.js for exceptional choreography, Astro for delivery.
 
 ## 3. Experience principles
 
@@ -81,7 +81,7 @@ Order may evolve based on content. Do not fill empty sections with invented item
 
 ## 5. Design tokens
 
-The following values are v1 implementation proposals, not measured results or final brand approvals. Define semantic CSS custom properties once; map them to shadcn/Tailwind. Components must not hard-code palette hex values. Test contrast for all actual combinations.
+The following values are v1 implementation proposals, not measured results or final brand approvals. Define semantic CSS custom properties once; map them to Tailwind and portable component contracts. Components must not hard-code palette hex values. Test contrast for all actual combinations.
 
 | Token | Light | Dark |
 |---|---|---|
@@ -174,7 +174,7 @@ The default graphic vocabulary now includes Nothing-inspired dot matrices alongs
 
 ## 8. Component system
 
-Use shadcn/ui where it supplies accessible interactive behavior; Astro/HTML for static components. Do not replace native semantics with decorative divs. React islands only for components requiring their React runtime; avoid hydrating the entire shell.
+Use native HTML, Astro and CSS first, with progressive enhancement for interactions. Shadcn is a reference for component coverage, variants and source-code distribution, not a mandatory React dependency. Do not replace native semantics with decorative divs. React-free by default; any exception requires explicit architectural justification and approval.
 
 | Family | Required catalog |
 |---|---|
@@ -188,7 +188,7 @@ Use shadcn/ui where it supplies accessible interactive behavior; Astro/HTML for 
 | Data | Table, DataTable, Chart, Badge, Avatar, Item |
 | Media/misc | Carousel, Kbd, CodeBlock, Figure |
 
-Availability and naming depend on the installed shadcn version. Treat the catalog as desired coverage, not an assertion of installed components.
+This catalog describes desired coverage, not installed shadcn packages. Implement native equivalents and portable contracts before adding dependencies.
 
 ### Shared contract
 Variants: primary, secondary, outline, ghost, destructive when applicable; visual shape variants standard, cut, HUD frame, dotted (only where suitable). Sizes sm/md/lg/icon; suggested control heights 32/40/48px, touch target 44px preferred. States: default, hover, focus-visible, active, selected, disabled, loading, invalid, success where relevant. Keep layout stable across state changes; disabled controls have a reason where needed; loading preserves accessible name and prevents duplicate submission. Focus indicators never hidden. Errors include text and association to fields. Icons complement text; icon-only controls require accessible names.
@@ -281,13 +281,13 @@ FR/EN: localized routes proposed /fr and /en, with existing routes redirected or
 
 ## 13. Implementation architecture
 
-Astro static output, TypeScript, Tailwind and shadcn/ui; no mandatory backend or database. Keep content local in Markdown/MDX or Astro content collections. Existing repository uses Astro and Tailwind, but shadcn/React integration is not yet installed; introduce only when needed. Use static HTML and .astro components first. Interactive React components hydrate locally, with appropriate client directives and fallbacks. Build-time GitHub data is optional enrichment: use cached or checked-in fallback data and avoid runtime dependency on GitHub availability. Keep demos isolated so broken experiments cannot prevent the main publication from rendering.
+Astro static output, TypeScript, Tailwind and native HTML/CSS/SVG; no mandatory React runtime, shadcn/ui runtime, backend or database. Keep content local in Markdown/MDX or Astro content collections. Use static HTML and .astro components first. Add small, isolated browser scripts only for interactions that cannot be implemented reliably with native semantics and CSS. See section 20 for dependency rules. Build-time GitHub data is optional enrichment: use cached or checked-in fallback data and avoid runtime dependency on GitHub availability. Keep demos isolated so broken experiments cannot prevent the main publication from rendering.
 
 Suggested organization (adapt existing files rather than duplicating them):
 
     src/
       components/
-        ui/           # shadcn implementations
+        ui/           # native and portable UI implementations
         primitives/   # geometry, figures, annotation
         effects/      # optional interactive enhancements
         blocks/       # editorial compositions
@@ -305,10 +305,10 @@ Suggested organization (adapt existing files rather than duplicating them):
     registry/
     DESIGN.md
 
-Map semantic tokens to shadcn/Tailwind, retain single source of truth. No framework-specific behavior in reusable CSS. Public design-system showcase is a proposed new direction; existing README describes a private component stock, so decide deployment visibility before exposing it. Keep application-specific data and credentials out of registry examples.
+Map semantic tokens to Tailwind and native component styles, retain single source of truth. No framework-specific behavior in reusable CSS. Public design-system showcase is a proposed new direction; existing README describes a private component stock, so decide deployment visibility before exposing it. Keep application-specific data and credentials out of registry examples.
 
 ### Future agnostic UI ecosystem
-Separate Gcompi's visual theme from a general reusable headless UI core. A framework-neutral contract may include state machines, pure TypeScript logic and accessibility requirements; actual DOM focus, events, rendering and reactivity need framework adapters and tests. Do not promise universal compatibility automatically. Registry inspired by shadcn: copyable implementations for React, Vue/Nuxt and Svelte where supported. Layers: primitives → components → blocks → feature blocks → templates. Feature blocks (auth, users, permissions, notifications etc.) include contracts, integration boundaries, tests and documented dependencies. Reuse existing personal libraries when compatible; do not assume they are already integrated.
+Separate Gcompi's visual theme from a general reusable headless UI core. A framework-neutral contract may include state machines, pure TypeScript logic and accessibility requirements; actual DOM focus, events, rendering and reactivity need framework adapters and tests. Do not promise universal compatibility automatically. Registry inspired by shadcn: copyable HTML/CSS and Astro implementations first, then Vue/Nuxt, Svelte and optional Web Component or React adapters where justified and tested. Layers: primitives → components → blocks → feature blocks → templates. Feature blocks (auth, users, permissions, notifications etc.) include contracts, integration boundaries, tests and documented dependencies. Reuse existing personal libraries when compatible; do not assume they are already integrated.
 
 Each registry item should include ID/version, description, category, dependencies, framework targets, token requirements, variants, examples, accessibility contract, tests and license/provenance. Provide SPEC.md, README, registry metadata and agent skill instructions when useful. Gcompi is the first visual showcase, not a prerequisite to finish a universal library. Preserve separation between design tokens and behavior.
 
@@ -316,13 +316,13 @@ The optional graphics core and renderers are specified in section 19. Keep graph
 
 ## 14. Performance and quality
 
-Proposed budgets to measure, not current metrics: LCP ≤2.5s, INP ≤200ms, CLS ≤0.1 at p75 when field data is available; Lighthouse/mobile lab checks as development proxies only. Aim for zero client JS on static content routes except justified shared enhancements, initial compressed JS ≤75 KiB on article/home routes as a review budget (exceptions documented). Lazy-load demo, 3D and exceptional animation code. Optimize font and image payloads; avoid third-party trackers by default. Site must remain useful offline after load and when optional integrations fail; full offline/PWA support is not implied.
+Proposed budgets to measure, not current metrics: LCP ≤2.5s, INP ≤200ms, CLS ≤0.1 at p75 when field data is available; Lighthouse/mobile lab checks as development proxies only. Aim for zero client JS on static content routes except justified shared enhancements, initial compressed client JS budgets defined in section 20, including shared runtime and dependencies (exceptions documented). Lazy-load demo, 3D and exceptional animation code. Optimize font and image payloads; avoid third-party trackers by default. Site must remain useful offline after load and when optional integrations fail; full offline/PWA support is not implied.
 
 Testing: Astro type/build checks, unit tests for logic, interaction tests for keyboard/focus, automated accessibility scans plus manual checks, visual regression in both themes and locales, reduced-motion snapshots, responsive and cross-browser checks (Chromium, Firefox, Safari), JS-disabled content navigation, failure cases for build-time data. Verify links, metadata and real dates. Do not report tests as passing before running them.
 
 ## 15. Agent implementation rules
 
-Read DESIGN.md before generating UI. Inspect existing components, tokens and registry before creating anything. Reuse an existing block or extend its contract instead of duplicating. Prefer Astro/HTML and CSS; justify any hydrated island or animation dependency. Keep semantic HTML and progressive enhancement. Use theme/section tokens, not arbitrary hex values or one-off utility combinations. Match existing component variants; document additions in the showcase. Preserve French/English strings and keyboard behavior. Never fabricate content, stars, metrics, reactions or external endorsements. For graphics, use the dot-matrix variant by default when appropriate; preserve the exact source values, provide accessible alternatives, and switch to conventional marks when the matrix impairs interpretation. Do not copy Nothing assets or install Dots Engine without a dependency review.
+Read DESIGN.md before generating UI. Inspect existing components, tokens and registry before creating anything. Reuse an existing block or extend its contract instead of duplicating. Prefer Astro/HTML and CSS; justify every client script, custom element, hydrated island or animation dependency. Do not install React or a React-based shadcn implementation without explicit approval. Keep semantic HTML and progressive enhancement. Use theme/section tokens, not arbitrary hex values or one-off utility combinations. Match existing component variants; document additions in the showcase. Preserve French/English strings and keyboard behavior. Never fabricate content, stars, metrics, reactions or external endorsements. For graphics, use the dot-matrix variant by default when appropriate; preserve the exact source values, provide accessible alternatives, and switch to conventional marks when the matrix impairs interpretation. Do not copy Nothing assets or install Dots Engine without a dependency review.
 
 For each new page:
 1. Identify content type and user task.
@@ -335,12 +335,12 @@ For each new page:
 
 For conflicting instructions, explicit current product decisions take precedence; record material design changes here. Do not silently restore superseded legacy styles.
 
-Anti-patterns: generic SaaS landing pages, identical rounded bento everywhere, excessive glow/neon, fake terminal gibberish, fake status indicators, full-page monospace text, redundant slogans, decorative charts with fabricated data, hidden navigation, inaccessible custom controls, scroll hijacking, mandatory animation libraries, unnecessary React hydration, hardcoded colors, desktop-only layouts and visual effects that obscure content.
+Anti-patterns: generic SaaS landing pages, identical rounded bento everywhere, excessive glow/neon, fake terminal gibberish, fake status indicators, full-page monospace text, redundant slogans, decorative charts with fabricated data, hidden navigation, inaccessible custom controls, scroll hijacking, mandatory animation libraries, unnecessary client hydration, blanket Web Component wrappers, mandatory React runtimes, hardcoded colors, desktop-only layouts and visual effects that obscure content.
 
 ## 16. Delivery and acceptance
 
 Phase 1: align README and tokens, validate fonts/palette, create theme and typography foundations.
-Phase 2: visual primitives, shadcn component variants and accessible states; showcase with light/dark toggle. Prototype the matrix tokens, static SVG dot charts and technical figures with conventional equivalents before expanding the renderer catalog.
+Phase 2: visual primitives, native component variants and accessible states; showcase with light/dark toggle. Prototype the matrix tokens, static SVG dot charts and technical figures with conventional equivalents before expanding the renderer catalog.
 Phase 3: CSS motion catalog, folder navigation prototype, editorial block library; audit Loudcloth section by section.
 Phase 4: home and content templates, bilingual navigation/search, preserve legacy routes and existing content.
 Phase 5: project/repository pages, lab and release presentation; optional registry publication after visibility/license decision.
@@ -464,3 +464,56 @@ Never hydrate a static chart merely to render dots. Limit DOM node count through
 ### Graphics acceptance checklist
 
 Every production graphic must have a clear purpose, a justified rendering treatment, deterministic or correctly sourced data, theme tokens, readable labels, a suitable accessible equivalent, responsive behavior and a static fallback when animated. Document any rounding, scaling or density transformation that affects interpretation. The design system showcase must compare matrix and conventional variants with identical source data. The visual system remains recognizably Gcompi without requiring any external brand assets.
+
+
+## 20. Web standards first — React-free by default
+
+Decision (2026-12-04): minimize shipped JavaScript and avoid React wherever possible. Shadcn remains the inspiration for copyable components, registry metadata, variants, documentation and AI-assisted assembly. It is not the required implementation stack.
+
+### Implementation decision order
+
+1. Semantic HTML and browser-native controls: buttons, links, input, select, details/summary, forms, dialog and popover where appropriate.
+2. CSS for layout, appearance, responsive behavior and motion, with feature detection and accessible fallbacks.
+3. Astro components for build-time composition; SVG and pure TypeScript for static graphics and calculations.
+4. Small native browser scripts for behavior not adequately covered by HTML/CSS (e.g. persistent theme preference, dialog invocation where required, search, active section tracking). Prefer event delegation and local scope; clean up listeners when needed.
+5. Web Components for genuinely autonomous interactive units requiring reuse across frameworks. Prefer light DOM when global tokens and styling are beneficial; use Shadow DOM only when encapsulation warrants its styling and integration trade-offs. Provide useful server-rendered fallback markup; avoid custom-element wrappers around static controls.
+6. Evaluate Zag.js or another headless state-machine implementation for genuinely complex accessible interactions, such as comboboxes and advanced menus. Compare native/vanilla implementation cost, accessibility, adapter support and measured bundle size before adoption. No dependency is approved merely by listing it here.
+7. Anime.js only for exceptional motion beyond CSS and native browser APIs.
+8. React only as an explicitly approved exception when a clear benefit outweighs runtime and maintenance cost. Never hydrate the entire site.
+
+### Native interaction contracts
+
+| Pattern | Preferred implementation |
+|---|---|
+| Buttons, cards, badges | Astro + semantic HTML + CSS |
+| Disclosure | details/summary |
+| Simple popover | Native Popover API with fallback |
+| Modal | Native dialog and accessible invocation/close behavior |
+| Forms | Native inputs, labels, validation and progressive enhancement |
+| Folder navigation | Sticky CSS, anchors, accessible focus and fallback |
+| Galleries | CSS scroll snap with native navigation |
+| Graphs and illustrations | Build-time SVG/HTML; accessible textual equivalent |
+| Command palette, complex combobox | Small native script or evaluated headless core |
+| Interactive visual engine/editor | Optional isolated Web Component or vanilla module |
+
+Native popovers are not automatically accessible ARIA menus; provide the correct keyboard and focus behavior for each semantic pattern. Never use CSS-only hover as the sole route to essential content. A native dialog may still require minimal JavaScript for reliable opening, depending on browser support.
+
+### Client JavaScript budgets (proposed)
+
+| Route | Initial compressed client JS review budget |
+|---|---:|
+| Article | 0–10 KiB |
+| Documentation | 0–15 KiB |
+| Home | 0–20 KiB |
+| Project presentation | 0–10 KiB |
+| Interactive lab | Per-experiment budget, documented and measured |
+
+Count shared runtime, scripts and dependencies; record deferred interaction payloads separately. Zero is the ideal for static content, not a requirement to remove valuable accessible behavior. These are targets, not verified measurements. Measure production output before claiming compliance.
+
+### Universal registry
+
+Distribute semantic markup, portable CSS, token contracts, optional pure TypeScript behaviors, examples and tests. Keep framework rendering adapters separate. An item declares whether it ships any client JavaScript and why. Provide Astro/HTML implementations first; add framework adapters only as actual projects require them. Web Components are an optional distribution format, not a universal prerequisite. Preserve the existing headless/feature-block roadmap and agent documentation.
+
+### Acceptance
+
+Every new client-side dependency requires documented purpose, alternatives considered, browser compatibility, accessibility and measured payload cost. Static content must remain readable and navigable with JavaScript disabled. Verify keyboard, touch, reduced motion and both themes. Do not silently restore React-based shadcn as the default. The existing native preview remains a valid starting point; this decision does not certify its build or accessibility.
