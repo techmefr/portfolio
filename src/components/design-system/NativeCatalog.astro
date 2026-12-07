@@ -17,7 +17,22 @@ import Table from './Table.astro';
 import EmptyState from './EmptyState.astro';
 import Dialog from './Dialog.astro';
 import CodeBlock from './CodeBlock.astro';
-const groups=[{id:'actions',label:'Actions'},{id:'forms',label:'Formulaires'},{id:'feedback',label:'Feedback'},{id:'navigation',label:'Navigation'},{id:'data',label:'Données'}];
+import Range from './Range.astro';
+import Popover from './Popover.astro';
+import Pagination from './Pagination.astro';
+import Navigation from './Navigation.astro';
+import FileInput from './FileInput.astro';
+import Avatar from './Avatar.astro';
+import Skeleton from './Skeleton.astro';
+import Link from './Link.astro';
+import ButtonGroup from './ButtonGroup.astro';
+import Separator from './Separator.astro';
+import Kbd from './Kbd.astro';
+import InputGroup from './InputGroup.astro';
+import Timeline from './Timeline.astro';
+import Tooltip from './Tooltip.astro';
+import Gallery from './Gallery.astro';
+const groups=[{id:'actions',label:'Actions'},{id:'forms',label:'Formulaires'},{id:'feedback',label:'Feedback'},{id:'navigation',label:'Navigation'},{id:'data',label:'Données'},{id:'extras',label:'Primitives'}];
 const variants=['primary','secondary','outline','ghost','destructive','hud'] as const;
 const sizes=['sm','md','lg','icon'] as const;
 const choices=[{value:'dev',label:'Développement'},{value:'oss',label:'Open source'}];
@@ -44,6 +59,12 @@ const choices=[{value:'dev',label:'Développement'},{value:'oss',label:'Open sou
 <Frame><h3>UI-048 · Dialog</h3><Dialog id="demo-native-dialog" title="Dialogue natif" triggerLabel="Ouvrir" closeLabel="Fermer"><p>Une interaction minimale reposant sur le navigateur.</p></Dialog><details><summary>Code</summary><CodeBlock language="astro" code={'<Dialog id="example" title="Example" triggerLabel="Open" closeLabel="Close">Content</Dialog>'}/></details></Frame>
 </div></section>
 <section class="ds-catalog-group" id="ui-data"><h3>05 / Données et code</h3><Frame><Table caption="UI-065 · Exemples synthétiques" headers={['Composant','Statut']} rows={ [['Button','Implémenté'],['Dialog','À valider']] }/><CodeBlock language="html" code={'<details><summary>More</summary>Content</details>'}/></Frame></section>
+<section class="ds-catalog-group" id="ui-extras"><h3>06 / Primitives et navigation</h3><div class="ds-grid">
+<Frame><h3>Actions groupées</h3><ButtonGroup label="Liens de démonstration"><Link href="#ui-actions">Actions</Link><Link href="#ui-forms">Formulaires</Link></ButtonGroup><Separator/><p>Raccourci illustratif : <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd></p><Avatar name="Gcompi" initials="GC"/></Frame>
+<Frame><h3>Contrôles natifs</h3><Range id="demo-range" label="Volume" value={50}/><FileInput id="demo-file" label="Fichier" accept="image/*"/><Field id="demo-prefix" label="Site"><InputGroup><span slot="prefix">https://</span><Input id="demo-prefix" placeholder="example.org"/></InputGroup></Field></Frame>
+<Frame><h3>Navigation</h3><Navigation label="Exemple de navigation" items={[{label:'Actions',href:'#ui-actions'},{label:'Données',href:'#ui-data'}]}/><Pagination label="Pagination illustrative" pages={[{label:'1',href:'#ui-actions'},{label:'2',href:'#ui-forms'}]}/><Popover id="demo-popover" label="Informations"><p>Disclosure native en attendant le popover amélioré.</p></Popover><Tooltip id="demo-tooltip" label="Aide" text="Aide accessible par ouverture native, sans survol obligatoire."/></Frame>
+<Frame><h3>Contenus</h3><Skeleton label="Exemple de chargement"/><Timeline items={[{date:'2026-12-01',label:'Exemple de version',description:'Donnée illustrative'}]}/><Gallery label="Galerie illustrative"><Card title="Premier exemple"/><Card title="Second exemple"/></Gallery></Frame>
+</div></section>
 </div></div>
 <script>
 const preview=document.querySelector<HTMLButtonElement>('#ds-demo-button');
