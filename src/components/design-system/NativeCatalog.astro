@@ -1,0 +1,59 @@
+---
+import Button from './Button.astro';
+import Frame from './Frame.astro';
+import Field from './Field.astro';
+import Input from './Input.astro';
+import Textarea from './Textarea.astro';
+import Select from './Select.astro';
+import Checkbox from './Checkbox.astro';
+import RadioGroup from './RadioGroup.astro';
+import Badge from './Badge.astro';
+import Alert from './Alert.astro';
+import Accordion from './Accordion.astro';
+import Progress from './Progress.astro';
+import Card from './Card.astro';
+import Breadcrumb from './Breadcrumb.astro';
+import Table from './Table.astro';
+import EmptyState from './EmptyState.astro';
+import Dialog from './Dialog.astro';
+import CodeBlock from './CodeBlock.astro';
+const groups=[{id:'actions',label:'Actions'},{id:'forms',label:'Formulaires'},{id:'feedback',label:'Feedback'},{id:'navigation',label:'Navigation'},{id:'data',label:'Données'}];
+const variants=['primary','secondary','outline','ghost','destructive','hud'] as const;
+const sizes=['sm','md','lg','icon'] as const;
+const choices=[{value:'dev',label:'Développement'},{value:'oss',label:'Open source'}];
+---
+<div class="ds-catalog-layout">
+<nav class="ds-catalog-nav" aria-label="Catégories des composants">{groups.map(g=><a href={'#ui-'+g.id}>{g.label}</a>)}</nav>
+<div>
+<section class="ds-catalog-group" id="ui-actions"><h3>01 / Actions et surfaces</h3>
+<div class="ds-grid">
+<Frame variant="cut"><h3>UI-001 · Button</h3><div class="ds-row">{variants.map(v=><Button variant={v}>{v}</Button>)}</div><div class="ds-row">{sizes.map(s=><Button size={s} label={s==='icon'?'Ajouter':undefined}>{s==='icon'?'+':s}</Button>)}</div><div class="ds-row"><Button disabled>Désactivé</Button><Button busy>Chargement</Button></div><details><summary>Code source d'utilisation</summary><CodeBlock language="astro" code={'<Button variant="primary" size="md">Continue</Button>'}/></details></Frame>
+<Frame variant="hud"><h3>Playground</h3><div class="ds-playground"><RadioGroup name="ds-demo-variant" label="Variante" options={variants.map(v=>({label:v,value:v}))} value="primary"/><RadioGroup name="ds-demo-size" label="Taille" options={sizes.map(v=>({label:v,value:v}))} value="md"/><Checkbox id="ds-demo-disabled" label="Désactivé"/><button type="button" class="ds-button" id="ds-demo-button" data-variant="primary" data-size="md" aria-label="Bouton de démonstration">Demo</button><noscript>Les variantes statiques restent disponibles dans le catalogue.</noscript></div></Frame>
+<Card title="UI-007 · Card" eyebrow="EDITORIAL / EXAMPLE" variant="dotted"><p>Une surface éditoriale réutilisable.</p><details><summary>Code</summary><CodeBlock language="astro" code={'<Card title="Project" variant="cut">Content</Card>'}/></details></Card>
+</div></section>
+<section class="ds-catalog-group" id="ui-forms"><h3>02 / Formulaires</h3><div class="ds-grid">
+<Frame><h3>UI-020–024 · Fields</h3><Field id="demo-name" label="Nom" required help="Exemple de texte d’aide."><Input id="demo-name" required describedBy="demo-name-help" placeholder="Gcompi"/></Field><Field id="demo-email" label="Email" error="Adresse invalide (exemple)."><Input id="demo-email" type="email" value="example" invalid describedBy="demo-email-error"/></Field><Field id="demo-note" label="Notes"><Textarea id="demo-note"/></Field><Field id="demo-category" label="Catégorie"><Select id="demo-category" options={choices} value="dev"/></Field><details><summary>Code</summary><CodeBlock language="astro" code={'<Field id="name" label="Name"><Input id="name" /></Field>'}/></details></Frame>
+<Frame variant="cut"><h3>UI-025–027 · Choices</h3><Checkbox id="demo-choice" label="Notifications" checked/><Checkbox id="demo-switch" label="Mode compact" variant="switch"/><Checkbox id="demo-disabled" label="Indisponible" disabled/><RadioGroup name="demo-radio" label="Rubrique" options={choices} value="dev"/><details><summary>Code</summary><CodeBlock language="astro" code={'<Checkbox id="notifications" label="Notifications" checked />'}/></details></Frame>
+</div></section>
+<section class="ds-catalog-group" id="ui-feedback"><h3>03 / Feedback</h3><div class="ds-grid">
+<Frame><h3>UI-015 · Badge</h3><div class="ds-row"><Badge>Neutral</Badge><Badge variant="success">Success</Badge><Badge variant="warning">Warning</Badge><Badge variant="info">Info</Badge><Badge variant="danger">Error</Badge></div><Alert title="UI-060 · Information">Message statique, sans annonce live inutile.</Alert><Alert title="Attention" variant="warning">Vérifiez les données avant validation.</Alert></Frame>
+<Frame><h3>UI-062 · Progress</h3><Progress id="demo-progress" label="Progression fictive" value={72}/><EmptyState title="Aucun résultat" description="Exemple d’état vide."/></Frame>
+</div></section>
+<section class="ds-catalog-group" id="ui-navigation"><h3>04 / Navigation et overlays</h3><div class="ds-grid">
+<Frame><h3>UI-042 · Breadcrumb</h3><Breadcrumb label="Fil d’Ariane de démonstration" items={[{label:'Accueil',href:'/'},{label:'Design system',href:'#main'},{label:'Catalogue'}]}/><Accordion items={[{title:'HTML First',content:'Utiliser les éléments sémantiques du navigateur.'},{title:'CSS First',content:'Privilégier les styles et animations natives.'}]}/></Frame>
+<Frame><h3>UI-048 · Dialog</h3><Dialog id="demo-native-dialog" title="Dialogue natif" triggerLabel="Ouvrir" closeLabel="Fermer"><p>Une interaction minimale reposant sur le navigateur.</p></Dialog><details><summary>Code</summary><CodeBlock language="astro" code={'<Dialog id="example" title="Example" triggerLabel="Open" closeLabel="Close">Content</Dialog>'}/></details></Frame>
+</div></section>
+<section class="ds-catalog-group" id="ui-data"><h3>05 / Données et code</h3><Frame><Table caption="UI-065 · Exemples synthétiques" headers={['Composant','Statut']} rows={ [['Button','Implémenté'],['Dialog','À valider']] }/><CodeBlock language="html" code={'<details><summary>More</summary>Content</details>'}/></Frame></section>
+</div></div>
+<script>
+const preview=document.querySelector<HTMLButtonElement>('#ds-demo-button');
+const playground=preview?.closest('.ds-playground');
+playground?.addEventListener('change',()=>{
+ if(!preview)return;
+ const variant=playground.querySelector<HTMLInputElement>('input[name="ds-demo-variant"]:checked')?.value;
+ const size=playground.querySelector<HTMLInputElement>('input[name="ds-demo-size"]:checked')?.value;
+ if(variant)preview.dataset.variant=variant;
+ if(size){preview.dataset.size=size;preview.textContent=size==='icon'?'+':'Demo';}
+ preview.disabled=playground.querySelector<HTMLInputElement>('#ds-demo-disabled')?.checked??false;
+});
+</script>
