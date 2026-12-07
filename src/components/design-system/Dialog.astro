@@ -1,0 +1,16 @@
+---
+interface Props { id:string; title:string; triggerLabel:string; closeLabel:string }
+const {id,title,triggerLabel,closeLabel}=Astro.props;
+---
+<div class="ds-dialog-host"><button type="button" class="ds-button" data-dialog-open={id} aria-haspopup="dialog">{triggerLabel}</button>
+<dialog {id} aria-labelledby={id+'-title'}><h2 id={id+'-title'}>{title}</h2><slot/><form method="dialog"><button class="ds-button" autofocus>{closeLabel}</button></form></dialog>
+</div>
+<script>
+document.addEventListener('click',event=>{
+  if(!(event.target instanceof Element))return;
+  const trigger=event.target.closest<HTMLButtonElement>('[data-dialog-open]');
+  if(!trigger)return;
+  const dialog=document.getElementById(trigger.dataset.dialogOpen||'');
+  if(dialog instanceof HTMLDialogElement&&!dialog.open)dialog.showModal();
+});
+</script>
