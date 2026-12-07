@@ -1,0 +1,5 @@
+---
+interface Props { label:string; items:{label:string;href:string;current?:boolean}[] }
+const {label,items}=Astro.props;
+---
+<nav aria-label={label}><ul class="ds-inline-list">{items.map(p=><li><a href={p.href} aria-current={p.current?'page':undefined}>{p.label}</a></li>)}</ul></nav>
