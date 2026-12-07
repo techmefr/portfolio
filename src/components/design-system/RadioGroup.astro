@@ -1,0 +1,7 @@
+---
+interface Props { name:string; label:string; options:{value:string;label:string;disabled?:boolean}[]; value?:string; required?:boolean; disabled?:boolean }
+const {name,label,options,value,required,disabled}=Astro.props;
+---
+<fieldset class="ds-fieldset" {disabled}><legend>{label}</legend>
+{options.map(o=><label class="ds-choice"><input type="radio" {name} value={o.value} checked={o.value===value} disabled={o.disabled} {required}/><span>{o.label}</span></label>)}
+</fieldset>
