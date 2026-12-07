@@ -1,0 +1,5 @@
+---
+interface Props { label:string }
+const {label}=Astro.props;
+---
+<div class="ds-gallery" tabindex="0" role="region" aria-label={label}><slot/></div>
