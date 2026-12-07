@@ -1,0 +1,5 @@
+---
+interface Props { items:{title:string;content:string;open?:boolean}[]; name?:string }
+const {items,name}=Astro.props;
+---
+<div class="ds-accordion">{items.map(item=><details open={item.open} {name}><summary>{item.title}</summary><div>{item.content}</div></details>)}</div>
