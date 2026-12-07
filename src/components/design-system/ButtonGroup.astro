@@ -1,0 +1,5 @@
+---
+interface Props { label:string }
+const {label}=Astro.props;
+---
+<div class="ds-row ds-button-group" role="group" aria-label={label}><slot/></div>
