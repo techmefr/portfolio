@@ -1,0 +1,5 @@
+---
+interface Props { label:string; busy?:boolean }
+const {label,busy=true}=Astro.props;
+---
+<div class="ds-skeleton" aria-busy={busy}><span>{label}</span>{busy&&<div aria-hidden="true" class="ds-skeleton-bars"><i></i><i></i><i></i></div>}</div>
