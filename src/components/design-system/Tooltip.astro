@@ -1,0 +1,5 @@
+---
+interface Props { id:string; text:string; label:string }
+const {id,text,label}=Astro.props;
+---
+<span class="ds-tooltip"><button type="button" class="ds-button" aria-describedby={id}>{label}</button><span class="ds-tooltip-text" id={id} role="tooltip">{text}</span></span>
