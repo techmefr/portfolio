@@ -1,0 +1,5 @@
+---
+interface Props { id:string; label:string; min?:number; max?:number; step?:number; value:number; name?:string; disabled?:boolean }
+const {id,label,min=0,max=100,step=1,value,name=id,disabled}=Astro.props;
+---
+<div class="ds-field"><label for={id}>{label}</label><input type="range" {id} {name} {min} {max} {step} {value} {disabled}/><small>{min} – {max}</small></div>
