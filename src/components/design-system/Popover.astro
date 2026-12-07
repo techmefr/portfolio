@@ -2,4 +2,4 @@
 interface Props { id:string; label:string }
 const {id,label}=Astro.props;
 ---
-<details class="ds-disclosure"><summary class="ds-button">{label}</summary><div class="ds-disclosure-panel"><slot/></div></details>
+<details class="ds-disclosure" id={id}><summary class="ds-button">{label}</summary><div class="ds-disclosure-panel"><slot/></div></details>
