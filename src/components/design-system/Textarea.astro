@@ -1,0 +1,5 @@
+---
+interface Props { id:string; name?:string; value?:string; rows?:number; required?:boolean; disabled?:boolean; describedBy?:string; invalid?:boolean }
+const {id,name=id,value='',rows=4,required,disabled,describedBy,invalid}=Astro.props;
+---
+<textarea class="ds-control" {id} {name} {rows} {required} {disabled} aria-describedby={describedBy} aria-invalid={invalid||undefined}>{value}</textarea>
