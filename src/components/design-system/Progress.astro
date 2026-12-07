@@ -1,0 +1,6 @@
+---
+interface Props { id:string; label:string; value:number; max?:number }
+const {id,label,value,max=100}=Astro.props;
+if(!Number.isFinite(max)||max<=0||!Number.isFinite(value)||value<0||value>max)throw new RangeError('Invalid progress');
+---
+<div class="ds-field"><label for={id}>{label}: {value} / {max}</label><progress {id} {value} {max}>{value} / {max}</progress></div>
