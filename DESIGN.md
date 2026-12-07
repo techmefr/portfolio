@@ -8,6 +8,10 @@ Status: approved direction; proposed implementation tokens and budgets to valida
 
 This document is the normative design and UX reference for Gcompi. It supersedes the former purple/Razer-green visual direction in the README. It does not assert that the current implementation already conforms. Preserve the static, resilient architecture while migrating progressively.
 
+## Implementation catalogs
+
+Maintain [COMPONENTS.md](COMPONENTS.md), [GRAPHICS.md](GRAPHICS.md), [MOTION.md](MOTION.md) and [BLOCKS.md](BLOCKS.md) as the implementation backlog. This DESIGN.md remains authoritative for design and architecture. Use stable catalog IDs in specs, examples and implementation tasks; distinguish planned, prototype, implemented and validated states. Record validation evidence before marking any item validated.
+
 ## 1. Purpose and identity
 
 Gcompi is a personal technology publication, public knowledge base, experimental laboratory and open-source showcase. It covers software development, AI, technology, open source, tools, techniques, architecture and personal projects. It helps readers learn, discover useful resources, follow releases and find previous work. The professional portfolio is one part of this ecosystem, not the entire product.
