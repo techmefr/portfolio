@@ -66,3 +66,20 @@ details summary{cursor:pointer;padding:.7rem 0} details+details{border-top:1px s
 .ds-table caption{text-align:left;font-weight:600;padding-block:.5rem}
 .ds-dialog-host dialog{margin:auto}.ds-dialog-host dialog>*+*{margin-top:1rem}
 @media(max-width:760px){.ds-catalog-layout{grid-template-columns:1fr}.ds-catalog-nav{position:static;max-height:none;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}}
+
+.ds-inline-list{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+.ds-inline-list [aria-current="page"]{font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+.ds-link{text-underline-offset:.2em;color:var(--primary)}
+.ds-disclosure{position:relative}.ds-disclosure summary{width:fit-content;list-style:none}.ds-disclosure summary::-webkit-details-marker{display:none}
+.ds-disclosure summary::after{content:" +";margin-inline-start:.5rem}.ds-disclosure[open] summary::after{content:" −"}
+.ds-disclosure-panel{padding:var(--space-3);border:1px solid var(--input);background:var(--card);margin-top:var(--space-2)}
+.ds-avatar{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--input);border-radius:50%;overflow:hidden;font-family:var(--font-technical);background:var(--muted)}
+.ds-avatar img{object-fit:cover}.ds-skeleton-bars{display:grid;gap:var(--space-2);margin-top:var(--space-2)}
+.ds-skeleton-bars i{height:.75rem;background:var(--muted);display:block}.ds-skeleton-bars i:last-child{width:65%}
+.ds-separator{border:0;border-top:1px solid var(--border);margin-block:var(--space-4)}
+.ds-kbd{font-family:var(--font-technical);padding:.15em .4em;border:1px solid var(--input);border-radius:var(--radius)}
+.ds-input-group{display:flex;align-items:center;gap:var(--space-2);border:1px solid var(--input);padding:var(--space-2);min-width:0}
+.ds-input-group input{min-width:0;width:100%;font:inherit;background:var(--background);color:var(--foreground)}
+.ds-timeline{padding-inline-start:var(--space-5);display:grid;gap:var(--space-3)}
+.ds-timeline li>*{display:block}.ds-timeline time{font-family:var(--font-technical);color:var(--muted-foreground);font-size:var(--type-sm)}
+.ds-field input[type="range"]{width:100%;accent-color:var(--primary)}
