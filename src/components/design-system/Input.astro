@@ -1,0 +1,5 @@
+---
+interface Props { id:string; name?:string; type?:'text'|'email'|'password'|'search'|'number'|'date'|'url'|'tel'; value?:string; placeholder?:string; required?:boolean; disabled?:boolean; invalid?:boolean; describedBy?:string; autocomplete?:string }
+const {id,name=id,type='text',value,placeholder,required,disabled,invalid,describedBy,autocomplete}=Astro.props;
+---
+<input class="ds-control" {id} {name} {type} {value} {placeholder} {required} {disabled} aria-invalid={invalid||undefined} aria-describedby={describedBy} {autocomplete}/>

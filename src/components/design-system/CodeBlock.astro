@@ -1,0 +1,17 @@
+---
+interface Props { code:string; language?:string; copyLabel?:string; copiedLabel?:string }
+const {code,language='html',copyLabel='Copy',copiedLabel='Copied'}=Astro.props;
+---
+<div class="ds-code"><div class="ds-row"><span class="ds-meta">{language}</span><button type="button" class="ds-button ds-copy" data-copy data-copied={copiedLabel}>{copyLabel}</button></div><pre><code>{code}</code></pre><span class="ds-copy-status" role="status"></span></div>
+<script>
+document.addEventListener('click',async event=>{
+ if(!(event.target instanceof Element))return;
+ const button=event.target.closest<HTMLButtonElement>('[data-copy]');
+ const host=button?.closest('.ds-code');
+ const code=host?.querySelector('code');
+ const status=host?.querySelector('[role=status]');
+ if(!button||!code||!status)return;
+ try{await navigator.clipboard.writeText(code.textContent||'');status.textContent=button.dataset.copied||'Copied';}
+ catch{status.textContent='Select the code to copy manually.';}
+});
+</script>

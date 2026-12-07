@@ -1,0 +1,5 @@
+---
+interface Props { id:string; label:string; accept?:string; multiple?:boolean; name?:string }
+const {id,label,accept,multiple,name=id}=Astro.props;
+---
+<div class="ds-field"><label for={id}>{label}</label><input type="file" {id} {name} {accept} {multiple}/></div>

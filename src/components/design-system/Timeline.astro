@@ -1,0 +1,5 @@
+---
+interface Props { items:{date:string;label:string;description?:string}[] }
+const {items}=Astro.props;
+---
+<ol class="ds-timeline">{items.map(item=><li><time datetime={item.date}>{item.date}</time><strong>{item.label}</strong>{item.description&&<p>{item.description}</p>}</li>)}</ol>

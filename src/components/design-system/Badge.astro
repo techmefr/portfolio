@@ -1,0 +1,5 @@
+---
+interface Props { variant?:'neutral'|'success'|'warning'|'info'|'danger' }
+const {variant='neutral'}=Astro.props;
+---
+<span class="ds-badge" data-variant={variant}><slot/></span>

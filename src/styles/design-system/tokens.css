@@ -23,3 +23,13 @@
   --border:#34534b; --input:#719487; --ring:#b0f4d1; --destructive:#ff9b9d; --destructive-foreground:#10251c;
   --success:#99e6bf; --warning:#f3ce86; --info:#a2cded; --magazine:#99e6bf; --learn:#a2cded; --tools:#79bdb9; --open-source:#a7d49a; --projects:#cdb8e6; --lab:#f3ce86; --network:#abc7bc;
 }
+
+/* Foundation scales: spacing, layout and typography, independent of framework. */
+:root {
+ --space-1:.25rem; --space-2:.5rem; --space-3:.75rem; --space-4:1rem;
+ --space-5:1.5rem; --space-6:2rem; --space-7:3rem; --space-8:4rem; --space-9:6rem;
+ --layout-max:1440px; --reading-width:70ch; --layout-gutter:clamp(1rem,4vw,3rem);
+ --grid-gap:clamp(1rem,2vw,2rem); --type-xs:.75rem; --type-sm:.875rem; --type-base:1rem;
+ --type-lg:1.25rem; --type-heading:clamp(1.7rem,3vw,2.7rem); --type-display:clamp(2.5rem,6vw,5rem);
+ --control-min:44px; --dot-pitch-compact:4px; --dot-pitch-display:10px;
+}
