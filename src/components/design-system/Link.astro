@@ -1,0 +1,5 @@
+---
+interface Props { href:string; external?:boolean }
+const {href,external=false}=Astro.props;
+---
+<a class="ds-link" {href}><slot/>{external&&<span aria-hidden="true"> ↗</span>}</a>
