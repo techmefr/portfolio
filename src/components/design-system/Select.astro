@@ -1,0 +1,7 @@
+---
+interface Props { id:string; name?:string; options:{value:string;label:string;disabled?:boolean}[]; value?:string; required?:boolean; disabled?:boolean; describedBy?:string; invalid?:boolean }
+const {id,name=id,options,value,required,disabled,describedBy,invalid}=Astro.props;
+---
+<select class="ds-control" {id} {name} {required} {disabled} aria-describedby={describedBy} aria-invalid={invalid||undefined}>
+{options.map(o=><option value={o.value} selected={o.value===value} disabled={o.disabled}>{o.label}</option>)}
+</select>
