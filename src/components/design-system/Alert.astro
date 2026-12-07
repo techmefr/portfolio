@@ -1,0 +1,5 @@
+---
+interface Props { title:string; variant?:'neutral'|'success'|'warning'|'info'|'danger' }
+const {title,variant='info'}=Astro.props;
+---
+<aside class="ds-alert" data-variant={variant}><strong>{title}</strong><div><slot/></div></aside>
