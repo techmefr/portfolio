@@ -16,7 +16,7 @@ Coverage is inspired by the shadcn component model, not an installed package or 
 | UI-004 | Link: text/standalone/external | Anchor (0) | Descriptive label and visible focus | 1 | P |
 | UI-005 | Toggle / toggle group | Button aria-pressed or native radios (N/0) | Correct single/multiple selection semantics | 2 | P |
 | UI-006 | Frame: standard/cut/HUD/dotted | Frame.astro, CSS (0) | Decorative clipping only; no focus clipping | 1 | I |
-| UI-007 | Card / item: editorial/compact/media | Article or section (0) | No nested interactive link targets | 1 | P |
+| UI-007 | Card / item: editorial/compact/media | Article or section (0) | No nested interactive link targets | 1 | I |
 | UI-008 | Separator / section index | hr or decorative line and heading (0) | Semantic hierarchy preserved | 1 | P |
 | UI-009 | Aspect ratio / container / grid | CSS (0) | Responsive without overflow | 1 | P |
 | UI-010 | Resizable panels | CSS resize or keyboard-capable script (N) | Keyboard alternative, min/max bounds | 3 | P |
@@ -24,21 +24,21 @@ Coverage is inspired by the shadcn component model, not an installed package or 
 | UI-012 | Annotation / technical figure / ruler | Figure, CSS and SVG (0) | Reflow external annotations on mobile | 1 | P |
 | UI-013 | Kbd / keyboard shortcut | kbd element (0) | Readable labels on all platforms | 2 | P |
 | UI-014 | Avatar / avatar group | Image plus initials fallback (0) | Meaningful alt text or decorative alternative | 2 | P |
-| UI-015 | Badge / status tag | Text and CSS (0) | State never color only; extract preview example | 1 | X |
+| UI-015 | Badge / status tag | Text and CSS (0) | State never color only; extract preview example | 1 | I |
 | UI-016 | Typography / prose / code text | Semantic elements, tokenized CSS (0) | Reading width, fluid scale, code wrapping | 1 | X |
 
 ## Forms
 
 | ID | Item / variants | Preferred implementation | Specific acceptance | Priority | Status |
 |---|---|---|---|---|---|
-| UI-020 | Field / label / help / error | Label, fieldset, describedby (0) | Explicit association and error text; extract preview | 1 | X |
-| UI-021 | Input: text/email/password/search/number | Native input (0) | Autofill, validation, inputmode; extract preview | 1 | X |
-| UI-022 | Textarea | Native textarea (0) | Resize, label, error state | 1 | P |
+| UI-020 | Field / label / help / error | Label, fieldset, describedby (0) | Explicit association and error text; extract preview | 1 | I |
+| UI-021 | Input: text/email/password/search/number | Native input (0) | Autofill, validation, inputmode; extract preview | 1 | I |
+| UI-022 | Textarea | Native textarea (0) | Resize, label, error state | 1 | I |
 | UI-023 | Input group / add-on | Native input and sibling elements (0) | Accessible name not replaced by decoration | 2 | P |
-| UI-024 | Native select | select (0) | Keyboard and touch; extract preview | 1 | X |
-| UI-025 | Checkbox | Native checkbox (0) | Mixed state if needed; extract preview | 1 | X |
-| UI-026 | Radio group | fieldset and radio inputs (0) | Arrow-key native behavior | 1 | P |
-| UI-027 | Switch | Checkbox with switch semantics where appropriate (0) | Label and checked state | 2 | P |
+| UI-024 | Native select | select (0) | Keyboard and touch; extract preview | 1 | I |
+| UI-025 | Checkbox | Native checkbox (0) | Mixed state if needed; extract preview | 1 | I |
+| UI-026 | Radio group | fieldset and radio inputs (0) | Arrow-key native behavior | 1 | I |
+| UI-027 | Switch | Checkbox with switch semantics where appropriate (0) | Label and checked state | 2 | I |
 | UI-028 | Slider / range | Native range (0/N) | Value text and keyboard; multi-thumb only if justified | 2 | P |
 | UI-029 | Select / listbox custom | Native select first, evaluated headless (N/E) | Full keyboard and focus contract | 2 | P |
 | UI-030 | Combobox / autocomplete | Native datalist if sufficient, otherwise isolated script/headless (N/E) | Accessible options, escape, filtering and empty state | 2 | P |
@@ -53,13 +53,13 @@ Coverage is inspired by the shadcn component model, not an installed package or 
 |---|---|---|---|---|---|
 | UI-040 | Header / mobile navigation | nav, links, details or popover (0/N) | Skip link, language/theme access, current route | 1 | P |
 | UI-041 | Sidebar / contextual navigation | nav and CSS (0) | Current section, mobile disclosure | 1 | P |
-| UI-042 | Breadcrumb | Ordered list and links (0) | aria-current on current page | 1 | P |
+| UI-042 | Breadcrumb | Ordered list and links (0) | aria-current on current page | 1 | I |
 | UI-043 | Pagination | Links and nav (0) | Current page and real URLs | 2 | P |
 | UI-044 | Tabs | Links for routes; ARIA tab pattern for panels (0/N) | Arrow keys, selected panel and focus where true tabs | 2 | P |
 | UI-045 | Navigation menu | Links/disclosure first (0/N) | No ARIA menu role for ordinary site navigation | 1 | P |
 | UI-046 | Command palette / search | Search index plus native dialog (N) | Search page fallback; escape, keyboard, localized results | 1 | P |
-| UI-047 | Accordion / collapsible | details/summary (0) | Native semantics; extract preview; no hidden focus | 1 | X |
-| UI-048 | Dialog / alert dialog | Native dialog + minimal invocation (N) | Focus return, escape, accessible name; extract preview | 1 | X |
+| UI-047 | Accordion / collapsible | details/summary (0) | Native semantics; extract preview; no hidden focus | 1 | I |
+| UI-048 | Dialog / alert dialog | Native dialog + minimal invocation (N) | Focus return, escape, accessible name; extract preview | 1 | I |
 | UI-049 | Sheet / drawer | Dialog or nonmodal disclosure (N) | Correct modality and focus, mobile reflow | 2 | P |
 | UI-050 | Popover | Native popover with fallback (0/N) | Escape, trigger association and placement | 2 | P |
 | UI-051 | Tooltip | CSS or native popover enhancement (0/N) | Focus/hover, dismissible, not essential content | 2 | P |
@@ -73,16 +73,16 @@ Coverage is inspired by the shadcn component model, not an installed package or 
 
 | ID | Item / variants | Preferred implementation | Specific acceptance | Priority | Status |
 |---|---|---|---|---|---|
-| UI-060 | Alert / callout | Semantic region and text (0) | Live role only for dynamic announcements | 1 | P |
+| UI-060 | Alert / callout | Semantic region and text (0) | Live role only for dynamic announcements | 1 | I |
 | UI-061 | Toast / notifications | Isolated live region and script (N) | No sole delivery of critical errors; dismiss | 2 | P |
-| UI-062 | Progress | Native progress (0) | Accessible label and value; extract preview | 1 | X |
+| UI-062 | Progress | Native progress (0) | Accessible label and value; extract preview | 1 | I |
 | UI-063 | Spinner / skeleton | CSS (0) | Reduced motion; actual busy state and stable layout | 2 | P |
-| UI-064 | Empty / error state | Semantic text and action (0) | Explain next action, no fake data | 1 | P |
-| UI-065 | Table | Native table (0) | Caption, header scope, responsive overflow | 1 | X |
+| UI-064 | Empty / error state | Semantic text and action (0) | Explain next action, no fake data | 1 | I |
+| UI-065 | Table | Native table (0) | Caption, header scope, responsive overflow | 1 | I |
 | UI-066 | Data table | Native table, optional sort/filter script (N) | Accessible sort state, exact data, fallback | 2 | P |
 | UI-067 | Chart wrapper | Figure and graphic catalog renderer (0/N) | Exact data alternative; source and units | 1 | P |
 | UI-068 | Carousel / gallery | Scroll snap and anchors (0/N) | No forced autoplay; accessible controls; gallery preview | 1 | X |
-| UI-069 | Code block / terminal block | pre/code; optional copy (0/N) | Highlighting at build; copy feedback; no fake terminal | 1 | P |
+| UI-069 | Code block / terminal block | pre/code; optional copy (0/N) | Highlighting at build; copy feedback; no fake terminal | 1 | I |
 | UI-070 | Article card / tool card | Semantic article/link (0) | Real metadata, one primary link | 1 | P |
 | UI-071 | Project / repository card | Semantic article/link (0) | Real release and repo data, fallback | 1 | P |
 | UI-072 | Reading progress / article outline | Anchors + CSS progress; optional active tracking (0/N) | One combined outline; mobile fallback | 1 | P |
@@ -95,3 +95,7 @@ Start with UI-001–016, UI-020–026, UI-040–048 and UI-055–056; extract in
 
 ## Validation gate
 For each item record source path, examples in the showcase, actual build/typecheck results, keyboard/touch checks, both themes, narrow viewport and long FR/EN labels, contrast and focus visibility, reduced motion if relevant, and measured client JS. For complex widgets use appropriate ARIA authoring patterns and manual assistive technology checks. Mark V only with evidence. Current source evidence: src/components/design-system/Button.astro, Frame.astro, src/styles/design-system/system.css, src/pages/design-system/index.astro. No V status is asserted.
+
+## v0.2 implementation batch
+
+NativeCatalog.astro showcases the first reusable native controls, button variants, forms, feedback, breadcrumbs, accordion, dialog, table and code copying. Individual variants remain incomplete where the row calls for additional behavior. The status I means source exists, not validated. The interactive preview uses isolated browser scripts for theme persistence, dialog opening, clipboard and button variant selection. No React or new runtime dependency. CI build/typecheck and matrix tests are configured in .github/workflows/design-system.yml; inspect actual results before marking V.
