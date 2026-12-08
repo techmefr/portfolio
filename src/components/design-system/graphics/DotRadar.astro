@@ -1,0 +1,11 @@
+---
+import {radarPoints} from '../../../lib/graphics/geometry';
+interface Props{title:string;axes:{label:string;value:number}[]}
+const {title,axes}=Astro.props;
+const points=radarPoints(axes.map(a=>a.value/100));
+const outline=radarPoints(axes.map(()=>1));
+const str=(p:{x:number;y:number}[])=>p.map(x=>x.x+','+x.y).join(' ');
+---
+<figure class="ds-graphic"><figcaption>{title}<small>Normalized · 0–100%</small></figcaption>
+<svg viewBox="0 0 120 120" aria-hidden="true">{[.25,.5,.75,1].map(v=><polygon points={str(radarPoints(axes.map(()=>v)))} fill="none" stroke="var(--border)" stroke-width=".5" stroke-dasharray="1 2"/>)}{outline.map((p,i)=><g><line x1="60" y1="60" x2={p.x} y2={p.y} stroke="var(--border)" stroke-width=".5"/><text x={p.x} y={p.y} font-size="5" fill="var(--foreground)" text-anchor="middle">{i+1}</text></g>)}<polygon points={str(points)} fill="var(--dot-ink)" fill-opacity=".12" stroke="var(--dot-ink)" stroke-dasharray="1 2"/>{points.map(p=><circle cx={p.x} cy={p.y} r="2" fill="var(--dot-ink)"/>)}</svg>
+<table class="ds-table"><thead><tr><th scope="col">Axis</th><th scope="col">Value</th></tr></thead><tbody>{axes.map((a,i)=><tr><th scope="row">{i+1}. {a.label}</th><td>{a.value}%</td></tr>)}</tbody></table></figure>
