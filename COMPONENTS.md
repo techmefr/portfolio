@@ -41,7 +41,7 @@ Coverage is inspired by the shadcn component model, not an installed package or 
 | UI-027 | Switch | Checkbox with switch semantics where appropriate (0) | Label and checked state | 2 | I |
 | UI-028 | Slider / range | Native range (0/N) | Value text and keyboard; multi-thumb only if justified | 2 | X |
 | UI-029 | Select / listbox custom | Native select first, evaluated headless (N/E) | Full keyboard and focus contract | 2 | P |
-| UI-030 | Combobox / autocomplete | Native datalist if sufficient, otherwise isolated script/headless (N/E) | Accessible options, escape, filtering and empty state | 2 | P |
+| UI-030 | Combobox / autocomplete | Native datalist if sufficient, otherwise isolated script/headless (N/E) | Accessible options, escape, filtering and empty state | 2 | X |
 | UI-031 | Calendar / date picker | Native date input first (0/N) | Locale, date bounds, keyboard; no inaccessible custom grid | 2 | P |
 | UI-032 | OTP input | Single native input preferred (0/N) | Paste, autocomplete, no forced focus traps | 3 | P |
 | UI-033 | File input / dropzone | Native file input plus optional drag enhancement (0/N) | Keyboard selection, type/size feedback | 3 | X |
@@ -55,9 +55,9 @@ Coverage is inspired by the shadcn component model, not an installed package or 
 | UI-041 | Sidebar / contextual navigation | nav and CSS (0) | Current section, mobile disclosure | 1 | P |
 | UI-042 | Breadcrumb | Ordered list and links (0) | aria-current on current page | 1 | I |
 | UI-043 | Pagination | Links and nav (0) | Current page and real URLs | 2 | X |
-| UI-044 | Tabs | Links for routes; ARIA tab pattern for panels (0/N) | Arrow keys, selected panel and focus where true tabs | 2 | P |
+| UI-044 | Tabs | Links for routes; ARIA tab pattern for panels (0/N) | Arrow keys, selected panel and focus where true tabs | 2 | X |
 | UI-045 | Navigation menu | Links/disclosure first (0/N) | No ARIA menu role for ordinary site navigation | 1 | X |
-| UI-046 | Command palette / search | Search index plus native dialog (N) | Search page fallback; escape, keyboard, localized results | 1 | P |
+| UI-046 | Command palette / search | Search index plus native dialog (N) | Search page fallback; escape, keyboard, localized results | 1 | X |
 | UI-047 | Accordion / collapsible | details/summary (0) | Native semantics; extract preview; no hidden focus | 1 | I |
 | UI-048 | Dialog / alert dialog | Native dialog + minimal invocation (N) | Focus return, escape, accessible name; extract preview | 1 | I |
 | UI-049 | Sheet / drawer | Dialog or nonmodal disclosure (N) | Correct modality and focus, mobile reflow | 2 | P |
@@ -105,3 +105,7 @@ NativeCatalog.astro showcases the first reusable native controls, button variant
 The initial CI run built five pages successfully but failed Astro typechecking because the Node test imports were included in the browser/application tsconfig. The Node tests are now excluded from that config and remain a separate mandatory CI step. DotBar unused parameter removed. Added native range, file input, avatar, skeleton, link, button group, separator, keyboard key, input group, timeline, gallery, navigation and pagination examples. Popover and tooltip are disclosure fallbacks, not complete overlay implementations; their status remains X. No new dependencies. Full keyboard/browser tests and typography asset validation remain pending.
 
 Manual token contrast calculation: 19 foreground/background pairs in each theme passed the relevant 4.5:1 text or 3:1 control threshold. This does not certify rendered UI or RGAA compliance. Initial npm ci reported 11 vulnerabilities (1 critical, 9 high, 1 moderate); audit details and remediation remain required.
+
+## v0.2.3 first batch
+
+Native datalist autocomplete, section links styled as tabs, and disclosure-based catalog search. These are native-first prototypes, not complete ARIA tab panels or modal command palette. No framework dependencies. Full keyboard and browser verification still required.
