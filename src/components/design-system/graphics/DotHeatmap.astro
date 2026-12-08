@@ -1,0 +1,9 @@
+---
+import {heatMatrix,type HeatCell} from '../../../lib/graphics/geometry';
+interface Props {title:string;cells:HeatCell[];rows:number;columns:number;max:number;rowLabels?:string[];columnLabels?:string[]}
+const {title,cells,rows,columns,max,rowLabels=[],columnLabels=[]}=Astro.props;
+const matrix=heatMatrix(cells,rows,columns,max);
+---
+<figure class="ds-graphic"><figcaption>{title}<small>0 – {max} · × = missing</small></figcaption>
+<svg viewBox={`0 0 ${columns*15+4} ${rows*15+4}`} aria-hidden="true">{matrix.map(p=><g transform={`translate(${p.column*15+9} ${p.row*15+9})`}>{p.intensity===null?<path d="M-3 -3L3 3M3 -3L-3 3" stroke="var(--muted-foreground)" fill="none"/>:<circle r="5" fill="var(--dot-ink)" fill-opacity={.12+.88*p.intensity}/>}</g>)}</svg>
+<details><summary>Données exactes</summary><div class="ds-table-wrap" tabindex="0" role="region" aria-label={title}><table class="ds-table"><thead><tr><th scope="col">Index</th>{Array.from({length:columns},(_,i)=><th scope="col">{columnLabels[i]??i+1}</th>)}</tr></thead><tbody>{Array.from({length:rows},(_,r)=><tr><th scope="row">{rowLabels[r]??r+1}</th>{matrix.slice(r*columns,(r+1)*columns).map(p=><td>{p.value??'—'}</td>)}</tr>)}</tbody></table></div></details></figure>

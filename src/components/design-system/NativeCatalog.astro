@@ -32,7 +32,10 @@ import InputGroup from './InputGroup.astro';
 import Timeline from './Timeline.astro';
 import Tooltip from './Tooltip.astro';
 import Gallery from './Gallery.astro';
-const groups=[{id:'actions',label:'Actions'},{id:'forms',label:'Formulaires'},{id:'feedback',label:'Feedback'},{id:'navigation',label:'Navigation'},{id:'data',label:'Données'},{id:'extras',label:'Primitives'}];
+import Combobox from './Combobox.astro';
+import CommandSearch from './CommandSearch.astro';
+import SectionTabs from './SectionTabs.astro';
+const groups=[{id:'actions',label:'Actions'},{id:'forms',label:'Formulaires'},{id:'feedback',label:'Feedback'},{id:'navigation',label:'Navigation'},{id:'data',label:'Données'},{id:'extras',label:'Primitives'},{id:'search',label:'Recherche'}];
 const variants=['primary','secondary','outline','ghost','destructive','hud'] as const;
 const sizes=['sm','md','lg','icon'] as const;
 const choices=[{value:'dev',label:'Développement'},{value:'oss',label:'Open source'}];
@@ -65,6 +68,7 @@ const choices=[{value:'dev',label:'Développement'},{value:'oss',label:'Open sou
 <Frame><h3>Navigation</h3><Navigation label="Exemple de navigation" items={[{label:'Actions',href:'#ui-actions'},{label:'Données',href:'#ui-data'}]}/><Pagination label="Pagination illustrative" pages={[{label:'1',href:'#ui-actions'},{label:'2',href:'#ui-forms'}]}/><Popover id="demo-popover" label="Informations"><p>Disclosure native en attendant le popover amélioré.</p></Popover><Tooltip id="demo-tooltip" label="Aide" text="Aide accessible par ouverture native, sans survol obligatoire."/></Frame>
 <Frame><h3>Contenus</h3><Skeleton label="Exemple de chargement"/><Timeline items={[{date:'2026-12-01',label:'Exemple de version',description:'Donnée illustrative'}]}/><Gallery label="Galerie illustrative"><Card title="Premier exemple"/><Card title="Second exemple"/></Gallery></Frame>
 </div></section>
+<section class="ds-catalog-group" id="ui-search"><h3>07 / Recherche et navigation</h3><div class="ds-grid"><Frame><h3>UI-030 · Native autocomplete</h3><Combobox id="demo-autocomplete" label="Rubrique" options={['Development','Open source','Lab','Magazine']}/></Frame><Frame><h3>UI-046 · Search disclosure</h3><CommandSearch id="demo-command" label="Rechercher dans le catalogue" items={groups.map(g=>({label:g.label,href:'#ui-'+g.id}))}/></Frame><Frame><h3>UI-044 · Section navigation</h3><SectionTabs label="Navigation par liens" items={[{label:'UI',href:'#components'},{label:'Graphics',href:'#graphics'},{label:'Motion',href:'#motion'}]}/></Frame></div></section>
 </div></div>
 <script>
 const preview=document.querySelector<HTMLButtonElement>('#ds-demo-button');

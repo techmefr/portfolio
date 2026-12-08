@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {scale,lineSegments,scatterPoints,heatMatrix,radarPoints,distribution,histogram,daySeries,rasterPixels,asciiRaster,spherePixels} from '../../src/lib/graphics/geometry.ts';
+test('scale handles signed and irregular domains',()=>{assert.equal(scale(0,[-10,10],[0,100]),50);assert.throws(()=>scale(0,[0,0],[0,1]));assert.throws(()=>scale(NaN,[0,1],[0,1]));});
+test('line coordinates are proportional and missing samples break segments',()=>{const r=lineSegments([{x:0,y:0},{x:2,y:2},{x:4,y:null},{x:10,y:10}],[0,10],[0,10],100,100);assert.deepEqual(r,[[{x:0,y:100},{x:20,y:80}],[{x:100,y:0}]]);assert.throws(()=>lineSegments([{x:2,y:0},{x:1,y:0}],[0,10],[0,10]));});
+test('scatter rejects outside domains and keeps exact coordinates',()=>{assert.deepEqual(scatterPoints([{x:1,y:2}],[0,2],[0,4],100,100),[{x:50,y:50}]);assert.throws(()=>scatterPoints([{x:3,y:2}],[0,2],[0,4]));});
+test('heatmap distinguishes zero and missing, rejects duplicates',()=>{assert.deepEqual(heatMatrix([{row:0,column:0,value:0}],1,2,10).map(p=>p.intensity),[0,null]);assert.throws(()=>heatMatrix([{row:0,column:0,value:1},{row:0,column:0,value:2}],1,1,10));});
+test('radar normalizes and validates axes',()=>{assert.equal(radarPoints([1,0,0])[0].y,10);assert.throws(()=>radarPoints([1,2,0]));});
+test('distribution allocates exactly N deterministic cells',()=>{assert.deepEqual(distribution([1,1,1],10),[4,3,3]);assert.deepEqual(distribution([0,5],100),[0,100]);assert.throws(()=>distribution([0,0]));});
+test('histogram includes right edge only in final bin',()=>{assert.deepEqual(histogram([0,1,2,3],[0,1,2,3]),[1,1,2]);assert.throws(()=>histogram([-1],[0,1]));});
+test('dates validate leap years and sort in UTC',()=>{assert.equal(daySeries([{date:'2024-03-01',value:1},{date:'2024-02-29',value:null}])[0].date,'2024-02-29');assert.throws(()=>daySeries([{date:'2025-02-29',value:1}]));});
+test('raster and ascii preserve dimensions and quantize deterministically',()=>{assert.equal(asciiRaster([0,1,1,0],2,2,' #'),' #\n# ');assert.throws(()=>rasterPixels([2],1,1));assert.deepEqual(spherePixels(8,8),spherePixels(8,8));});

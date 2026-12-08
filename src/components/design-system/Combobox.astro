@@ -1,0 +1,5 @@
+---
+interface Props{ id:string;label:string;options:string[];name?:string }
+const {id,label,options,name=id}=Astro.props;
+---
+<div class="ds-field"><label for={id}>{label}</label><input {id} {name} list={id+'-options'}/><datalist id={id+'-options'}>{options.map(value=><option {value}/>)}</datalist></div>

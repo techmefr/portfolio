@@ -1,0 +1,16 @@
+---
+import {daySeries} from '../../../lib/graphics/geometry';
+interface Props{title:string;days:{date:string;value:number|null}[];max:number}
+const {title,days,max}=Astro.props;
+const sorted=daySeries(days);
+if(!Number.isFinite(max)||max<=0||sorted.some(d=>d.value!==null&&d.value>max))throw new RangeError('Invalid calendar domain');
+const start=sorted[0]?.time??0,end=sorted.at(-1)?.time??start;
+const offset=(new Date(start).getUTCDay()+6)%7;
+const count=Math.round((end-start)/86400000)+1;
+if(count>366)throw new RangeError('Calendar supports at most 366 days');
+const index=new Map(sorted.map(d=>[d.time,d.value]));
+const cells=Array.from({length:count},(_,i)=>({date:new Date(start+i*86400000).toISOString().slice(0,10),value:index.get(start+i*86400000)??null,x:Math.floor((i+offset)/7),y:(i+offset)%7}));
+---
+<figure class="ds-graphic"><figcaption>{title}<small>UTC · 0–{max} · × = missing</small></figcaption>
+{sorted.length?<svg viewBox={`0 0 ${Math.ceil((count+offset)/7)*14} 98`} aria-hidden="true">{cells.map(c=><g transform={`translate(${c.x*14+7} ${c.y*14+7})`}>{c.value===null?<path d="M-3 -3L3 3M3 -3L-3 3" stroke="var(--muted-foreground)"/>:<circle r="5" fill="var(--dot-ink)" fill-opacity={.12+.88*c.value/max}/>}</g>)}</svg>:<p>No data</p>}
+<details><summary>Données exactes</summary><table class="ds-table"><thead><tr><th scope="col">Date</th><th scope="col">Value</th></tr></thead><tbody>{sorted.length?cells.map(c=><tr><th scope="row">{c.date}</th><td>{c.value??'—'}</td></tr>):null}</tbody></table></details></figure>
