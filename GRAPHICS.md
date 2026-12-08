@@ -11,19 +11,19 @@ Nothing is the reference for graphic expression, not a brand to reproduce. Dots 
 | ID | Item / variants | Preferred implementation | Specific acceptance | Priority | Status |
 |---|---|---|---|---|---|
 | GR-001 | DotBar: vertical/horizontal/grouped/stacked | Pure TS + static SVG (0) | Zero baseline, exact table, quantization; current simple nonnegative variant only | 1 | I |
-| GR-002 | DotLine: single/multi series | SVG markers and line (0) | True time/value coordinates, gaps, no misleading smoothing | 1 | P |
-| GR-003 | DotArea: single/stacked | SVG boundary and pattern fill (0) | Correct baseline and stack totals | 2 | P |
-| GR-004 | DotScatter / bubble | SVG (0) | Exact coordinates; size encodes area if used | 2 | P |
-| GR-005 | DotRadar | SVG (0) | Normalized domains and units explicitly documented | 2 | P |
-| GR-006 | DotHeatmap | SVG or HTML grid (0) | Legend, missing vs zero, exact data | 1 | P |
-| GR-007 | DotCalendar / activity | HTML/SVG (0) | Real dates, timezone, missing data; no fake activity | 1 | P |
+| GR-002 | DotLine: single/multi series | SVG markers and line (0) | True time/value coordinates, gaps, no misleading smoothing | 1 | X |
+| GR-003 | DotArea: single/stacked | SVG boundary and pattern fill (0) | Correct baseline and stack totals | 2 | X |
+| GR-004 | DotScatter / bubble | SVG (0) | Exact coordinates; size encodes area if used | 2 | X |
+| GR-005 | DotRadar | SVG (0) | Normalized domains and units explicitly documented | 2 | X |
+| GR-006 | DotHeatmap | SVG or HTML grid (0) | Legend, missing vs zero, exact data | 1 | X |
+| GR-007 | DotCalendar / activity | HTML/SVG (0) | Real dates, timezone, missing data; no fake activity | 1 | X |
 | GR-008 | DotRing / circular progress | Pure TS + SVG (0) | Exact percentage, valid domain; disclose discrete cells | 1 | I |
 | GR-009 | DotGauge | SVG (0) | Explicit min/max and thresholds | 2 | P |
 | GR-010 | DotProgress / segmented bar | Native progress or SVG (0) | Exact value and accessible label | 1 | P |
-| GR-011 | DotDistribution / waffle | SVG (0) | Unit mapping and rounding explicitly stated | 2 | P |
-| GR-012 | DotHistogram | SVG (0) | Correct bin boundaries and frequencies | 2 | P |
+| GR-011 | DotDistribution / waffle | SVG (0) | Unit mapping and rounding explicitly stated | 2 | X |
+| GR-012 | DotHistogram | SVG (0) | Correct bin boundaries and frequencies | 2 | X |
 | GR-013 | DotTimeline | SVG/HTML (0) | Chronological scale, actual dates | 1 | P |
-| GR-014 | DotSparkline | SVG (0) | Context and accessible trend; no misleading domain | 2 | P |
+| GR-014 | DotSparkline | SVG (0) | Context and accessible trend; no misleading domain | 2 | X |
 | GR-015 | DotDonut / pie | SVG (0) | Shares sum correctly, readable labels, exact table | 2 | P |
 | GR-016 | DotTreemap | SVG (0) | Area proportional to values; matrix only if accurate | 3 | P |
 | GR-017 | Chart legend / axis / grid / annotation | SVG/HTML (0) | Readable labels, units and non-color cues | 1 | P |
@@ -35,14 +35,14 @@ Nothing is the reference for graphic expression, not a brand to reproduce. Dots 
 |---|---|---|---|---|---|
 | GR-020 | DotTerrain / landscape | Deterministic static SVG (0) | Decorative fallback; optimize current point count | 1 | I |
 | GR-021 | DotImage / photo matrix | Build-time raster sampling to SVG/image (0) | Original image accessible; alt text; responsive sizes | 1 | P |
-| GR-022 | AsciiImage / AsciiHeader | Build-time character mapping (0) | Decorative characters hidden from AT; real text equivalent | 1 | P |
-| GR-023 | DitherImage / duotone | Build-time conversion and CSS layers (0) | Preserve essential screenshot detail; original available | 1 | P |
-| GR-024 | DotSphere / globe | Static projected geometry (0) | No invented geographic data; live version optional | 2 | P |
-| GR-025 | DotWave / waveform | SVG or CSS (0) | If data-driven preserve samples; distinguish decoration | 2 | P |
-| GR-026 | DotNetwork / architecture | SVG nodes/links plus HTML text (0) | Preserve topology and direction, readable labels | 1 | P |
-| GR-027 | DotFlow / sequence | SVG and ordered steps (0) | Meaningful sequence and relationships | 1 | P |
+| GR-022 | AsciiImage / AsciiHeader | Build-time character mapping (0) | Decorative characters hidden from AT; real text equivalent | 1 | X |
+| GR-023 | DitherImage / duotone | Build-time conversion and CSS layers (0) | Preserve essential screenshot detail; original available | 1 | X |
+| GR-024 | DotSphere / globe | Static projected geometry (0) | No invented geographic data; live version optional | 2 | X |
+| GR-025 | DotWave / waveform | SVG or CSS (0) | If data-driven preserve samples; distinguish decoration | 2 | X |
+| GR-026 | DotNetwork / architecture | SVG nodes/links plus HTML text (0) | Preserve topology and direction, readable labels | 1 | X |
+| GR-027 | DotFlow / sequence | SVG and ordered steps (0) | Meaningful sequence and relationships | 1 | X |
 | GR-028 | DotIcon / pictogram | SVG symbol (0) | Readable silhouette; conventional small control icon fallback | 2 | P |
-| GR-029 | DotText / DotNumber | SVG glyph grid or reviewed font (0) | Semantic text equivalent; display only | 2 | P |
+| GR-029 | DotText / DotNumber | SVG glyph grid or reviewed font (0) | Semantic text equivalent; display only | 2 | X |
 | GR-030 | DotGrid / blueprint background | CSS radial gradients (0) | Low contrast behind content; decorative only; preview class | 1 | X |
 | GR-031 | DotGradient / halftone | CSS or static SVG (0) | Theme tokens and controlled density | 2 | P |
 | GR-032 | Grain / pixel grid / linework | CSS/SVG (0) | No readability or performance degradation | 2 | P |
@@ -69,3 +69,7 @@ Inputs: typed data, units, labels, series, domain, missing policy, source/date; 
 
 ## Delivery
 First improve GR-001, GR-008, GR-040 (tests, scale/rounding disclosures and conventional comparisons), then GR-002/006/007/021/022/026. Add optimized SVG patterns and image pipeline before dynamic renderers. Record performance and asset sizes in the showcase; no fixed universal dot threshold. Current evidence: src/lib/graphics/matrix.ts, DotBar.astro, DotRing.astro, DotTerrain.astro and preview CSS. No validated status claimed.
+
+## v0.3 first batch
+
+Pure geometry.ts implements scales, gap-aware line segments, scatter, heatmap, radar, largest-remainder allocation, histograms, UTC dates and normalized raster/ASCII mapping. Static Astro renderers and GraphicsCatalog demonstrate 19 examples. Prototype status deliberately remains X for partial variants. Raster inputs are synthetic numeric grids, not a decoded photo pipeline. No full font/icon library, dynamic graphics renderer or external Dots Engine dependency. Automated geometry tests cover numeric boundaries and missing data; browser validation remains pending. All new graphics render at build time with no client graphics script.
