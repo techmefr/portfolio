@@ -521,3 +521,7 @@ Distribute semantic markup, portable CSS, token contracts, optional pure TypeScr
 ### Acceptance
 
 Every new client-side dependency requires documented purpose, alternatives considered, browser compatibility, accessibility and measured payload cost. Static content must remain readable and navigable with JavaScript disabled. Verify keyboard, touch, reduced motion and both themes. Do not silently restore React-based shadcn as the default. The existing native preview remains a valid starting point; this decision does not certify its build or accessibility.
+
+## Approved architecture v2 — editorial delivery
+
+Astro remains static and HTML/CSS-first. Strapi 5 with PostgreSQL is the editorial source of truth; GitHub remains authoritative for executable libraries, registry manifests, tests and releases. Fetch published content at build time through a server-only REST adapter; use nexdk only after compatibility is verified. Keep the existing Astro root until migration to apps/web is safe. Docker Compose provides persistent database and media storage; Caddy/TLS, authenticated rebuild hooks and protected draft preview are production requirements, not completed features. Never expose CMS tokens to browser bundles. Preserve existing routes and local content during migration. The CMS administration may use its native React stack; the public frontend must not. Prioritize a working editorial workflow over exhaustive catalog implementation.
