@@ -1,0 +1,49 @@
+---
+import Frame from '../Frame.astro';
+import DotBar from '../DotBar.astro';
+import DotRing from '../DotRing.astro';
+import DotTerrain from '../DotTerrain.astro';
+import DotPlot from './DotPlot.astro';
+import DotHeatmap from './DotHeatmap.astro';
+import DotRadar from './DotRadar.astro';
+import DotRaster from './DotRaster.astro';
+import DotNetwork from './DotNetwork.astro';
+import DotWaffle from './DotWaffle.astro';
+import DotCalendar from './DotCalendar.astro';
+import {spherePixels,histogram} from '../../../lib/graphics/geometry';
+const sample=[{x:0,y:2},{x:1,y:5},{x:3,y:4},{x:4,y:null},{x:6,y:8},{x:9,y:6},{x:10,y:9}];
+const scatter=[{x:1,y:3},{x:2,y:6},{x:2,y:4},{x:4,y:5},{x:7,y:8},{x:9,y:7}];
+const globe=spherePixels(28,28).map(p=>p.intensity);
+const wave=Array.from({length:48*16},(_,i)=>{const x=i%48,y=Math.floor(i/48);return Math.max(0,1-Math.abs(y-7.5-5*Math.sin(x/5))/3);});
+const heat=Array.from({length:35},(_,i)=>({row:Math.floor(i/7),column:i%7,value:i%9===0?null:i*7%11}));
+const dates=Array.from({length:56},(_,i)=>({date:new Date(Date.UTC(2026,0,i+1)).toISOString().slice(0,10),value:i%11===0?null:i*7%10}));
+const bins=histogram([0,1,1,3,4,4,5,7,9,10],[0,2,4,6,8,10]);
+const glyph=['01110','10001','10000','10111','10001','10001','01110'].join('').split('').map(Number);
+---
+<p class="ds-meta">SYNTHETIC DATA / STATIC SVG / NO GRAPHICS RUNTIME</p>
+<nav class="ds-row" aria-label="Familles graphiques"><a href="#gr-charts">Charts</a><a href="#gr-raster">Illustrations</a><a href="#gr-diagrams">Diagrams</a></nav>
+<section id="gr-charts" class="ds-catalog-group"><h3>01 / Data visualization</h3><div class="ds-grid">
+<Frame><DotBar title="GR-001 · Dot bar" data={[{label:'A',value:4},{label:'B',value:8},{label:'C',value:6},{label:'D',value:12}]}/></Frame>
+<Frame><DotPlot title="GR-002 · Dot line" data={sample} xDomain={[0,10]} yDomain={[0,10]} xLabel="Time (days)" yLabel="Units"/></Frame>
+<Frame><DotPlot title="GR-003 · Dot area" kind="area" data={sample} xDomain={[0,10]} yDomain={[0,10]} xLabel="Time (days)" yLabel="Units"/></Frame>
+<Frame><DotPlot title="GR-004 · Scatter" kind="scatter" data={scatter} xDomain={[0,10]} yDomain={[0,10]} xLabel="X (units)" yLabel="Y (units)"/></Frame>
+<Frame><DotRadar title="GR-005 · Radar" axes={[{label:'UI',value:80},{label:'DX',value:70},{label:'Speed',value:90},{label:'Docs',value:50},{label:'Tests',value:65}]}/></Frame>
+<Frame><DotHeatmap title="GR-006 · Heatmap" cells={heat} rows={5} columns={7} max={10}/></Frame>
+<Frame><DotCalendar title="GR-007 · Activity" days={dates} max={9}/></Frame>
+<Frame><h3>GR-008 · Ring</h3><DotRing label="Progression fictive" value={72}/></Frame>
+<Frame><DotWaffle title="GR-011 · Distribution" data={[{label:'UI',value:32},{label:'Graphics',value:43},{label:'Motion',value:25}]}/></Frame>
+<Frame><DotBar title="GR-012 · Histogram" data={bins.map((value,i)=>({label:`[${i*2}, ${i*2+2}${i===bins.length-1?']':')'}`,value}))}/></Frame>
+<Frame><DotPlot title="GR-014 · Sparkline" kind="sparkline" data={sample} xDomain={[0,10]} yDomain={[0,10]} xLabel="Time (days)" yLabel="Units"/></Frame>
+</div></section>
+<section id="gr-raster" class="ds-catalog-group"><h3>02 / Matrix illustrations</h3><div class="ds-grid">
+<Frame><DotRaster title="GR-024 · Sphere" values={globe} columns={28} rows={28} description="Original procedural sphere, no geographic data."/></Frame>
+<Frame><DotRaster title="GR-022 · ASCII raster" values={globe} columns={28} rows={28} mode="ascii" description="Procedural sphere converted to characters at build time."/></Frame>
+<Frame><DotRaster title="GR-023 · Ordered dither" values={globe} columns={28} rows={28} mode="dither" description="Procedural input; raster conversion prototype."/></Frame>
+<Frame><DotRaster title="GR-025 · Dot wave" values={wave} columns={48} rows={16} description="Decorative sinusoidal wave, not measured data."/></Frame>
+<Frame><DotRaster title="GR-029 · Matrix glyph" values={glyph} columns={5} rows={7} description="Letter G; original sample glyph, not a font."/></Frame>
+<Frame><h3>GR-020 · Terrain</h3><DotTerrain/></Frame>
+</div></section>
+<section id="gr-diagrams" class="ds-catalog-group"><h3>03 / Architecture</h3><div class="ds-grid">
+<Frame><DotNetwork title="GR-026 · Network" nodes={[{id:'a',label:'Browser',x:30,y:75},{id:'b',label:'Static site',x:150,y:35},{id:'c',label:'Assets',x:270,y:110}]} edges={[{from:'a',to:'b'},{from:'a',to:'c'},{from:'b',to:'c'}]}/></Frame>
+<Frame><DotNetwork title="GR-027 · Flow" nodes={[{id:'a',label:'Data',x:30,y:75},{id:'b',label:'Geometry',x:150,y:75},{id:'c',label:'SVG',x:270,y:75}]} edges={[{from:'a',to:'b'},{from:'b',to:'c'}]}/></Frame>
+</div></section>
