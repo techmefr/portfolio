@@ -1,0 +1,36 @@
+name: CMS integration
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate ephemeral secrets
+        run: |
+          umask 077
+          for key in DATABASE_PASSWORD ADMIN_JWT_SECRET API_TOKEN_SALT TRANSFER_TOKEN_SALT ENCRYPTION_KEY JWT_SECRET; do
+            printf '%s=%s\n' "$key" "$(openssl rand -hex 32)" >> infrastructure/.env
+          done
+          printf 'APP_KEYS=%s,%s,%s,%s\n' "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" >> infrastructure/.env
+      - name: Build and start
+        run: docker compose --env-file infrastructure/.env -f infrastructure/compose.yaml up --build -d
+      - name: Check health and anonymous access
+        run: |
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:1337/_health >/dev/null; then break; fi
+            sleep 5
+          done
+          curl -fsS http://127.0.0.1:1337/_health
+          for collection in articles categories tags authors; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' "http://127.0.0.1:1337/api/$collection")
+            case "$code" in 401|403) ;; *) echo "Unexpected status $code for $collection"; exit 1;; esac
+          done
+      - name: Stop and remove ephemeral volumes
+        if: always()
+        run: docker compose --env-file infrastructure/.env -f infrastructure/compose.yaml down -v
