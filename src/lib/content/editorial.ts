@@ -3,9 +3,9 @@ export const sections = { magazine: 'magazine', learn: 'note', guides: 'guide' }
 export type Section = keyof typeof sections;
 let pending: Promise<EditorialArticle[]> | undefined;
 export function getEditorialArticles(): Promise<EditorialArticle[]> {
- const url = process.env.CMS_URL;
- const token = process.env.CMS_READ_TOKEN;
- if (!url && !token && process.env.CMS_REQUIRED !== 'true') return Promise.resolve([]);
+ const url = import.meta.env.CMS_URL;
+ const token = import.meta.env.CMS_READ_TOKEN;
+ if (!url && !token && import.meta.env.CMS_REQUIRED !== 'true') return Promise.resolve([]);
  if (!url || !token) throw new Error('CMS_URL and CMS_READ_TOKEN are required');
  return pending ??= Promise.all(['fr','en'].map(locale => fetchPublishedArticles({url,token,locale}))).then(groups => {
   const articles = groups.flat();
