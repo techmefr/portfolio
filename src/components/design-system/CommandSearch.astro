@@ -1,0 +1,14 @@
+---
+interface Props{ id:string;label:string;items:{label:string;href:string;keywords?:string}[] }
+const {id,label,items}=Astro.props;
+---
+<details class="ds-command" data-command><summary class="ds-button">{label}</summary><div class="ds-disclosure-panel"><label class="ds-field" for={id}>Rechercher<input {id} type="search" data-command-input autocomplete="off"/></label><ul>{items.map(i=><li data-command-item data-keywords={i.keywords??''}><a href={i.href}>{i.label}</a></li>)}</ul><p data-command-status role="status"></p></div></details>
+<script>
+document.addEventListener('input',event=>{
+ if(!(event.target instanceof HTMLInputElement)||!event.target.matches('[data-command-input]'))return;
+ const host=event.target.closest('[data-command]');if(!host)return;
+ const q=event.target.value.trim().toLocaleLowerCase();let count=0;
+ for(const item of host.querySelectorAll<HTMLElement>('[data-command-item]')){item.hidden=!((item.textContent??'')+' '+(item.dataset.keywords??'')).toLocaleLowerCase().includes(q);if(!item.hidden)count++;}
+ const status=host.querySelector('[data-command-status]');if(status)status.textContent=count+' résultat(s)';
+});
+</script>
