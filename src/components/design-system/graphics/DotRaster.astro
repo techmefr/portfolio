@@ -1,0 +1,9 @@
+---
+import {rasterPixels,asciiRaster} from '../../../lib/graphics/geometry';
+interface Props{title:string;values:number[];columns:number;rows:number;mode?:'dot'|'ascii'|'dither';description:string}
+const {title,values,columns,rows,mode='dot',description}=Astro.props;
+const pixels=rasterPixels(values,columns,rows);
+---
+<figure class="ds-graphic"><figcaption>{title}<small>{columns} × {rows} · {mode}</small></figcaption>
+{mode==='ascii'?<pre class="ds-ascii" aria-hidden="true">{asciiRaster(values,columns,rows)}</pre>:<svg viewBox={`0 0 ${columns*6} ${rows*6}`} aria-hidden="true">{pixels.filter(p=>mode==='dither'?p.intensity>((p.x%2)*2+(p.y%2)+.5)/4:p.intensity>0).map(p=><circle cx={p.x*6+3} cy={p.y*6+3} r={mode==='dither'?2.2:2.4*Math.sqrt(p.intensity)} fill="var(--dot-ink)"/>)}</svg>}
+<p class="ds-meta">{description}</p></figure>
