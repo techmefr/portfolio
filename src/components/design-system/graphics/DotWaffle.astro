@@ -1,0 +1,10 @@
+---
+import {distribution} from '../../../lib/graphics/geometry';
+interface Props{title:string;data:{label:string;value:number}[]}
+const {title,data}=Astro.props;
+const counts=distribution(data.map(d=>d.value));
+const cells=counts.flatMap((n,i)=>Array.from({length:n},()=>i));
+---
+<figure class="ds-graphic"><figcaption>{title}<small>100 cells · largest remainder rounding</small></figcaption>
+<svg viewBox="0 0 100 100" aria-hidden="true">{cells.map((s,i)=><g><circle cx={i%10*10+5} cy={Math.floor(i/10)*10+5} r="3.7" fill="none" stroke="var(--dot-ink)"/><text x={i%10*10+5} y={Math.floor(i/10)*10+6.6} text-anchor="middle" font-size="5" fill="var(--foreground)">{s+1}</text></g>)}</svg>
+<table class="ds-table"><thead><tr><th scope="col">Series</th><th scope="col">Exact value</th><th scope="col">Cells</th></tr></thead><tbody>{data.map((d,i)=><tr><th scope="row">{i+1}. {d.label}</th><td>{d.value}</td><td>{counts[i]}</td></tr>)}</tbody></table></figure>
