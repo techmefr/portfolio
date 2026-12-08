@@ -1,0 +1,17 @@
+---
+import '../styles/preview.css';
+import {sections} from '../lib/preview/content';
+interface Props{title?:string;active?:string}
+const {title='Gcompi',active=''}=Astro.props;
+const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/preview/';
+---
+<!doctype html><html lang="fr"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>{title} — Gcompi / Preview</title><script is:inline>try{const t=localStorage.getItem('gcompi-preview-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script></head><body>
+<a class="skip" href="#content">Aller au contenu</a>
+<div class="topline"><span>GCOMPI / DESIGN PREVIEW · 01</span><span>CONTENU DE DÉMONSTRATION</span></div>
+<header class="masthead wrap"><a class="wordmark" href={base}>gcompi<span>.</span></a><nav aria-label="Navigation principale" class="main-nav">{sections.slice(0,5).map(s=><a href={base+s.id+'/'} aria-current={active===s.id?'page':undefined}>{s.name}</a>)}<a href={base+'lab/'} aria-current={active==='lab'?'page':undefined}>Lab</a><details class="more"><summary>Plus +</summary><div>{sections.slice(5).filter(s=>s.id!=='lab').map(s=><a href={base+s.id+'/'}>{s.name}</a>)}</div></details></nav><div class="header-actions"><a class="tiny-link" href={base+'search/'}>⌕ <span>Recherche</span></a><button type="button" id="theme-toggle" aria-label="Changer le thème">◐</button></div></header>
+<main id="content" class="wrap"><slot/></main>
+<footer class="wrap footer"><div><a class="wordmark" href={base}>gcompi<span>.</span></a><p>Explorer, expérimenter et approfondir,<br/>pour pouvoir dire : j'ai compris.</p></div><div class="footer-links">{sections.map(s=><a href={base+s.id+'/'}>{s.name}</a>)}</div><div><a href="https://github.com/techmefr">GitHub ↗</a><p class="meta">PREVIEW / NON OFFICIELLE<br/>Aucun article fictif n’est publié dans le CMS.</p></div></footer>
+<script>
+const b=document.querySelector<HTMLButtonElement>('#theme-toggle');
+b?.addEventListener('click',()=>{const current=document.documentElement.dataset.theme??(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const next=current==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('gcompi-preview-theme',next)}catch{}});
+</script></body></html>
