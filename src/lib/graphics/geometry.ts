@@ -72,6 +72,7 @@ export function asciiRaster(values:readonly number[],columns:number,rows:number,
  return Array.from({length:rows},(_,y)=>pixels.slice(y*columns,(y+1)*columns).map(p=>palette[Math.round(p.intensity*(palette.length-1))]).join('')).join('\n');
 }
 export function spherePixels(columns=28,rows=28):Pixel[]{
+ if(!Number.isInteger(columns)||!Number.isInteger(rows)||columns<1||rows<1||columns*rows>16384)throw new RangeError('Invalid sphere dimensions');
  const values=Array.from({length:columns*rows},(_,i)=>{const x=((i%columns)+.5)/columns*2-1,y=(Math.floor(i/columns)+.5)/rows*2-1;const r=x*x+y*y;return r>1?0:Math.min(1,.15+.85*Math.max(0,(-x-y+Math.sqrt(1-r))/Math.sqrt(3)));});
  return rasterPixels(values,columns,rows);
 }
