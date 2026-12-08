@@ -1,0 +1,27 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../Nav.astro';
+import type { EditorialArticle } from '../../lib/content/strapi';
+import { renderBlocks } from '../../lib/content/blocks';
+interface Props { article: EditorialArticle; section: string }
+const {article,section}=Astro.props;
+const html=renderBlocks(article.body);
+---
+<Layout title={article.title+' — gcompi'} description={article.description}>
+ <Nav />
+ <main class="mx-auto max-w-2xl px-6 py-12">
+  <a href={'/'+section+'/'}>← {section}</a>
+  <article lang={article.locale}>
+   <header class="mt-6 mb-8 border-b pb-6"><time datetime={article.publishedAt}>{article.publishedAt.slice(0,10)}</time><h1 class="font-headline text-4xl">{article.title}</h1><p class="mt-4">{article.description}</p></header>
+   <div class="prose max-w-none font-serif" set:html={html} />
+  </article>
+ </main>
+</Layout>
+<style>
+.prose :global(a){text-decoration:underline}
+.prose :global(pre){overflow-x:auto;white-space:pre;padding:1rem;border:1px solid currentColor}
+.prose :global(p),.prose :global(ul),.prose :global(ol),.prose :global(blockquote){margin-block:1em}
+.prose :global(ul){list-style:disc;padding-inline-start:1.5em}
+.prose :global(ol){list-style:decimal;padding-inline-start:1.5em}
+.prose :global(h2),.prose :global(h3){font-size:1.4em;font-weight:600;margin-block:1.5em .5em}
+</style>
