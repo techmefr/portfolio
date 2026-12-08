@@ -1,0 +1,12 @@
+---
+interface Props{title:string;nodes:{id:string;label:string;x:number;y:number}[];edges:{from:string;to:string}[]}
+const {title,nodes,edges}=Astro.props;
+const index=new Map(nodes.map(n=>[n.id,n]));
+if(index.size!==nodes.length||nodes.some(n=>!Number.isFinite(n.x)||!Number.isFinite(n.y)||n.x<15||n.x>285||n.y<15||n.y>135)||edges.some(e=>!index.has(e.from)||!index.has(e.to)||e.from===e.to))throw new RangeError('Invalid graph');
+const links=edges.map(e=>({from:index.get(e.from)!,to:index.get(e.to)!}));
+---
+<figure class="ds-graphic"><figcaption>{title}<small>Directed graph · static SVG</small></figcaption>
+<svg viewBox="0 0 300 150" aria-hidden="true">
+{links.map(({from,to})=>{const angle=Math.atan2(to.y-from.y,to.x-from.x),x=to.x-12*Math.cos(angle),y=to.y-12*Math.sin(angle);return <g><line x1={from.x} y1={from.y} x2={x} y2={y} stroke="var(--dot-ink)" stroke-dasharray="2 4"/><path d={`M${x-6*Math.cos(angle-.45)} ${y-6*Math.sin(angle-.45)}L${x} ${y}L${x-6*Math.cos(angle+.45)} ${y-6*Math.sin(angle+.45)}`} fill="none" stroke="var(--dot-ink)"/></g>})}
+{nodes.map((n,i)=><g><rect x={n.x-11} y={n.y-11} width="22" height="22" fill="var(--card)" stroke="var(--dot-ink)" stroke-dasharray="2 2"/><text x={n.x} y={n.y+3} font-size="9" text-anchor="middle" fill="var(--foreground)">{i+1}</text></g>)}</svg>
+<ol>{nodes.map(n=><li>{n.label}</li>)}</ol><details><summary>Connexions</summary><ul>{links.map(e=><li>{e.from.label} → {e.to.label}</li>)}</ul></details></figure>
