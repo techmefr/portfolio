@@ -1,0 +1,6 @@
+---
+import PreviewLayout from '../../layouts/PreviewLayout.astro';
+import {entries} from '../../lib/preview/content';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/preview/';
+---
+<PreviewLayout title="Recherche"><header class="category-hero"><div><p class="meta">INDEX / RECHERCHE</p><h1>Explorer<span class="accent">.</span></h1><label for="q">Rechercher dans les contenus de démonstration</label><input id="q" type="search" placeholder="Astro, TypeScript, design…" autocomplete="off"/></div></header><p id="count" role="status">{entries.length} entrées</p><ul class="search-results">{entries.map(e=><li data-result><a href={base+e.section+'/'+e.slug+'/'}><span class="meta">{e.section} / {e.tag}</span><h2>{e.title} ↗</h2><p>{e.description}</p></a></li>)}</ul><script>const q=document.querySelector<HTMLInputElement>('#q');q?.addEventListener('input',()=>{const term=q.value.toLocaleLowerCase().trim();let n=0;for(const e of document.querySelectorAll<HTMLElement>('[data-result]')){e.hidden=!(e.textContent??'').toLocaleLowerCase().includes(term);if(!e.hidden)n++;}const count=document.querySelector('#count');if(count)count.textContent=n+' entrées';});</script></PreviewLayout>

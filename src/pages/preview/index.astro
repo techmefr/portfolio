@@ -1,0 +1,13 @@
+---
+import PreviewLayout from '../../layouts/PreviewLayout.astro';
+import MatrixArt from '../../components/preview/MatrixArt.astro';
+import EntryCard from '../../components/preview/EntryCard.astro';
+import {sections,sectionEntries} from '../../lib/preview/content';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/preview/';
+const magazine=sectionEntries('magazine');
+---
+<PreviewLayout><section class="hero"><div class="hero-copy"><p class="meta"><span class="signal"></span> INDEX / ÉDITION 001 — APERÇU</p><h1>Explorer,<br/>expérimenter<br/>et approfondir<span class="accent">,</span></h1><p class="hero-line">pour pouvoir dire : <strong>j'ai compris.</strong></p><div class="hero-actions"><a class="action" href={base+'magazine/'}>Explorer le magazine ↗</a><a href={base+'about/'}>La démarche →</a></div></div><div class="hero-art"><div class="art-label">G / 001 <span>RESEARCH & DEVELOPMENT</span></div><MatrixArt/><div class="art-label bottom">MATRIX / PROCEDURAL <span>01 — 10</span></div></div></section>
+<nav class="index-strip" aria-label="Index des rubriques">{sections.map((s,i)=><a href={'#section-'+s.id}><span>0{i+1}</span>{s.name} ↓</a>)}</nav>
+<section id="section-magazine" class="section"><header class="section-heading"><span class="meta">01 / MAGAZINE</span><h2>À lire, à réfléchir.</h2><a href={base+'magazine/'}>Tous les articles ↗</a></header><div class="editorial-grid"><EntryCard entry={magazine[0]} featured/><div class="side-stories">{magazine.slice(1).map(e=><EntryCard entry={e}/>)}</div></div></section>
+<div class="folder-stack">{sections.slice(1).map((s,i)=><section id={'section-'+s.id} class="folder section" style={`--section-color:var(--${s.color});--folder-index:${i}`}><a class="folder-tab" href={'#section-'+s.id}>0{i+2} / {s.name} ↗</a><header class="section-heading"><span class="meta">{s.sub}</span><h2>{s.name}<span class="accent">.</span></h2><a href={base+s.id+'/'}>Tout explorer ↗</a></header><p class="section-intro">{s.description}</p><div class:list={['entry-grid',i%3===0&&'asymmetric']}>{sectionEntries(s.id).slice(0,3).map(e=><EntryCard entry={e}/>)}</div></section>)}</div>
+</PreviewLayout>

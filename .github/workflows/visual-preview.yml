@@ -1,0 +1,34 @@
+name: Visual preview
+on:
+  pull_request:
+    paths:
+      - 'src/pages/preview/**'
+      - 'src/components/preview/**'
+      - 'src/layouts/PreviewLayout.astro'
+      - 'src/lib/preview/**'
+      - 'src/styles/preview.css'
+      - '.github/workflows/visual-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx --no-install astro check
+      - name: Confirm preview routes
+        run: |
+          test -f dist/preview/index.html
+          test -f dist/preview/magazine/web-lent/index.html
+          test -f dist/preview/search/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gcompi-visual-preview
+          path: dist/
