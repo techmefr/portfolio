@@ -24,17 +24,34 @@
 .folder .section-heading h2 .preview-icon{font-size:.53em;align-self:center;color:var(--section-color)}
 .folder:target .folder-tab{background:var(--section-color);color:var(--background)}
 .folder-layer:focus-within{z-index:25}
-/* Short viewports, narrow screens and reduced-motion users retain all content
-   and native navigation without overlapping panels. */
-@media(max-width:900px),(max-height:820px),(prefers-reduced-motion:reduce){
- .folder-layer{position:relative;top:auto;z-index:auto;margin-bottom:24px}
+
+/* Each desktop folder occupies exactly the available viewport. Its body
+   remains independently readable if content exceeds the available height.
+   The next layer enters from below and covers the stationary prior layer.
+   Anchors remain in normal flow, so returning to covered folders works. */
+.folder-anchor{height:0;scroll-margin-top:0}
+.stack-panels{display:block}
+.stack-rail{height:var(--stack-rail-height);min-height:var(--stack-rail-height)}
+.folder-layer:focus-within{z-index:calc(1 + var(--folder-index))}
+.folder-anchor:target + .folder-layer .folder-tab{background:var(--section-color);color:var(--background)}
+@media(min-width:901px) and (min-height:481px) and (prefers-reduced-motion:no-preference){
+ .folder-layer{position:sticky;top:var(--stack-rail-height);height:calc(100vh - var(--stack-rail-height));height:calc(100svh - var(--stack-rail-height));width:100%;margin:0}
+ .folder-layer>.folder{height:100%;display:flex;flex-direction:column;overflow:hidden}
+ .folder-tab{align-self:flex-start;flex:none}
+ .folder-content{min-height:0;flex:1;overflow-y:auto;overscroll-behavior-y:auto;scrollbar-width:thin;padding:clamp(16px,2.4vw,36px)}
+ .folder-content .section-heading{margin-bottom:18px}
+ .folder-content .entry-card .art{max-height:clamp(110px,26vh,250px)}
+ .folder-content .side-stories .art{max-height:none;min-height:100px}
+ .folder-content .entry-card .entry-text{padding-top:10px}
+ .folder-content .side-stories{gap:14px}
+ .folder-content .side-stories .entry-text{padding-top:0}
+ .folder-content .entry-card{padding-bottom:12px}
+ .folder-content .read{margin-top:10px}
+ .folder-layer:focus-within:not(:hover){scroll-margin-top:var(--stack-rail-height)}
+ html:has(.folder-stack){scroll-padding-top:var(--stack-rail-height)}
+}
+@media(max-width:900px),(max-height:480px),(prefers-reduced-motion:reduce){
+ .folder-layer{position:relative;top:auto;height:auto;z-index:auto;margin-bottom:24px}
  .folder-layer:focus-within{z-index:auto}
  .folder{box-shadow:none}
-}
-@media(min-width:901px) and (min-height:821px) and (prefers-reduced-motion:no-preference){
- .folder-layer{top:auto;bottom:0;min-height:0}
- .stack-panels{display:flex;flex-direction:column}
- .folder-layer{width:100%;position:sticky;top:auto;bottom:auto;top:calc(var(--stack-rail-height) - 1px)}
- /* A tall panel must scroll completely into view before it starts stacking. */
- .folder-layer{position:sticky;top:var(--stack-top,var(--stack-rail-height))}
 }
