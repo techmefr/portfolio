@@ -1,0 +1,6 @@
+---
+interface Props { name:string }
+const {name}=Astro.props;
+const paths:Record<string,string>={magazine:'M4 4h16v16H4z M8 8h8 M8 12h8 M8 16h5',learn:'M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3z M12 7v14',guides:'M5 3h10l4 4v14H5z M14 3v5h5 M8 12h8 M8 16h6',toolbox:'M3 8h18v12H3z M8 8V4h8v4 M3 13h18 M10 13v3h4v-3','open-source':'M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18','selected-work':'M3 7h18v14H3z M8 7V3h8v4 M3 12h18 M10 12v3h4v-3',portfolio:'M3 5h7l2 3h9v12H3z M7 12h10 M7 16h6',lab:'M9 3h6 M10 3v7L4 20h16l-6-10V3 M7 15h10',network:'M12 5v5 M5 18l7-8 7 8 M3 16h4v4H3z M17 16h4v4h-4z M10 2h4v4h-4z',about:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18 M12 11v6 M12 7v1',search:'M10 3a7 7 0 1 0 0 14 7 7 0 1 0 0-14 M15 15l6 6',theme:'M12 3v18 M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18 M12 7h5 M12 11h8 M12 15h7',arrow:'M5 19L19 5 M8 5h11v11',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18 M12 7v5l4 2',tag:'M3 3h8l10 10-8 8L3 11z M7 7h1',github:'M5 7l7-4 7 4v8l-7 6-7-6z M9 10l-2 2 2 2 M15 10l2 2-2 2'};
+---
+<svg class="preview-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d={paths[name]??paths.arrow}/></svg>
