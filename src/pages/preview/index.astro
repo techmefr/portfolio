@@ -12,8 +12,10 @@ const magazine=sectionEntries('magazine');
 <div class="folder-stack">
 <nav class="stack-rail" aria-label="Onglets des dossiers">{sections.map((s,i)=><a href={'#section-'+s.id} style={`--section-color:var(--${s.color})`}><PreviewIcon name={s.id}/><span>{String(i+1).padStart(2,'0')} / {s.name}</span></a>)}</nav>
 <div class="stack-panels">
-{sections.map((s,i)=><div class="folder-layer" style={`--section-color:var(--${s.color});--folder-index:${i}`}>
-  <section id={'section-'+s.id} class="folder section" aria-labelledby={'heading-'+s.id}>
+{sections.map((s,i)=><>
+  <div class="folder-anchor" id={'section-'+s.id} aria-hidden="true"></div>
+  <div class="folder-layer" style={`--section-color:var(--${s.color});--folder-index:${i}`}>
+  <section class="folder section" aria-labelledby={'heading-'+s.id}>
     <a class="folder-tab" href={'#section-'+s.id} aria-label={'Revenir à '+s.name}><PreviewIcon name={s.id}/>{String(i+1).padStart(2,'0')} / {s.name}</a>
     <div class="folder-content">
       <header class="section-heading"><span class="meta">{s.sub}</span><h2 id={'heading-'+s.id}><PreviewIcon name={s.id}/>{i===0?'À lire, à réfléchir.':s.name}<span class="accent">{i===0?'':'.'}</span></h2><a href={base+s.id+'/'}>Tout explorer ↗</a></header>
@@ -21,6 +23,6 @@ const magazine=sectionEntries('magazine');
       {i===0?<div class="editorial-grid"><EntryCard entry={magazine[0]} featured/><div class="side-stories">{magazine.slice(1).map(e=><EntryCard entry={e}/>)}</div></div>:<div class:list={['entry-grid',i%3===0&&'asymmetric']}>{sectionEntries(s.id).slice(0,3).map(e=><EntryCard entry={e}/>)}</div>}
     </div>
   </section>
-</div>)}
+</div></>)}
 </div></div>
 </PreviewLayout>
