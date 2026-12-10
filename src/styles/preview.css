@@ -3,3 +3,38 @@
 @media(max-width:900px){.main-nav{flex-wrap:wrap;gap:8px 16px}.masthead{flex-wrap:wrap}.main-nav{order:3;flex-basis:100%}.header-actions{margin-left:auto}.hero{grid-template-columns:1fr 1fr;gap:22px}.hero h1{font-size:clamp(2.4rem,7vw,5rem)}.entry-grid,.entry-grid.asymmetric{grid-template-columns:repeat(2,minmax(0,1fr))}.side-stories .entry-card>a{display:block}.side-stories .art{aspect-ratio:2.4;min-height:0}.side-stories .entry-text{padding-top:12px}.footer{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.topline{font-size:9px}.main-nav{font-size:12px}.more>div{left:0;right:auto}.hero,.editorial-grid,.category-hero,.article-header,.article-layout{grid-template-columns:1fr}.hero{padding-block:44px}.hero-art{aspect-ratio:1.6}.hero h1{font-size:clamp(2.7rem,11vw,4rem)}.section-heading{grid-template-columns:1fr}.section-heading>a{justify-self:start}.entry-grid,.entry-grid.asymmetric{grid-template-columns:1fr}.side-stories .entry-card>a{display:grid;grid-template-columns:34% 1fr;gap:14px}.side-stories .art{height:auto;min-height:120px}.art-label{font-size:8px}.side-stories .art-label{display:none}.folder-tab{left:0}.footer{grid-template-columns:1fr}.article-layout{padding-block:25px}.article-toc{position:static}.article-toc nav{grid-template-columns:1fr 1fr}.article-toc>.meta:last-child{display:none}.category-hero>.matrix-art{max-height:160px}.article-art{max-height:220px}.header-actions .tiny-link span{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Native stack: all panels share one sticky containing block. The rail keeps
+   every anchor available even when a later folder covers a previous panel. */
+.preview-icon{width:1.15em;height:1.15em;flex:none;vertical-align:-.15em}
+.main-nav a,.footer-links a,.header-actions a,.entry-text .meta,.read,.index-strip a{display:inline-flex;align-items:center;gap:.45em}
+.index-strip a{flex-wrap:wrap}
+.index-strip a>span{flex-basis:100%}
+.header-actions button{display:grid;place-items:center}
+.folder-stack{--stack-rail-height:48px;display:grid;grid-template-columns:minmax(0,1fr);padding-top:24px;isolation:isolate}
+.stack-rail{position:sticky;top:0;z-index:30;display:flex;align-items:stretch;overflow-x:auto;background:var(--background);border-bottom:1px solid var(--border);min-height:var(--stack-rail-height);scrollbar-width:thin}
+.stack-rail>a{display:flex;flex:0 0 auto;align-items:center;gap:6px;padding:8px 12px;color:var(--section-color);font:11px/1.3 var(--font-technical);border:1px solid var(--border);border-bottom:2px solid var(--section-color);background:var(--card)}
+.stack-rail>a:hover,.stack-rail>a:focus-visible{background:var(--muted)}
+.stack-panels{position:relative;display:grid;grid-template-columns:minmax(0,1fr);padding-bottom:32px}
+.folder-layer{position:sticky;top:calc(var(--stack-rail-height) - 1px);align-self:start;z-index:calc(1 + var(--folder-index));min-width:0;background:var(--background)}
+.folder{margin-top:0;padding:0;scroll-margin-top:calc(var(--stack-rail-height) + 8px);border:1px solid var(--section-color);background:var(--background);box-shadow:0 -12px 28px color-mix(in srgb,var(--foreground) 7%,transparent)}
+.folder-tab{position:relative;top:auto;left:auto;display:inline-flex;align-items:center;gap:8px;height:auto;min-height:32px;padding:6px 16px;border:0;border-right:1px solid var(--section-color);border-bottom:1px solid var(--section-color);background:var(--card);clip-path:none}
+.folder-content{padding:clamp(20px,4vw,48px)}
+.folder .section-heading h2{display:flex;align-items:baseline;gap:.25em}
+.folder .section-heading h2 .preview-icon{font-size:.53em;align-self:center;color:var(--section-color)}
+.folder:target .folder-tab{background:var(--section-color);color:var(--background)}
+.folder-layer:focus-within{z-index:25}
+/* Short viewports, narrow screens and reduced-motion users retain all content
+   and native navigation without overlapping panels. */
+@media(max-width:900px),(max-height:820px),(prefers-reduced-motion:reduce){
+ .folder-layer{position:relative;top:auto;z-index:auto;margin-bottom:24px}
+ .folder-layer:focus-within{z-index:auto}
+ .folder{box-shadow:none}
+}
+@media(min-width:901px) and (min-height:821px) and (prefers-reduced-motion:no-preference){
+ .folder-layer{top:auto;bottom:0;min-height:0}
+ .stack-panels{display:flex;flex-direction:column}
+ .folder-layer{width:100%;position:sticky;top:auto;bottom:auto;top:calc(var(--stack-rail-height) - 1px)}
+ /* A tall panel must scroll completely into view before it starts stacking. */
+ .folder-layer{position:sticky;top:var(--stack-top,var(--stack-rail-height))}
+}
