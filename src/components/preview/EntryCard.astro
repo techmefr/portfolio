@@ -1,8 +1,9 @@
 ---
 import type {Entry} from '../../lib/preview/content';
+import PreviewIcon from './PreviewIcon.astro';
 import MatrixArt from './MatrixArt.astro';
 interface Props{entry:Entry;featured?:boolean}
 const {entry,featured=false}=Astro.props;
 const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/preview/';
 ---
-<article class:list={['entry-card',featured&&'featured']}><a href={base+entry.section+'/'+entry.slug+'/'}><div class:list={['art','art-'+entry.art]}><div class="art-label">FIG. / 0{entry.art+1} <span>+</span></div><MatrixArt variant={entry.art}/><div class="art-label bottom">{entry.tag.toUpperCase()} <span>↗</span></div></div><div class="entry-text"><p class="meta">{entry.tag} <span> / </span> {entry.time} <span> / </span> {entry.repo?'DÉPÔT RÉEL':'EXEMPLE'}</p><h3>{entry.title}</h3><p>{entry.description}</p><span class="read">Explorer <span>↗</span></span></div></a></article>
+<article class:list={['entry-card',featured&&'featured']}><a href={base+entry.section+'/'+entry.slug+'/'}><div class:list={['art','art-'+entry.art]}><div class="art-label">FIG. / 0{entry.art+1} <span>+</span></div><MatrixArt variant={entry.art}/><div class="art-label bottom">{entry.tag.toUpperCase()} <span>↗</span></div></div><div class="entry-text"><p class="meta"><PreviewIcon name="tag"/>{entry.tag} <span> / </span> <PreviewIcon name="clock"/>{entry.time} <span> / </span> {entry.repo?'DÉPÔT RÉEL':'EXEMPLE'}</p><h3>{entry.title}</h3><p>{entry.description}</p><span class="read">Explorer <PreviewIcon name="arrow"/></span></div></a></article>
