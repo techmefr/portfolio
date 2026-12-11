@@ -55,3 +55,31 @@
  .folder-layer:focus-within{z-index:auto}
  .folder{box-shadow:none}
 }
+
+/* Physical dividers: transparent sticky layer, an opaque folder body,
+   and a unique tab position in the shared top strip. Later layers do not
+   paint over earlier tabs. The tab and body move as one sticky layer. */
+.folder-stack{--tab-height:38px;display:block;padding-top:24px}
+.stack-panels{padding-bottom:32px}
+.folder-layer{background:transparent}
+.folder-layer>.folder{position:relative;background:transparent;border:0;box-shadow:none;padding:var(--tab-height) 0 0;overflow:visible}
+.folder-layer .folder-tab{position:absolute;top:0;left:calc(var(--folder-index) * 10%);width:10%;height:var(--tab-height);min-height:0;display:flex;justify-content:center;align-items:center;gap:5px;padding:4px 5px;background:var(--section-color);color:var(--background);border:0;clip-path:polygon(0 100%,0 8px,8px 0,calc(100% - 13px) 0,100% 13px,100% 100%);white-space:nowrap;font-size:clamp(9px,.8vw,12px);z-index:2}
+.folder-tab span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.folder-layer .folder-content{background:var(--card);border:1px solid var(--section-color);border-top:3px solid var(--section-color);box-shadow:0 -8px 20px color-mix(in srgb,var(--foreground) 7%,transparent);position:relative}
+.folder-anchor:target + .folder-layer .folder-tab{background:var(--section-color);color:var(--background)}
+.folder-tab:hover{filter:brightness(1.12)}
+.folder-tab:focus-visible{outline:2px solid var(--ring);outline-offset:-4px}
+@media(min-width:901px) and (min-height:481px) and (prefers-reduced-motion:no-preference){
+ .folder-layer{top:12px;height:calc(100vh - 24px);height:calc(100svh - 24px)}
+ .folder-layer>.folder{height:100%;display:flex;flex-direction:column;overflow:visible}
+ .folder-layer .folder-content{flex:1;min-height:0;overflow-y:auto}
+ html:has(.folder-stack){scroll-padding-top:12px}
+ /* Empty portions of upper layers must not intercept clicks on earlier tabs. */
+ .folder-layer,.folder-layer>.folder{pointer-events:none}
+ .folder-layer .folder-tab,.folder-layer .folder-content{pointer-events:auto}
+}
+@media(max-width:900px),(max-height:480px),(prefers-reduced-motion:reduce){
+ .folder-layer .folder-tab{left:0;width:auto;min-width:120px;padding-inline:16px}
+ .folder-layer>.folder{height:auto}
+ .folder-layer .folder-content{overflow:visible}
+}
