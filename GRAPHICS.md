@@ -2,7 +2,7 @@
 
 Catalog v0.1 · 2026-12-04
 
-Normative reference: [DESIGN.md](DESIGN.md) v1.2. The catalog is a maintained implementation backlog, not a claim of completed or tested work. IDs are stable; add new IDs rather than recycling them. Status: P = planned; X = prototype (including inline examples); I = implemented source, not validated; V = validated with recorded evidence. Priorities: 1 = foundation/site launch; 2 = expanded library; 3 = optional/experimental. JS: 0 = no client script; N = native API or small isolated script when required; E = exceptional dependency after review. All items require both themes, responsive layout, FR/EN-safe labels, keyboard/touch operation when interactive, reduced-motion behavior where relevant, semantic markup and documented fallback. Do not introduce React by default. See the other catalogs: [Components](COMPONENTS.md), [Graphics](GRAPHICS.md), [Motion](MOTION.md), [Blocks](BLOCKS.md).
+Normative reference: [DESIGN.md](DESIGN.md) v1.3. The catalog is a maintained implementation backlog, not a claim of completed or tested work. IDs are stable; add new IDs rather than recycling them. Status: P = planned; X = prototype (including inline examples); I = implemented source, not validated; V = validated with recorded evidence. Priorities: 1 = foundation/site launch; 2 = expanded library; 3 = optional/experimental. JS: 0 = no client script; N = native API or small isolated script when required; E = exceptional dependency after review. All items require both themes, responsive layout, FR/EN-safe labels, keyboard/touch operation when interactive, reduced-motion behavior where relevant, semantic markup and documented fallback. Do not introduce React by default. See the other catalogs: [Components](COMPONENTS.md), [Graphics](GRAPHICS.md), [Motion](MOTION.md), [Blocks](BLOCKS.md).
 
 Nothing is the reference for graphic expression, not a brand to reproduce. Dots Engine is a research candidate only. All quantitative graphics must retain exact values, units, domains, legends and accessible alternatives. Matrix is the preferred variant only when it preserves meaning. Conventional SVG/HTML remains available. Static SVG and build-time processing first; CSS for repeating patterns; pure TypeScript for geometry; Canvas/WebGL only after measured need.
 
@@ -73,3 +73,14 @@ First improve GR-001, GR-008, GR-040 (tests, scale/rounding disclosures and conv
 ## v0.3 first batch
 
 Pure geometry.ts implements scales, gap-aware line segments, scatter, heatmap, radar, largest-remainder allocation, histograms, UTC dates and normalized raster/ASCII mapping. Static Astro renderers and GraphicsCatalog demonstrate 19 examples. Prototype status deliberately remains X for partial variants. Raster inputs are synthetic numeric grids, not a decoded photo pipeline. No full font/icon library, dynamic graphics renderer or external Dots Engine dependency. Automated geometry tests cover numeric boundaries and missing data; browser validation remains pending. All new graphics render at build time with no client graphics script.
+
+## Analog Editorial graphic primitives
+
+| ID | Item | Implementation / acceptance | Priority | Status |
+|---|---|---|---|---|
+| GR-050 | Inset dot display / flip-dot glyphs | Static SVG/CSS lattice; readable equivalent text, deterministic geometry, idle dots decorative | 2 | P |
+| GR-051 | Detached corner brackets | CSS pseudo-elements or SVG; four independent corners, scalable stroke, no clipping focus | 1 | P |
+| GR-052 | Ceramic shell / recessed instrument | CSS semantic surfaces and subtle inset border; no raster texture required | 2 | P |
+| GR-053 | Industrial cover / technical index | Static SVG/CSS cut corners, original marks and edition metadata; readable at mobile sizes | 1 | P |
+
+Reuse existing matrix core and data contracts for charts; decorative wave patterns are not quantitative data. No runtime renderer required for these primitives. Test contrast, zoom, theme and asset size.
