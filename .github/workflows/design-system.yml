@@ -20,6 +20,9 @@ jobs:
       - run: npx --no-install astro check
       - run: node --experimental-strip-types --test tests/design-system/*.test.ts
 
+      - name: Block high or critical dependency findings
+        run: npm audit --audit-level=high
+
       - name: Dependency audit (report only)
         if: always()
         run: npm audit --json > npm-audit.json || true
@@ -29,14 +32,3 @@ jobs:
         with:
           name: dependency-audit
           path: npm-audit.json
-
-      # Temporary review artifact: never install or push an automatic fix in CI.
-      - name: Prepare compatible dependency remediation candidate
-        if: always() && github.event_name == 'pull_request' && github.head_ref == 'feat/publication-discovery'
-        run: npm audit fix --package-lock-only --ignore-scripts || true
-      - name: Upload lockfile candidate for review
-        if: always() && github.event_name == 'pull_request' && github.head_ref == 'feat/publication-discovery'
-        uses: actions/upload-artifact@v4
-        with:
-          name: dependency-remediation-candidate
-          path: package-lock.json
