@@ -14,7 +14,7 @@ jobs:
       - name: Generate ephemeral secrets
         run: |
           umask 077
-          for key in DATABASE_PASSWORD ADMIN_JWT_SECRET API_TOKEN_SALT TRANSFER_TOKEN_SALT ENCRYPTION_KEY JWT_SECRET; do
+          for key in DATABASE_ADMIN_PASSWORD DATABASE_PASSWORD ADMIN_JWT_SECRET API_TOKEN_SALT TRANSFER_TOKEN_SALT ENCRYPTION_KEY JWT_SECRET; do
             printf '%s=%s\n' "$key" "$(openssl rand -hex 32)" >> infrastructure/.env
           done
           printf 'APP_KEYS=%s,%s,%s,%s\n' "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" >> infrastructure/.env
@@ -40,6 +40,10 @@ jobs:
         env:
           GCOMPI_EPHEMERAL_CMS_TEST: 'true'
         run: node --experimental-strip-types tests/integration/cms-live.mjs
+      - name: Verify least-privilege database role and rehearse backup restoration
+        env:
+          GCOMPI_EPHEMERAL_CMS_TEST: 'true'
+        run: bash tests/integration/cms-restore-drill.sh
       - name: Capture actual CMS dependency graph and audit for review
         if: always()
         run: |
