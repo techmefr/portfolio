@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import { getDiscoveryEntries } from '../lib/content/discovery-source';
+
+const entries = await getDiscoveryEntries();
+---
+<Layout title="Recherche — Gcompi" description="Rechercher dans les publications techniques de Gcompi.">
+  <Nav />
+  <main class="mx-auto max-w-3xl px-6 py-12">
+    <h1 class="font-headline text-4xl mb-6">Recherche</h1>
+    <div id="search-controls" hidden>
+      <label for="search-query" class="block mb-2">Titre, sujet ou rubrique</label>
+      <input id="search-query" type="search" class="w-full border border-current p-3 mb-4" autocomplete="off" />
+    </div>
+    <p id="search-count" role="status">{entries.length} publication(s)</p>
+    <ul class="divide-y mt-6">
+      {entries.map(entry => <li data-entry class="py-5" lang={entry.locale}>
+        <p class="text-sm">{entry.section} · {entry.locale.toUpperCase()}</p>
+        <a href={entry.path} class="block underline"><h2 class="font-headline text-xl">{entry.title}</h2></a>
+        <p class="mt-2">{entry.description}</p>
+      </li>)}
+    </ul>
+  </main>
+</Layout>
+<script>
+  const controls = document.querySelector<HTMLElement>('#search-controls');
+  const input = document.querySelector<HTMLInputElement>('#search-query');
+  const count = document.querySelector<HTMLElement>('#search-count');
+  if (controls && input && count) {
+    const normalize = (s: string) => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+    const entries = Array.from(document.querySelectorAll<HTMLElement>('[data-entry]'), node => ({
+      node, text: normalize(node.textContent ?? ''),
+    }));
+    controls.hidden = false;
+    input.addEventListener('input', () => {
+      const terms = normalize(input.value).trim().split(/\s+/).filter(Boolean);
+      let visible = 0;
+      for (const {node,text} of entries) {
+        node.hidden = !terms.every(term => text.includes(term));
+        if (!node.hidden) visible++;
+      }
+      count.textContent = visible+' publication(s)';
+    });
+  }
+</script>
