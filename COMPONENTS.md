@@ -2,7 +2,7 @@
 
 Catalog v0.1 · 2026-12-04
 
-Normative reference: [DESIGN.md](DESIGN.md) v1.2. The catalog is a maintained implementation backlog, not a claim of completed or tested work. IDs are stable; add new IDs rather than recycling them. Status: P = planned; X = prototype (including inline examples); I = implemented source, not validated; V = validated with recorded evidence. Priorities: 1 = foundation/site launch; 2 = expanded library; 3 = optional/experimental. JS: 0 = no client script; N = native API or small isolated script when required; E = exceptional dependency after review. All items require both themes, responsive layout, FR/EN-safe labels, keyboard/touch operation when interactive, reduced-motion behavior where relevant, semantic markup and documented fallback. Do not introduce React by default. See the other catalogs: [Components](COMPONENTS.md), [Graphics](GRAPHICS.md), [Motion](MOTION.md), [Blocks](BLOCKS.md).
+Normative reference: [DESIGN.md](DESIGN.md) v1.3. The catalog is a maintained implementation backlog, not a claim of completed or tested work. IDs are stable; add new IDs rather than recycling them. Status: P = planned; X = prototype (including inline examples); I = implemented source, not validated; V = validated with recorded evidence. Priorities: 1 = foundation/site launch; 2 = expanded library; 3 = optional/experimental. JS: 0 = no client script; N = native API or small isolated script when required; E = exceptional dependency after review. All items require both themes, responsive layout, FR/EN-safe labels, keyboard/touch operation when interactive, reduced-motion behavior where relevant, semantic markup and documented fallback. Do not introduce React by default. See the other catalogs: [Components](COMPONENTS.md), [Graphics](GRAPHICS.md), [Motion](MOTION.md), [Blocks](BLOCKS.md).
 
 Coverage is inspired by the shadcn component model, not an installed package or a verbatim upstream inventory. Build semantic Astro/HTML and portable CSS first; use native browser APIs, isolated TypeScript, then evaluated headless behaviors for complex widgets. Each component exposes documented props, slots, CSS variables and stable data attributes only where useful. Shared variants: primary, secondary, outline, ghost, destructive where applicable; sizes sm/md/lg/icon; shapes standard/cut/HUD/dotted where appropriate; states default, hover, focus-visible, active, selected, disabled, busy and invalid as applicable. Never clip focus rings. Native elements remain native.
 
@@ -109,3 +109,18 @@ Manual token contrast calculation: 19 foreground/background pairs in each theme 
 ## v0.2.3 first batch
 
 Native datalist autocomplete, section links styled as tabs, and disclosure-based catalog search. These are native-first prototypes, not complete ARIA tab panels or modal command palette. No framework dependencies. Full keyboard and browser verification still required.
+
+## Analog Editorial variants — planned
+
+| ID | Item | Implementation / acceptance | Priority | Status |
+|---|---|---|---|---|
+| UI-080 | BracketButton / BracketLink | Native button/link; detached four-corner frame, recessed variant, visible focus, 44px preferred target; no JS for styling | 1 | P |
+| UI-081 | BracketInput / BracketSelect | Native labeled field/select, errors and focus independent of ornament | 2 | P |
+| UI-082 | AnalogSwitch | Native checkbox or appropriate switch semantics, dot icons, text state, no color-only meaning | 2 | P |
+| UI-083 | CeramicCard | Existing card contract; matte shell, optional inset display, no nested interactive links | 2 | P |
+| UI-084 | IndustrialCard / EditorialCover | Existing card/figure contract, cut corners, edition metadata, unclipped text and focus | 1 | P |
+| UI-085 | SignalIndicator / MatrixDisplay | Actual status and semantic text; decorative matrix hidden from AT | 2 | P |
+| UI-086 | BracketFrame / BracketBadge | Decorative frame or semantic label; reuse HUD geometry and tokens | 2 | P |
+| UI-087 | Subscribe / RSS links | Native form/link, consent and feedback, real endpoints only | 1 | P |
+
+These are variants of existing primitives where possible, not duplicate business logic. See GR-050–053 and MO-050–053. No new implementation or validation claimed.
