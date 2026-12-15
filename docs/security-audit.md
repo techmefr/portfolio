@@ -1,0 +1,7 @@
+# Security audit — 2026-12-16
+
+Portfolio PR 15, CI run 49675291165, artifact 16941394763: initial npm audit reported 14 findings (1 critical, 9 high, 4 moderate). Astro was among the critical entries (AVIF optimization and additional issues); other entries included Vite, Zod, sharp and transitive packages. This report is for the frontend dependency tree, not CMS.
+
+Run 49675539438 generated a compatible lockfile candidate using npm audit fix --package-lock-only --ignore-scripts (no force), artifact 16944350433. The candidate kept the declared production package ranges and resolved Astro 7.5.2, Vite 8.4.4, Zod 4.6.7 and sharp 0.35.6. The candidate audit reported four remaining moderate findings in the SVGO/css-select/css-what chain. npm proposed an Astro 5 downgrade with --force; rejected due to breaking change. The reviewed lockfile adds only the explicit pinned HTML parser used by the CI fixture security assertions (parse5 7.3.0 already present in the old lockfile). It must pass npm ci, tests and a fresh audit before acceptance; candidate results are not final results.
+
+Production gates: no high/critical frontend audit findings; review and track remaining moderates, do not process untrusted SVG through the build. CMS dependency audit, reproducible lockfile, backup restore, protected preview and actual production configuration remain required. Report-only audit still uploads JSON even on failure. No runtime confidentiality or accessibility guarantee is implied by npm audit.

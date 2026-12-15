@@ -5,7 +5,7 @@ const secret=process.env.CMS_WEBHOOK_SECRET;
 if(!secret||Buffer.byteLength(secret)<32)throw new Error('CMS_WEBHOOK_SECRET must be at least 32 bytes');
 const root=process.env.STATIC_DEPLOY_ROOT;
 if(!root)throw new Error('STATIC_DEPLOY_ROOT required');
-if(!process.env.CMS_URL||!process.env.CMS_READ_TOKEN)throw new Error('CMS build credentials required');
+if(!process.env.CMS_URL||!process.env.CMS_READ_TOKEN||!process.env.SITE_URL)throw new Error('CMS build credentials and SITE_URL required');
 const expected=Buffer.from('Bearer '+secret);
 const events=new Set(['entry.publish','entry.unpublish','entry.delete']);
 let running=false,pending=false,timer;

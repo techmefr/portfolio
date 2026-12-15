@@ -7,7 +7,7 @@ interface Props { article: EditorialArticle; section: string }
 const {article,section}=Astro.props;
 const html=renderBlocks(article.body);
 ---
-<Layout title={article.title+' — gcompi'} description={article.description}>
+<Layout title={article.title+' — gcompi'} description={article.description} lang={article.locale}>
  <Nav />
  <main class="mx-auto max-w-2xl px-6 py-12">
   <a href={'/'+section+'/'}>← {section}</a>
