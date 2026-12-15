@@ -5,13 +5,16 @@ import { spawn } from 'node:child_process';
 import { readFile, access } from 'node:fs/promises';
 import { once } from 'node:events';
 import assert from 'node:assert/strict';
+import { parse } from 'parse5';
+const description='A "quoted" <script>fixture</script> & text';
+function elements(node, tag){return [...(node.tagName===tag?[node]:[]),...(node.childNodes??[]).flatMap(child=>elements(child,tag))];}
 
 const token='fixture-only-not-a-real-credential';
 const origin='https://portfolio.example.test';
 const calls=[];
 const record=locale=>({
  documentId:'fixture-'+locale, title: locale==='fr'?'Fixture FR & test':'Fixture EN & test',
- slug:'ci-fixture-'+locale, description:'<script>fixture</script>',
+ slug:'ci-fixture-'+locale, description,
  kind:'magazine', locale, publishedAt:'2026-01-01T00:00:00Z',
  body:[{type:'paragraph',children:[{type:'text',text:'& <unsafe> CI fixture'}]}],
 });
@@ -41,7 +44,11 @@ try {
    assert.match(html,new RegExp('<html lang="'+locale+'"'));
    assert.ok(html.includes('Fixture '+locale.toUpperCase()+' &amp; test'));
    assert.ok(html.includes('&lt;unsafe&gt;'));
-   assert.ok(!html.includes(token)&&!html.includes('<script>fixture</script>'));
+   assert.ok(!html.includes(token),'Private token must not be emitted');
+   const dom=parse(html);
+   const meta=elements(dom,'meta').find(node=>node.attrs.some(a=>a.name==='name'&&a.value==='description'));
+   assert.equal(meta?.attrs.find(a=>a.name==='content')?.value,description,'Description stays inside the meta attribute');
+   assert.ok(!elements(dom,'script').some(node=>node.childNodes?.some(child=>child.value?.includes('fixture'))),'Description must never become executable script');
    assert.ok(html.includes(origin+'/magazine/'+locale+'/ci-fixture-'+locale+'/'));
  }
  const rss=await output('rss.xml');
