@@ -1,19 +1,23 @@
 ---
 import '../styles/global.css';
+import { siteOrigin } from '../lib/content/discovery';
 
 interface Props {
 	title?: string;
 	description?: string;
+	lang?: string;
 }
 
 const {
+	lang = 'fr',
 	title = 'gcompi — j\'ai compris',
 	description = 'Explications interactives, arbitrages d\'architecture et projets front — un site de compréhension, pas de vitrine.',
 } = Astro.props;
+const origin = siteOrigin(import.meta.env.SITE_URL, import.meta.env.CMS_REQUIRED === 'true');
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang={lang}>
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -21,6 +25,12 @@ const {
 		<meta name="description" content={description} />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+        {origin && <>
+            <link rel="canonical" href={new URL(Astro.url.pathname,origin).href} />
+            <link rel="alternate" type="application/rss+xml" title="Gcompi — RSS" href={origin+'/rss.xml'} />
+            <link rel="alternate" type="application/rss+xml" title="Gcompi — RSS FR" href={origin+'/rss-fr.xml'} />
+            <link rel="alternate" type="application/rss+xml" title="Gcompi — RSS EN" href={origin+'/rss-en.xml'} />
+        </>}
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
