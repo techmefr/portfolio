@@ -1,6 +1,6 @@
 # Gcompi — Design system & experience specification
 
-Version: 1.2 · 2026-12-04
+Version: 1.3 · 2026-12-15
 Status: approved direction; proposed implementation tokens and budgets to validate in the showcase.
 
 > Explorer, expérimenter et approfondir,
@@ -14,7 +14,7 @@ Maintain [COMPONENTS.md](COMPONENTS.md), [GRAPHICS.md](GRAPHICS.md), [MOTION.md]
 
 ## 1. Purpose and identity
 
-Gcompi is a personal technology publication, public knowledge base, experimental laboratory and open-source showcase. It covers software development, AI, technology, open source, tools, techniques, architecture and personal projects. It helps readers learn, discover useful resources, follow releases and find previous work. The professional portfolio is one part of this ecosystem, not the entire product.
+Gcompi is an independent editorial technology publication, public knowledge base, experimental laboratory and open-source showcase. It covers software development, AI, technology, open source, tools, techniques, architecture and personal projects. It helps readers learn, discover useful resources, follow releases and find previous work. The professional portfolio is one part of this ecosystem, not the entire product.
 
 The wordmark is lowercase `gcompi.` (proposed treatment); the name is a play on “j'ai compris”. Use the approved French signature above, without additional marketing slogans. English editorial equivalent: “Explore, experiment and dig deeper, so I can say: I get it.” Keep the brand name unchanged. No mascot. No invented accomplishments, endorsements or statistics.
 
@@ -525,3 +525,21 @@ Every new client-side dependency requires documented purpose, alternatives consi
 ## Approved architecture v2 — editorial delivery
 
 Astro remains static and HTML/CSS-first. Strapi 5 with PostgreSQL is the editorial source of truth; GitHub remains authoritative for executable libraries, registry manifests, tests and releases. Fetch published content at build time through a server-only REST adapter; use nexdk only after compatibility is verified. Keep the existing Astro root until migration to apps/web is safe. Docker Compose provides persistent database and media storage; Caddy/TLS, authenticated rebuild hooks and protected draft preview are production requirements, not completed features. Never expose CMS tokens to browser bundles. Preserve existing routes and local content during migration. The CMS administration may use its native React stack; the public frontend must not. Prioritize a working editorial workflow over exhaustive catalog implementation.
+
+## 20. Analog Editorial — visual direction refinement (2026-12-15)
+
+Gcompi is an editorial technology brand first: discovery, learning, useful resources and experiments for readers. Personal work and professional profile are secondary, optional destinations. Preserve existing routes and the approved signature.
+
+The supplied visual references show a compact dot-matrix toggle, a matte ceramic card with a dark matrix display, an industrial availability panel, a cut-corner editorial cover and a recessed button surrounded by four detached corner brackets. Treat these as visual inspiration, not assets to reproduce. Combine Swiss editorial clarity, analog digital instruments and restrained industrial geometry. Keep Oxide, Nothing and the existing reference hierarchy; avoid turning reading pages into dashboards.
+
+### Surface and geometry
+Use flat editorial paper for prose; ceramic shells and inset dark displays for selected tools, discovery cards and instruments; carbon cut-corner frames for covers. Detached brackets are a distinct variant of the existing HUD frame, not a second component system. Rounded ceramic shells are an explicit exception to the default square radius: prototype 16–24px outer, 12–16px inner, 8–12px recessed controls. Preserve visible focus outside clipping and decoration. Use subtle inset borders rather than heavy shadows. No mandatory glass or neon.
+
+### Candidate palette, not a replacement of approved tokens
+Prototype ceramic #F5F5F3, neutral #E5E5E5, carbon #151515, graphite #30312E, signal red #E5484D, phosphor #D6E99A and electric blue #507BFF. Map to semantic surface/accent roles in a scoped showcase; retain existing light/dark tokens until actual contrast and visual review. Phosphor is intended for dark instruments, not light body text. Red is decorative only unless explicitly mapped to error semantics. Validate text 4.5:1 (large 3:1), required UI boundaries and focus 3:1 against adjacent colors. Both themes need independent treatment.
+
+### Editorial and community
+Lead with current stories, discoveries, learning and useful resources. Personal projects and profile appear later or via dedicated navigation. Provide contextual subscribe actions (newsletter, global and per-topic RSS), discussion and votes only when functional. Resource keyword campaigns may use n8n with verified platform permissions; no automatic newsletter enrollment, fake comments, fake metrics or unsolicited messaging. Newsletter consent, confirmation and unsubscribe are required. No dependency or backend selection is approved by this visual spec.
+
+### Delivery gates
+Keep existing stable catalog IDs and implementation statuses. Prototype the new variants in the existing showcase, using labeled examples and real content when available. Compare desktop/mobile in both themes, keyboard/focus, touch, 320px reflow, long FR/EN labels, reduced motion and static/no-JS fallback. Measure payload and repaint costs; do not mark validated until evidence exists. CMS launch remains the priority. No public deployment implied.
