@@ -1,0 +1,57 @@
+name: Seeded GitHub Pages preview
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/pages-preview.yml'
+      - 'scripts/prepare-pages-preview.mjs'
+      - 'src/pages/preview/**'
+      - 'src/components/preview/**'
+      - 'src/lib/preview/**'
+      - 'src/layouts/PreviewLayout.astro'
+      - 'src/styles/**'
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: pages-preview-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      CMS_URL: ''
+      CMS_READ_TOKEN: ''
+      CMS_REQUIRED: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build -- --base /portfolio/
+      - run: node scripts/prepare-pages-preview.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seeded-pages-preview
+          path: pages-preview/
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: pages-preview/
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,7 @@
+---
+import EditorialDetail from '../../../components/editorial/EditorialDetail.astro';
+import { getEditorialArticles, sections } from '../../../lib/content/editorial';
+export async function getStaticPaths(){return (await getEditorialArticles()).filter(a=>a.kind===sections.learn).map(article=>({params:{locale:article.locale,slug:article.slug},props:{article}}));}
+const {article}=Astro.props;
+---
+<EditorialDetail article={article} section="learn" />
