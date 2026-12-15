@@ -2,7 +2,7 @@
 
 Catalog v0.1 · 2026-12-04
 
-Normative reference: [DESIGN.md](DESIGN.md) v1.2. The catalog is a maintained implementation backlog, not a claim of completed or tested work. IDs are stable; add new IDs rather than recycling them. Status: P = planned; X = prototype (including inline examples); I = implemented source, not validated; V = validated with recorded evidence. Priorities: 1 = foundation/site launch; 2 = expanded library; 3 = optional/experimental. JS: 0 = no client script; N = native API or small isolated script when required; E = exceptional dependency after review. All items require both themes, responsive layout, FR/EN-safe labels, keyboard/touch operation when interactive, reduced-motion behavior where relevant, semantic markup and documented fallback. Do not introduce React by default. See the other catalogs: [Components](COMPONENTS.md), [Graphics](GRAPHICS.md), [Motion](MOTION.md), [Blocks](BLOCKS.md).
+Normative reference: [DESIGN.md](DESIGN.md) v1.3. The catalog is a maintained implementation backlog, not a claim of completed or tested work. IDs are stable; add new IDs rather than recycling them. Status: P = planned; X = prototype (including inline examples); I = implemented source, not validated; V = validated with recorded evidence. Priorities: 1 = foundation/site launch; 2 = expanded library; 3 = optional/experimental. JS: 0 = no client script; N = native API or small isolated script when required; E = exceptional dependency after review. All items require both themes, responsive layout, FR/EN-safe labels, keyboard/touch operation when interactive, reduced-motion behavior where relevant, semantic markup and documented fallback. Do not introduce React by default. See the other catalogs: [Components](COMPONENTS.md), [Graphics](GRAPHICS.md), [Motion](MOTION.md), [Blocks](BLOCKS.md).
 
 Loudcloth is the composition reference; Oxide supplies restraint, Nothing graphics, HUD geometry. This is a comprehensive proposed Gcompi block backlog, not an exhaustive audited inventory of the live Loudcloth template. Audit [Loudcloth](https://8b.com/demos/clothing-brand.html) section by section before claiming fidelity: record actual section name, screenshot/reference, desktop/mobile arrangement, hierarchy, scroll behavior, useful interaction, native implementation and acceptance. Use original content and graphics. Avoid uniform bento grids and fake data.
 
@@ -79,3 +79,15 @@ Each block records purpose, content schema, required/optional slots, responsive 
 
 ## Reference audit and validation
 The live Loudcloth reference has not been exhaustively audited here. Audit desktop and mobile section layouts and interaction behavior before reproducing them, and add reference mappings to this document. Test actual content, long translations, both themes, 320px reflow, keyboard, reduced motion, native scrolling, static build and legacy route preservation. Current evidence: src/pages/design-system/index.astro contains initial hero, folder, gallery and showcase prototypes. No validated status asserted.
+
+## Analog Editorial and reader engagement blocks
+
+| ID | Item | Composition / acceptance | Priority | Status |
+|---|---|---|---|---|
+| BL-070 | Numbered editorial cover | UI-084 + GR-053; original art, real edition metadata, readable title | 1 | P |
+| BL-071 | Ceramic discovery card group | UI-083 + GR-050; varied editorial hierarchy, real resources | 2 | P |
+| BL-072 | Instrument activity strip | UI-085; real sourced metrics/status only, accessible exact values | 2 | P |
+| BL-073 | Newsletter and RSS invitation | UI-087 + UI-080; voluntary signup, global/topic feed links, no fake success | 1 | P |
+| BL-074 | Community prompt / vote / resource | Native links/forms, real moderation and persistence or omit; no fake engagement | 2 | P |
+
+Home prioritizes editorial discovery, guides and resources; personal portfolio remains a secondary destination. Preserve existing folder navigation and routes. Use the industrial cover sparingly, ceramic cards for selected resources and bracket controls for meaningful actions. Do not delay CMS launch for optional effects.

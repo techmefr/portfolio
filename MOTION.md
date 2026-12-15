@@ -2,7 +2,7 @@
 
 Catalog v0.1 · 2026-12-04
 
-Normative reference: [DESIGN.md](DESIGN.md) v1.2. The catalog is a maintained implementation backlog, not a claim of completed or tested work. IDs are stable; add new IDs rather than recycling them. Status: P = planned; X = prototype (including inline examples); I = implemented source, not validated; V = validated with recorded evidence. Priorities: 1 = foundation/site launch; 2 = expanded library; 3 = optional/experimental. JS: 0 = no client script; N = native API or small isolated script when required; E = exceptional dependency after review. All items require both themes, responsive layout, FR/EN-safe labels, keyboard/touch operation when interactive, reduced-motion behavior where relevant, semantic markup and documented fallback. Do not introduce React by default. See the other catalogs: [Components](COMPONENTS.md), [Graphics](GRAPHICS.md), [Motion](MOTION.md), [Blocks](BLOCKS.md).
+Normative reference: [DESIGN.md](DESIGN.md) v1.3. The catalog is a maintained implementation backlog, not a claim of completed or tested work. IDs are stable; add new IDs rather than recycling them. Status: P = planned; X = prototype (including inline examples); I = implemented source, not validated; V = validated with recorded evidence. Priorities: 1 = foundation/site launch; 2 = expanded library; 3 = optional/experimental. JS: 0 = no client script; N = native API or small isolated script when required; E = exceptional dependency after review. All items require both themes, responsive layout, FR/EN-safe labels, keyboard/touch operation when interactive, reduced-motion behavior where relevant, semantic markup and documented fallback. Do not introduce React by default. See the other catalogs: [Components](COMPONENTS.md), [Graphics](GRAPHICS.md), [Motion](MOTION.md), [Blocks](BLOCKS.md).
 
 Motion must serve orientation, feedback, emphasis or navigation. Decision order: CSS, native APIs, then Anime.js only with documented necessity. Static content is visible before enhancements; @supports gates newer CSS; reduced motion disables nonessential animation, smooth scrolling and parallax. Proposed tokens from DESIGN.md: 0/120/200/360/600 ms, standard and ease-out curves. No scroll hijacking, global frame loop or mandatory library.
 
@@ -55,3 +55,14 @@ Motion must serve orientation, feedback, emphasis or navigation. Decision order:
 
 ## Implementation and validation
 Build MO-001 first as a real navigable folder component: test scrolling back by each tab, keyboard focus, 320px width, short viewports, long translated labels, different panel heights, header offsets and reduced motion. Then MO-003/005/006/008/011/025–027. For each pattern document trigger, duration, easing, properties, purpose, fallback, reduced-motion behavior and dependency cost. Prefer transform/opacity; test actual layout and paint costs. Verify browser compatibility in Chromium, Firefox and Safari before V status. Current evidence: src/styles/design-system/system.css and preview page; no animation library installed as part of this catalog.
+
+## Analog interaction patterns
+
+| ID | Item | Preferred implementation / acceptance | Priority | Status |
+|---|---|---|---|---|
+| MO-050 | Bracket approach / focus | CSS transform 120–200ms; static visible focus, no layout shift | 1 | P |
+| MO-051 | Recessed mechanical press | CSS active state 120ms; stable target and keyboard equivalent | 1 | P |
+| MO-052 | Analog toggle / flip-dot transition | CSS opacity/transform 200ms; actual state updates immediately, no perpetual loop | 2 | P |
+| MO-053 | Bracket loading sequence | CSS only while genuinely busy; accessible status and static reduced-motion fallback | 2 | P |
+
+All decorative movement stops under prefers-reduced-motion; no animation delays navigation, focus or feedback. Use existing motion tokens, no new library.
