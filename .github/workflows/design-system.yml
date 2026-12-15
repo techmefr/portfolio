@@ -15,6 +15,7 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - run: node tests/integration/editorial-build.mjs
       - run: npm run build
       - run: npx --no-install astro check
       - run: node --experimental-strip-types --test tests/design-system/*.test.ts
