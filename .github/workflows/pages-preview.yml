@@ -10,6 +10,12 @@ on:
       - 'src/layouts/PreviewLayout.astro'
       - 'src/styles/**'
   workflow_dispatch:
+    inputs:
+      publish_preview:
+        description: 'I authorize publishing the synthetic preview to GitHub Pages'
+        required: true
+        type: boolean
+        default: false
   push:
     branches: [main]
 permissions:
@@ -38,11 +44,11 @@ jobs:
           name: seeded-pages-preview
           path: pages-preview/
       - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish_preview == true
         with:
           path: pages-preview/
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish_preview == true
     needs: build
     runs-on: ubuntu-latest
     permissions:
