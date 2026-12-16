@@ -31,6 +31,26 @@ jobs:
             code=$(curl -sS -o /dev/null -w '%{http_code}' "http://127.0.0.1:1337/api/$collection")
             case "$code" in 401|403) ;; *) echo "Unexpected status $code for $collection"; exit 1;; esac
           done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Verify real editorial publication and restricted REST reads
+        env:
+          GCOMPI_EPHEMERAL_CMS_TEST: 'true'
+        run: node --experimental-strip-types tests/integration/cms-live.mjs
+      - name: Capture actual CMS dependency graph and audit for review
+        if: always()
+        run: |
+          mkdir -p cms-dependency-review
+          docker compose --env-file infrastructure/.env -f infrastructure/compose.yaml cp cms:/app/package-lock.json cms-dependency-review/package-lock.json || true
+          docker compose --env-file infrastructure/.env -f infrastructure/compose.yaml exec -T cms npm audit --json > cms-dependency-review/npm-audit.json || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cms-dependency-review
+          path: cms-dependency-review/
       - name: Stop and remove ephemeral volumes
         if: always()
         run: docker compose --env-file infrastructure/.env -f infrastructure/compose.yaml down -v
