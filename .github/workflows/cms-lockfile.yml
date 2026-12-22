@@ -29,5 +29,7 @@ jobs:
           path: apps/cms/package-lock.json
           if-no-files-found: error
           retention-days: 7
-      - run: npx --no-install tsc --noEmit
+      # CMS is a JavaScript app without a local tsconfig. The Astro project
+      # is type-checked separately by Design system checks.
+      - run: if [ -f tsconfig.json ]; then npx --no-install tsc --noEmit -p tsconfig.json; fi
       - run: npm run build -- --debug
