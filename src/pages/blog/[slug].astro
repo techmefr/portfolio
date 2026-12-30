@@ -1,4 +1,6 @@
 ---
+import { joinBase } from '../../lib/paths';
+const href = (path: string) => joinBase(import.meta.env.BASE_URL, path);
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
 import { getCollection, render } from 'astro:content';
@@ -16,7 +18,7 @@ const { Content } = await render(post);
 	<Nav />
 	<main class="mx-auto max-w-2xl px-6 py-12">
 		<a
-			href="/blog"
+			href={href('/blog')}
 			class="mark-underline font-display text-xs tracking-widest text-[var(--color-ink)]/50 uppercase hover:text-[var(--color-accent)]"
 			>&larr; Blog</a
 		>

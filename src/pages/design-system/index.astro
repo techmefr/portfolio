@@ -1,4 +1,6 @@
 ---
+import { joinBase } from '../../lib/paths';
+const href = (path: string) => joinBase(import.meta.env.BASE_URL, path);
 import '../../styles/design-system/system.css';
 import Button from '../../components/design-system/Button.astro';
 import DotTerrain from '../../components/design-system/DotTerrain.astro';
@@ -18,7 +20,7 @@ try {const t=localStorage.getItem('gcompi-ds-theme');if(t==='light'||t==='dark')
 <body>
 <a class="ds-skip" href="#main">Aller au contenu</a>
 <div class="ds-shell">
-<header class="ds-header"><a href="/" class="ds-brand">gcompi.</a><nav aria-label="Catalogue"><a href="#foundations">Tokens</a><a href="#components">UI</a><a href="#graphics">Graphics</a><a href="#motion">Motion</a></nav><label class="ds-meta">Thème <select id="theme"><option value="system">Système</option><option value="light">Light</option><option value="dark">Dark</option></select></label></header>
+<header class="ds-header"><a href={href('/')} class="ds-brand">gcompi.</a><nav aria-label="Catalogue"><a href="#foundations">Tokens</a><a href="#components">UI</a><a href="#graphics">Graphics</a><a href="#motion">Motion</a></nav><label class="ds-meta">Thème <select id="theme"><option value="system">Système</option><option value="light">Light</option><option value="dark">Dark</option></select></label></header>
 <main id="main">
 <section class="ds-hero"><div><p class="ds-meta">DESIGN SYSTEM / 03 — GRAPHIC ENGINE</p><h1>Explorer, expérimenter et approfondir,<br/><span class="ds-accent">pour pouvoir dire : j’ai compris.</span></h1><p>Un langage éditorial, technique et matriciel. Astro, CSS natif et composants réutilisables.</p><Button href="#foundations" variant="primary">Explorer le système ↘</Button></div><div><DotTerrain/><p class="ds-meta">FIG. 01 / PROCEDURAL MATRIX</p></div></section>
 <section class="ds-section" id="foundations"><div class="ds-heading"><span class="ds-meta">01</span><h2>Foundations</h2></div><div class="ds-grid">{colors.map(c=><div><div class="ds-swatch" style={`background:var(--${c})`}></div><p class="ds-meta">{c}</p></div>)}</div><h3 style="margin-top:2rem">Section accents</h3><div class="ds-grid">{sections.map(c=><div><div class="ds-swatch" style={`background:var(--${c})`}></div><p class="ds-meta">{c}</p></div>)}</div><div class="ds-panel" style="margin-top:2rem"><h1>Editorial display.</h1><h2>Section heading.</h2><p>La typographie du contenu reste lisible et aérée.</p><p class="ds-meta">FIG. 02 / TECHNICAL METADATA</p></div></section>

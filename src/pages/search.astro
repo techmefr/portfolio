@@ -2,6 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import { getDiscoveryEntries } from '../lib/content/discovery-source';
+import { joinBase } from '../lib/paths';
+const href = (path: string) => joinBase(import.meta.env.BASE_URL, path);
 
 const entries = await getDiscoveryEntries();
 ---
@@ -17,7 +19,7 @@ const entries = await getDiscoveryEntries();
     <ul class="divide-y mt-6">
       {entries.map(entry => <li data-entry class="py-5" lang={entry.locale}>
         <p class="text-sm">{entry.section} · {entry.locale.toUpperCase()}</p>
-        <a href={entry.path} class="block underline"><h2 class="font-headline text-xl">{entry.title}</h2></a>
+        <a href={href(entry.path)} class="block underline"><h2 class="font-headline text-xl">{entry.title}</h2></a>
         <p class="mt-2">{entry.description}</p>
       </li>)}
     </ul>

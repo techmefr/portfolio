@@ -1,4 +1,5 @@
 ---
+import { joinBase } from '../../lib/paths';
 import Button from './Button.astro';
 import Frame from './Frame.astro';
 import Field from './Field.astro';
@@ -58,7 +59,7 @@ const choices=[{value:'dev',label:'Développement'},{value:'oss',label:'Open sou
 <Frame><h3>UI-062 · Progress</h3><Progress id="demo-progress" label="Progression fictive" value={72}/><EmptyState title="Aucun résultat" description="Exemple d’état vide."/></Frame>
 </div></section>
 <section class="ds-catalog-group" id="ui-navigation"><h3>04 / Navigation et overlays</h3><div class="ds-grid">
-<Frame><h3>UI-042 · Breadcrumb</h3><Breadcrumb label="Fil d’Ariane de démonstration" items={[{label:'Accueil',href:'/'},{label:'Design system',href:'#main'},{label:'Catalogue'}]}/><Accordion items={[{title:'HTML First',content:'Utiliser les éléments sémantiques du navigateur.'},{title:'CSS First',content:'Privilégier les styles et animations natives.'}]}/></Frame>
+<Frame><h3>UI-042 · Breadcrumb</h3><Breadcrumb label="Fil d’Ariane de démonstration" items={[{label:'Accueil',href:joinBase(import.meta.env.BASE_URL,'/')},{label:'Design system',href:'#main'},{label:'Catalogue'}]}/><Accordion items={[{title:'HTML First',content:'Utiliser les éléments sémantiques du navigateur.'},{title:'CSS First',content:'Privilégier les styles et animations natives.'}]}/></Frame>
 <Frame><h3>UI-048 · Dialog</h3><Dialog id="demo-native-dialog" title="Dialogue natif" triggerLabel="Ouvrir" closeLabel="Fermer"><p>Une interaction minimale reposant sur le navigateur.</p></Dialog><details><summary>Code</summary><CodeBlock language="astro" code={'<Dialog id="example" title="Example" triggerLabel="Open" closeLabel="Close">Content</Dialog>'}/></details></Frame>
 </div></section>
 <section class="ds-catalog-group" id="ui-data"><h3>05 / Données et code</h3><Frame><Table caption="UI-065 · Exemples synthétiques" headers={['Composant','Statut']} rows={ [['Button','Implémenté'],['Dialog','À valider']] }/><CodeBlock language="html" code={'<details><summary>More</summary>Content</details>'}/></Frame></section>

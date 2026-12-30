@@ -1,4 +1,5 @@
 /** Server-only helpers shared by feeds, sitemap, metadata and search. */
+import { joinBase } from '../paths.ts';
 export type DiscoveryEntry = {
   path: string;
   title: string;
@@ -28,12 +29,12 @@ export function xml(value: string): string {
   }).join('').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]!));
 }
 
-export function absolutePublicUrl(origin: string, path: string): string {
+export function absolutePublicUrl(origin: string, path: string, base = '/'): string {
   const url = new URL(path, origin);
   if (!path.startsWith('/') || path.startsWith('//') || url.origin !== origin || url.username || url.password ||
       url.pathname.startsWith('/preview/') || url.pathname === '/preview' || url.search || url.hash)
     throw new Error('Invalid public discovery route');
-  return url.href;
+  return origin + joinBase(base, url.pathname);
 }
 
 export function orderEntries(entries: DiscoveryEntry[]): DiscoveryEntry[] {
@@ -46,25 +47,25 @@ export function orderEntries(entries: DiscoveryEntry[]): DiscoveryEntry[] {
   return [...entries].sort((a,b) => Date.parse(b.publishedAt)-Date.parse(a.publishedAt) || a.path.localeCompare(b.path));
 }
 
-export function rss(origin: string, entries: DiscoveryEntry[], locale?: 'fr'|'en'): string {
-  const feed = absolutePublicUrl(origin, locale ? '/rss-'+locale+'.xml' : '/rss.xml');
+export function rss(origin: string, entries: DiscoveryEntry[], locale?: 'fr'|'en', base = '/'): string {
+  const feed = absolutePublicUrl(origin, locale ? '/rss-'+locale+'.xml' : '/rss.xml', base);
   const items = orderEntries(entries).filter(e => !locale || e.locale === locale).slice(0,100);
   return '<?xml version="1.0" encoding="UTF-8"?>\n'+
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'+
-    '<title>Gcompi'+(locale ? ' — '+locale.toUpperCase() : '')+'</title><link>'+xml(origin+'/')+'</link>'+
+    '<title>Gcompi'+(locale ? ' — '+locale.toUpperCase() : '')+'</title><link>'+xml(origin+joinBase(base,'/'))+'</link>'+
     '<description>Gcompi — publications techniques</description>'+
     (locale ? '<language>'+locale+'</language>' : '')+
     '<atom:link href="'+xml(feed)+'" rel="self" type="application/rss+xml"/>'+
     items.map(e => {
-      const url = xml(absolutePublicUrl(origin,e.path));
+      const url = xml(absolutePublicUrl(origin,e.path,base));
       return '<item><title>'+xml(e.title)+'</title><link>'+url+'</link><guid isPermaLink="true">'+url+
         '</guid><description>'+xml(e.description)+'</description><pubDate>'+new Date(e.publishedAt).toUTCString()+
         '</pubDate><category>'+xml(e.section)+'</category></item>';
     }).join('')+'</channel></rss>\n';
 }
 
-export function sitemap(origin: string, entries: DiscoveryEntry[], staticPaths: string[]): string {
-  const urls = new Set([...staticPaths,...orderEntries(entries).map(e => e.path)].map(path => absolutePublicUrl(origin,path)));
+export function sitemap(origin: string, entries: DiscoveryEntry[], staticPaths: string[], base = '/'): string {
+  const urls = new Set([...staticPaths,...orderEntries(entries).map(e => e.path)].map(path => absolutePublicUrl(origin,path,base)));
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+
     [...urls].map(url => '<url><loc>'+xml(url)+'</loc></url>').join('')+'</urlset>\n';
 }
