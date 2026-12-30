@@ -1,0 +1,7 @@
+---
+interface Props{items:{title:string;description:string;href:string;tags?:string[]}[];label:string}
+const {items,label}=Astro.props;
+---
+{items.length>0&&<ul class="gm-project-index" aria-label={label}>
+  {items.map((item,index)=><li><a href={item.href}><div class="gm-project-art" data-variant={index%3} aria-hidden="true"></div><div class="gm-project-copy"><h3>{item.title}<span aria-hidden="true"> ↗</span></h3><p>{item.description}</p>{item.tags?.length&&<ul class="gm-tags" aria-label="Technologies">{item.tags.map(tag=><li>{tag}</li>)}</ul>}</div></a></li>)}
+</ul>}
