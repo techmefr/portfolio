@@ -65,10 +65,13 @@ assert.deepEqual(english.map(a=>a.slug),['live-en']);
 
 // Build real static pages using the same read-only credentials. No artifact
 // includes these synthetic contents; the entire DB is removed by the CI job.
-const child=spawn('npm',['run','build'],{stdio:'inherit',env:{...process.env,
- CMS_URL:origin,CMS_READ_TOKEN:reader,CMS_REQUIRED:'true',SITE_URL:'https://cms-ci.example.test'}});
-const [code]=await once(child,'exit');
-assert.equal(code,0);
+async function build(){
+ const child=spawn('npm',['run','build'],{stdio:'inherit',env:{...process.env,
+  CMS_URL:origin,CMS_READ_TOKEN:reader,CMS_REQUIRED:'true',SITE_URL:'https://cms-ci.example.test'}});
+ const [code]=await once(child,'exit');
+ assert.equal(code,0);
+}
+await build();
 for(const [locale,slug] of [['fr','live-fr'],['en','live-en']]){
  const html=await readFile('dist/magazine/'+locale+'/'+slug+'/index.html','utf8');
  assert.ok(html.includes('CMS CI '+locale+' '+slug));
@@ -77,4 +80,14 @@ for(const [locale,slug] of [['fr','live-fr'],['en','live-en']]){
 await assert.rejects(access('dist/magazine/fr/live-draft/index.html'));
 const rss=await readFile('dist/rss.xml','utf8');
 assert.ok(rss.includes('/live-fr/')&&rss.includes('/live-en/')&&!rss.includes('/live-draft/'));
-console.log('Live CMS: published FR/EN, inaccessible drafts and least-privilege token, static build verified.');
+const manager='/content-manager/collection-types/api::article.article/';
+await request(manager+fr.data.documentId+'/actions/unpublish?locale=fr',{method:'POST',token:admin,body:{}});
+await request(manager+en.data.documentId+'?locale=en',{method:'DELETE',token:admin,expected:[200,204]});
+assert.deepEqual(await fetchPublishedArticles({url:origin,token:reader,locale:'fr'}),[]);
+assert.deepEqual(await fetchPublishedArticles({url:origin,token:reader,locale:'en'}),[]);
+await build();
+for(const [locale,slug] of [['fr','live-fr'],['en','live-en']]){
+ await assert.rejects(access('dist/magazine/'+locale+'/'+slug+'/index.html'));
+ for(const page of ['rss.xml','sitemap.xml','search/index.html'])assert.ok(!(await readFile('dist/'+page,'utf8')).includes('/'+slug+'/'));
+}
+console.log('Live CMS: published FR/EN, inaccessible drafts and least-privilege token, static build, unpublish and delete verified.');
