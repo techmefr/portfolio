@@ -60,6 +60,10 @@ Le build reçoit un environnement nu : vérifier que `node` et `npm` sont trouv�
 
 Strapi en conteneur n'atteint pas la boucle locale de l'hôte : prévoir un relais privé.
 
+## Administration
+
+Toute interface d'administration (Strapi, coffre, console Nidril) écoute en local et n'est accessible que par VPN. Seul le site statique est public. Le Compose n'expose Strapi que sur `127.0.0.1` : l'accès par VPN se règle côté serveur.
+
 ## Coffre à secrets
 
 Nidril n'a pas encore de gestion de coffre. Le plus simple est qu'un agent du coffre écrive les trois fichiers dans le dossier de secrets, avec des droits limités au compte du publieur. Le produit (OpenBao, Vault) reste à choisir.
