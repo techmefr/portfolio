@@ -49,3 +49,17 @@ CMS : utiliser Node 22 et version npm compatible indiquée sur head, installatio
 
 ## Journal — format obligatoire
 Pour chaque exécution, ajouter : date UTC, ID, branche/commit/PR, commande + code retour + résultat synthétique, artefact/CI si disponible, décisions/limitations/reprise. Le journal ne contient ni tokens, ni secrets, ni données CMS réelles. Indiquer explicitement not run lorsqu'un appareil/outil ou accès manque.
+
+## Journal des exécutions
+
+| Date UTC | ID | Branche / PR | Preuve | Résultat, limites, reprise |
+|---|---|---|---|---|
+| 2026-12-30 | A00 | — | gh pr view #18–#21 | Heads conformes au README ; worktrees isolés créés. |
+| 2026-12-30 | C01 | fix/frontend-audit, #22, 9c85203 | Node 24 : npm ci, audit high 0, 26/26, editorial-build, build, astro check 0 erreur (code 0) | Fait en local, revue et CI à confirmer. |
+| 2026-12-30 | C02 | fix/cms-strapi-5-67, #18, 6808830 | npm audit : 11 high, 0 critical ; docker build x64 réussi | **blocked**. Sans correctif : html-minifier-terser (toutes versions, 8.0.0 comprise), zod 3 via koa-body et koa-session. 5.68.0 rejeté : lockfile refusé par npm ci (date-fns). arm64 : not run. Décision requise : accepter le risque de build ou attendre Strapi. |
+| 2026-12-30 | C03–C07 | — | not run | Dépendent de C02. |
+| 2026-12-30 | D01 | #19, 0d95944 | fusion de #22 ; audit 0, 30/30, editorial-build, build, check | Fusion au lieu du rebase, pas de push forcé. |
+| 2026-12-30 | D02 | #20, 9513b9b | fusion de #22 et #19 ; audit 0, 32/32, editorial-build, build, check | #20 est désormais empilé sur #19. |
+| 2026-12-30 | Nidril front | feat/nidril-publication, #23 | 28/28, editorial-build, build BASE_PATH=/site/, check | docs/nidril-deployment.md. Staging : not run. |
+| 2026-12-30 | F01 (préparation) | export local ~/perso/gcompi-cms, sans remote | git filter-branch depuis #18 | Back privé et front public confirmés ; nom gcompi-cms à confirmer. Reste : cms-live.mjs importe src/ du front, cms.yml fait npm ci à la racine. Création distante après C07. |
+| 2026-12-30 | N01 (constat) | — | lecture de techmefr/nidril | Pas de coffre dans Nidril (feuille de route) ; le publieur ne sert que du statique. Produit de coffre à choisir. |
