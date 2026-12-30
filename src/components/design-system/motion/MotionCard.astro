@@ -1,0 +1,10 @@
+---
+import MotionGraphic from './MotionGraphic.astro';
+import type {Motif} from '../../../lib/design-system/motion-registry';
+interface Props {title:string;description:string;kind:Motif;href?:string;label?:string}
+const {title,description,kind,href,label}=Astro.props;
+---
+<article class="gm-card" data-kind={kind}>
+  <div class="gm-card-art"><MotionGraphic {kind}/><span class="gm-art-label" aria-hidden="true">{label??kind.toUpperCase()}</span></div>
+  <div class="gm-card-copy"><h4>{href?<a href={href}>{title}</a>:title}</h4><p>{description}</p><slot/></div>
+</article>

@@ -83,3 +83,7 @@
  .folder-layer>.folder{height:auto}
  .folder-layer .folder-content{overflow:visible}
 }
+
+/* Approved responsive mascot: align with the editorial wordmark. */
+.wordmark{display:inline-flex;align-items:center;gap:0;white-space:nowrap}.wordmark picture{margin-right:8px}
+@media(min-width:901px) and (max-width:1150px){.main-nav{flex-wrap:wrap;gap:8px 14px}}

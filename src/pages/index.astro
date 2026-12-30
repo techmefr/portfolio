@@ -2,6 +2,8 @@
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
+import ProjectIndex from '../components/design-system/motion/ProjectIndex.astro';
+import '../styles/design-system/motion.css';
 
 const featured = (await getCollection('projects', ({ data }) => data.featured)).sort(
 	(a, b) => a.data.order - b.data.order,
@@ -125,29 +127,7 @@ try {
 			<h2 class="mb-6 font-display text-xs font-medium tracking-widest text-[var(--color-accent)] uppercase">
 				Projets — utilisés au-delà de mon travail
 			</h2>
-			<ul class="space-y-8">
-				{
-					featured.map((project, i) => (
-						<li class="reveal octo-frame p-5" style={`animation-delay:${i * 80}ms`}>
-							<a href={project.data.repo} class="group block">
-								<h3 class="font-display text-lg font-medium group-hover:text-[var(--color-accent)]">
-									{project.data.title}
-								</h3>
-								<p class="mt-2 text-sm text-[var(--color-ink)]/70">
-									{project.data.description}
-								</p>
-								<div class="mt-3 flex flex-wrap gap-2">
-									{project.data.stack.map((tech: string) => (
-										<span class="rounded-full border border-[var(--color-line)] px-2 py-0.5 text-xs text-[var(--color-ink)]/60">
-											{tech}
-										</span>
-									))}
-								</div>
-							</a>
-						</li>
-					))
-				}
-			</ul>
+			<ProjectIndex label="Projets sélectionnés" items={featured.map(project=>({title:project.data.title,description:project.data.description,href:project.data.repo,tags:project.data.stack}))}/>
 		</section>
 
 		{

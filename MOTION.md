@@ -66,3 +66,22 @@ Build MO-001 first as a real navigable folder component: test scrolling back by 
 | MO-053 | Bracket loading sequence | CSS only while genuinely busy; accessible status and static reduced-motion fallback | 2 | P |
 
 All decorative movement stops under prefers-reduced-motion; no animation delays navigation, focus or feedback. Use existing motion tokens, no new library.
+
+## Motion Brew motion recipes (planned; 2026-12-30)
+
+Native reinterpretation of references in [COMPONENTS.md](COMPONENTS.md#motion-brew-reference-matrix-2026-12-30). Reuse MO IDs and existing tokens; the timings below are proposed targets for prototypes, not measured upstream values. All variants P.
+
+| Reference family | Existing IDs | Proposed recipe / trigger | Reduced motion, fallback and risk |
+|---|---|---|---|
+| Recap, Deploy Streak, Growth Stream | MO-006/007/028 | CSS one-shot stagger on entry (120–240ms per item, bounded total); optional WAAPI for numbers | Final values rendered upfront; freeze decoration; no repeated AT announcements |
+| Contact Card, Search Modal | MO-034 | Opacity / small translation on actual open, 120–200ms | Focus and results immediately available; no delayed Escape or focus restoration |
+| Blur Accordion | MO-033 | Native details; optional CSS intrinsic-size interpolation when supported | Immediate disclosure; do not animate blur of essential text |
+| Liquid Tabs, Sidebar Nav | MO-010/021/052 | CSS indicator transform, width only when necessary; active state immediately | Static current item; mobile collapse via disclosure; measure layout shift/reflow |
+| Fuse Button, Hold to Confirm | MO-021/022/051 | Visual progress reflects explicit state machine; actual monotonic deadline independent of animation | No time pressure without alternative; keyboard cancel; fallback dialog; never commit because animation ended |
+| Bell Toggle, Toast Stack | MO-021/034/052 | Finite rotation/opacity and stable stack; no repeated idle ringing | State and announcement immediate, no swiping requirement, pause timeout on focus |
+| Pixel Feature, Pixel Blast, Flux, Particle | MO-030/031/032 | CSS hover/focus lift, finite opt-in pointer response; shared rAF only in live experiments | Still frame, no auto movement; stop offscreen/hidden/background; cap per-frame work |
+| Liquid Card | MO-024/031 | Finite fill/clip + optional CSS wave triggered on entry/value change | Static exact level; no infinite bubbles by default |
+| Pixel Scroll, Project Index | MO-006/025/027 | CSS scroll/view timeline or opacity/mask on explicit focus/intent; feature detection | Fully visible image, normal page scroll; unlike upstream Pixel Scroll, decorative motion disabled in reduced mode |
+| Depth Carousel, Duo Flip, Ribbon Gallery | MO-005/030/031 | Native scroll snap/manual next-prev first; optional CSS perspective or isolated renderer | No autoplay by default; no hijacked wheel or drag-only, linear static list or pair |
+
+Motion should support action comprehension, not gate accessibility or business state. Prefer composited transform/opacity; sample layout/paint in browser instead of assuming blur, masks or filters are cheap. No persistent will-change across a grid. Use a single local scheduler per active effect family, teardown listeners/observers/frames on route changes or disconnect, test media query changes at runtime and Capacitor background/resume. Include trigger, state/event contract, duration/easing tokens, reduced-motion and unsupported-feature path, accessibility and compressed bytes in registry. Test keyboard/touch, focus, prefers-reduced-motion, WebView, browser visibility and slow device; record actual frame and bundle metrics against route budgets in DESIGN.md §20. No animation engine dependency, new JS, or live motion validation in this audit.

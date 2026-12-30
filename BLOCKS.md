@@ -91,3 +91,25 @@ The live Loudcloth reference has not been exhaustively audited here. Audit deskt
 | BL-074 | Community prompt / vote / resource | Native links/forms, real moderation and persistence or omit; no fake engagement | 2 | P |
 
 Home prioritizes editorial discovery, guides and resources; personal portfolio remains a secondary destination. Preserve existing folder navigation and routes. Use the industrial cover sparingly, ceramic cards for selected resources and bracket controls for meaningful actions. Do not delay CMS launch for optional effects.
+
+## Motion Brew-inspired blocks & portable templates (planned; 2026-12-30)
+
+Reference audit and license scope: [COMPONENTS.md](COMPONENTS.md#motion-brew-reference-matrix-2026-12-30); visual mechanisms in GRAPHICS.md and MOTION.md. Existing block IDs remain canonical. All new variants P; post-CMS only. Use real data or explicitly labeled showcase fixtures, no copied screenshots/photos or fake metrics.
+
+| Reference cluster | Gcompi placement and composition | Delivery boundary |
+|---|---|---|
+| Pixel Feature, Flux, Liquid, Particle | BL-030/035/036/042: open-source, tool or experiment spotlight; UI-071 + original art and metadata | Semantic cards static first; one opt-in effect per Lab demo |
+| Recap, Deploy Streak, Growth Stream | BL-019/072: weekly digest and actual repository activity | Typed data with source/date/units and missing values; static graph + exact text/table |
+| Contact Card | BL-043/044: Network/About contact | Real contact links in semantic markup; optional copy feedback |
+| Search Modal, Liquid Tabs, Sidebar, Blur Accordion | BL-002/021/037/038/039: discovery, navigation and guides | Native route/anchors/disclosure; enhance global search only with necessary JS |
+| Pixel Scroll, Pixel Blast | BL-003/004/014: editorial art direction | Static original graphics sufficient; extra effect on opt-in showcase |
+| Depth Carousel, Ribbon Gallery, Duo Flip, Project Index | BL-015/031/033/034/042: selected work and Lab | Linked project index and scroll-snap first; shader/curve only optional Lab recipe |
+| Fuse, Hold to Confirm, Bell Toggle, Toast Stack, Message Composer | BL-042/073/074: real opt-in interactions and future app templates | No new CMS/community feature implied; require real persistence/action and host permissions; no simulated success |
+
+### Reusable template composition beyond the blog
+
+A template is a versioned composition of blocks and components plus layout, slot declarations, sample content schema, responsive/theming rules and framework-specific route scaffold. A block never depends on a specific source API, product domain or router. Provide host adapter interfaces for links, data, actions and authentication; templates must not ship secrets or claim a backend. Preserve Gcompi's current page IDs BL-050–061 and public routes.
+
+Proposed future template families (not a promise to generate them now): editorial magazine/blog and documentation (Astro static-first); product landing, portfolio and resource directory; SaaS dashboard and industrial operations (Nuxt/Vue or Svelte with real metric inputs); account/settings and data-entry flows; commerce catalog and product detail (real data/actions required); mobile app shells and list/detail patterns for chosen Capacitor web frontend. Each can combine approved tokens and original component styles, not one uniform visual layout. A design-system showcase should expose variants, component/graphic/motion/blocks dependencies, theme switches, code, example data and validation status; reusable registry remains independent of Gcompi.
+
+AI generation recipe: require target framework/theme, user intent and actual data contract; resolve only compatible registry entries including required fallback; assemble from existing blocks and use canonical IDs; fill real or explicitly synthetic preview data; check responsive layout, semantics and states; output source and dependency manifest with build/a11y evidence rather than screenshots alone. Test one representative template on each supported target before marking compatibility; Capacitor is tested as a host with native safe areas, orientation, back/keyboard and pause/resume. Do not choose React for public pages, add a runtime without measurement, or attempt deployment. See DESIGN.md §22 for the system-wide proposal.

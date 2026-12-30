@@ -1,0 +1,8 @@
+---
+import MotionGraphic from './MotionGraphic.astro';
+interface Props{kind:'depth'|'duo'|'ribbon';label:string;items:{title:string;description:string}[]}
+const {kind,label,items}=Astro.props;
+---
+<div class="gm-gallery" data-gallery={kind} tabindex="0" role="region" aria-label={label}>
+  <ul>{items.map((item,i)=><li><MotionGraphic kind={i%3===0?'pixel':i%3===1?'flux':'particle'}/><h4>{item.title}</h4><p>{item.description}</p></li>)}</ul>
+</div>

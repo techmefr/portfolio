@@ -27,6 +27,11 @@ for(const page of pages){
 }
 await mkdir(join(out,'_astro'),{recursive:true});
 for(const asset of assets)await cp(join('dist','_astro',asset),join(out,'_astro',asset));
+// Copy only the approved public branding assets referenced by the preview layouts.
+await mkdir(join(out,'branding'),{recursive:true});
+for(const asset of ['favicon-16.png','favicon-18.png','favicon-32.png','octopussy-icon.png','octopussy.svg']){
+ await cp(join('dist','branding',asset),join(out,'branding',asset));
+}
 await writeFile(join(out,'index.html'),'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta http-equiv="refresh" content="0;url=./preview/"><title>Gcompi — Aperçu</title></head><body><a href="./preview/">Ouvrir Gcompi</a></body></html>');
 await writeFile(join(out,'robots.txt'),'User-agent: *\nDisallow: /\n');
 console.log('Seeded preview exported:',pages.length,'pages,',assets.size,'referenced assets');
