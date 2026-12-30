@@ -13,7 +13,7 @@ export const GET: APIRoute = async ({ params, props }) => {
   const entries = await getDiscoveryEntries();
   const isSitemap = params.document === 'sitemap';
   const content = isSitemap
-    ? sitemap(origin, entries, ['/','/blog/','/log/','/demos/','/magazine/','/learn/','/guides/','/search/'])
-    : rss(origin, entries, params.document === 'rss-fr' ? 'fr' : params.document === 'rss-en' ? 'en' : undefined);
+    ? sitemap(origin, entries, ['/','/blog/','/log/','/demos/','/magazine/','/learn/','/guides/','/search/'], import.meta.env.BASE_URL)
+    : rss(origin, entries, params.document === 'rss-fr' ? 'fr' : params.document === 'rss-en' ? 'en' : undefined, import.meta.env.BASE_URL);
   return new Response(content,{headers:{'Content-Type':isSitemap?'application/xml; charset=utf-8':'application/rss+xml; charset=utf-8'}});
 };
