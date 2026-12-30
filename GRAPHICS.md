@@ -84,3 +84,20 @@ Pure geometry.ts implements scales, gap-aware line segments, scatter, heatmap, r
 | GR-053 | Industrial cover / technical index | Static SVG/CSS cut corners, original marks and edition metadata; readable at mobile sizes | 1 | P |
 
 Reuse existing matrix core and data contracts for charts; decorative wave patterns are not quantitative data. No runtime renderer required for these primitives. Test contrast, zoom, theme and asset size.
+
+## Motion Brew graphic variants (planned; 2026-12-30)
+
+Canonical source/license audit: [COMPONENTS.md](COMPONENTS.md#motion-brew-reference-matrix-2026-12-30). Extend existing IDs, not independent engines per card. All variants P, no new renderer approved.
+
+| Reference family | Existing IDs / reusable graphic | Static/native-first path | Optional live path and gate |
+|---|---|---|---|
+| Pixel Feature Card + Pixel Blast | GR-031/032/036/044 | Seeded dither lattice, build-time SVG or raster with theme tokens | Shared Canvas 2D engine with pointer ripple, frame lifecycle and reduced-motion still |
+| Flux Card | GR-031/036/045 | Static dither/duotone radial CSS or SVG | Isolated WebGL experiment; context lost/no GPU -> static layer; no required shader |
+| Particle Card | GR-022/036/044 | Build-time sampling of original SVG silhouette to fixed glyph grid | Bounded particle count, capped DPR, optional pointer spring; sanitize SVG, disallow external refs/scripts, revoke object URLs |
+| Liquid Card + Liquid Tabs | GR-008/025/041 | SVG clip/mask with unique IDs, fixed level and semantic value/tab state | Finite CSS/WAAPI wave; optional geometry interpolation only if measured; no permanent bubbles |
+| Pixel Scroll | GR-021/023/044 | Two optimized still layers and deterministic mask | Only redraw on changed progress and visibility; no scroll interception |
+| Duo Flip + Project Index | GR-021/023/034/045 | Original responsive pictures and CSS opacity/mask | WebGL two-texture transition only in isolated showcase after context-loss and CORS tests |
+| Depth Carousel + Ribbon Gallery | GR-033/034 | Responsive media with CSS perspective/scroll snap | Benchmark DOM duplication, layer memory and blur; native list remains available |
+| Deploy Streak + Growth Stream + Recap | GR-003/007/017/018/029 | Reuse existing geometry.ts and matrix core: semantic table/text and exact SVG data | Optional focus/tap tooltip and finite reveal; no animation-dependent reading. Real units, source/date, missing vs zero |
+
+Renderer contract: deterministic typed scene input; independent static SVG/CSS output and optional browser adapter; no document/window at module import, explicit init/dispose, no global loop. Clamp input dimensions, density and DPR before allocating buffers; measure p75 frame times, dropped frames, long tasks, memory and compressed deferred JS on representative mobile/desktop (including WebViews); no forced numerical dot cap until benchmarking. Pause on intersection exit, hidden document and app background; cancel animation on teardown, release GPU resources and handle context loss. Disable nonessential live effects under reduced motion and provide user opt-out for continuous visuals. Store provenance for asset and license separately from source. Test deterministic geometry, missing data, theme tokens, unique SVG IDs for multiple instances and SSR. Keep graphics core shareable across frameworks without DOM or app/CMS dependency.
