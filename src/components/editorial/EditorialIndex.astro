@@ -2,6 +2,8 @@
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../Nav.astro';
 import { getEditorialArticles, articlePath, sections, type Section } from '../../lib/content/editorial';
+import { joinBase } from '../../lib/paths';
+const href = (path: string) => joinBase(import.meta.env.BASE_URL, path);
 interface Props { section: Section; title: string; description: string }
 const {section,title,description}=Astro.props;
 const articles=(await getEditorialArticles()).filter(a=>a.kind===sections[section]);
@@ -12,7 +14,7 @@ const articles=(await getEditorialArticles()).filter(a=>a.kind===sections[sectio
   <header class="mb-10 border-b pb-6"><h1 class="font-headline text-4xl">{title}</h1><p class="mt-3">{description}</p></header>
   {articles.length===0 ? <p>Aucune publication pour le moment.</p> : ['fr','en'].map(locale=>{
    const entries=articles.filter(a=>a.locale===locale);
-   return entries.length>0&&<section lang={locale} class="mb-10"><h2 class="font-headline text-xl">{locale==='fr'?'Français':'English'}</h2><ul class="divide-y">{entries.map(a=><li class="py-5"><a href={articlePath(a)}><h3 class="font-headline text-xl">{a.title}</h3></a><time datetime={a.publishedAt}>{a.publishedAt.slice(0,10)}</time><p>{a.description}</p></li>)}</ul></section>;
+   return entries.length>0&&<section lang={locale} class="mb-10"><h2 class="font-headline text-xl">{locale==='fr'?'Français':'English'}</h2><ul class="divide-y">{entries.map(a=><li class="py-5"><a href={href(articlePath(a))}><h3 class="font-headline text-xl">{a.title}</h3></a><time datetime={a.publishedAt}>{a.publishedAt.slice(0,10)}</time><p>{a.description}</p></li>)}</ul></section>;
   })}
  </main>
 </Layout>

@@ -1,4 +1,6 @@
 ---
+import { joinBase } from '../../lib/paths';
+const href = (path: string) => joinBase(import.meta.env.BASE_URL, path);
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
 import { getCollection, render } from 'astro:content';
@@ -24,7 +26,7 @@ const TYPE_LABEL: Record<string, string> = { projet: 'Projet', veille: 'Veille' 
 		<p class="mb-10 text-sm text-[var(--color-ink)]/60">
 			Court et fréquent — l'évolution de mes projets, et ce que je repère en
 			veille. Pour du profond et argumenté, c'est <a
-				href="/blog"
+				href={href('/blog')}
 				class="mark-underline"
 			>le blog</a>.
 		</p>
@@ -47,7 +49,7 @@ const TYPE_LABEL: Record<string, string> = { projet: 'Projet', veille: 'Veille' 
 									{entry.data.links.map((link) => (
 										<li>
 											<a
-												href={link.url}
+												href={href(link.url)}
 												class="mark-underline text-sm font-medium text-[var(--color-ink)]/85"
 											>
 												{link.url.replace(/^https?:\/\//, '')}
