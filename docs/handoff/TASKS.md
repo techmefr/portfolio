@@ -69,3 +69,4 @@ Pour chaque exécution, ajouter : date UTC, ID, branche/commit/PR, commande + co
 | 2026-12-30 | C04 | — | renderBlocks refuse les images | Contenu texte seul conservé. Médias et prévisualisation privée : à faire. |
 | 2026-12-30 | C05 | #23 | lecture de la doc du publieur Nidril | La file durable, le retry manuel et le rollback reviennent au publieur Nidril. Relais privé et test sur serveur : not run. |
 | 2026-12-30 | C06 | #18 | cms-restore-drill.sh (code 0) | Base et uploads restaurés en jetable. RPO, RTO et sauvegarde des secrets : à décider. |
+| 2026-12-30 | C07 | #22, #23, #18 fusionnées dans main (49d0436) | CI verte avant fusion ; main : audit front 0, 28/28, editorial-build, astro check 0 erreur | Fusion demandée par le propriétaire. Audit CMS : exception en cours. CI CMS integration de main à confirmer. Aucun déploiement. |
