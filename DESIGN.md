@@ -543,3 +543,41 @@ Lead with current stories, discoveries, learning and useful resources. Personal 
 
 ### Delivery gates
 Keep existing stable catalog IDs and implementation statuses. Prototype the new variants in the existing showcase, using labeled examples and real content when available. Compare desktop/mobile in both themes, keyboard/focus, touch, 320px reflow, long FR/EN labels, reduced motion and static/no-JS fallback. Measure payload and repaint costs; do not mark validated until evidence exists. CMS launch remains the priority. No public deployment implied.
+
+## 22. Portable UI library and Motion Brew reference audit (2026-12-30)
+
+The long-term goal is a source-owned library of components, graphics, motion recipes, blocks and full templates, with the discoverability and copy/install workflow of shadcn but our own visual identity. Gcompi is its first consuming project, not the library's domain dependency. The user targets Astro, Svelte, Nuxt (Vue) and Capacitor applications; Capacitor is a native shell around a web frontend, not a component renderer. The same design language should be available to future applications and AI-assisted assembly, without forcing any single framework or client runtime.
+
+### Proposed layered distribution
+
+| Layer | Responsibility | Distribution boundary |
+|---|---|---|
+| Tokens and themes | Semantic colors, typography, spacing, radii, focus, density, motion and graphic tokens | Portable CSS variables; versioned token contract; Analog Editorial, terminal/pixel and other distinct themes; no theme baked into business logic |
+| Primitives and behaviors | HTML semantics, CSS variants, pure TS calculation/state, narrowly scoped browser controllers | Copyable source; native controls first, optional headless controllers; explicit initialization/cleanup |
+| Graphics and motion | Deterministic scene core, SVG/CSS default, optional Canvas/WebGL adapters; motion tokens and recipes | No global animation runtime; opt-in measured effects |
+| Components | Accessible variants with props, slots, events and state contracts | Source-owned HTML/CSS and framework-native wrappers; optional custom elements for genuine interactive reuse |
+| Blocks | Compositions with slots and typed content inputs | Depend only on declared primitives/components; no hard-coded Gcompi data or API |
+| Templates | Complete page/app compositions, routes and theme selection | Framework-specific assembly recipes and scaffolds, with domain wiring supplied by host |
+
+Astro: render static HTML/SVG at build, hydrate only behavior requiring it. Svelte: native .svelte wrappers and explicit mount/destroy; do not make a Svelte runtime a dependency of core. Nuxt: Vue SFC wrappers with SSR-safe imports, deterministic markup and client-only initialization of DOM behaviors; never introduce client-only rendering for static elements. Capacitor: consume the Astro/Svelte/Vue/HTML frontend as appropriate for the app, test actual Android WebView and WKWebView, safe-area insets, orientation, native back behavior, soft keyboard, touch and pause/resume; native permissions/clipboard/files are a separate optional app adapter. Web Components may help a small shared interactive subset, not replace native markup. Avoid SSR global DOM access and duplicate registrations. No React in Gcompi public frontend.
+
+### AI-ready registry proposal (extends section 20)
+
+One versioned JSON Schema validates registry entries; stable existing UI/GR/MO/BL IDs remain canonical and variants do not fork logic. Each entry declares kind, intent/use/non-use, maturity, variants, tokens, source files and destination mapping by framework, explicit dependency graph and versions, props/slots/events/state schemas, example inputs, semantic markup/fallback, locale/RTL considerations, keyboard/touch/reduced-motion, estimated budget and measured evidence, assets/license/provenance, tests and compatibility matrix. Separate editorial descriptions in Strapi from executable sources and manifests in GitHub. Include component dependencies for each block and template; avoid hidden runtime packages. Do not mix template scaffolding with live secrets or deploy steps.
+
+AI assembly workflow: select target framework and theme; resolve a compatible dependency DAG from validated registry metadata; prefer V entries and the simplest fitting variant; install only declared files/dependencies pinned to a revision, never overwrite customized files without showing a diff; bind real data through host interfaces, supply labels and states (loading/empty/error/disabled/success), use existing components before inventing new ones; run build/type/lint, semantic/keyboard and viewport/theme checks and report exact evidence. If no compatible implementation exists, fall back to semantic HTML or explicitly mark a prototype; never claim an untested adapter works. Provide human-readable docs and machine-readable manifest for agent/CLI/MCP integrations later; no executable installer, MCP service, package or release authorized by this audit.
+
+### Motion Brew as inspiration, not a runtime dependency
+
+[COMPONENTS.md](COMPONENTS.md#motion-brew-reference-matrix-2026-12-30) contains the canonical audit of all 23 supplied references; [GRAPHICS.md](GRAPHICS.md), [MOTION.md](MOTION.md) and [BLOCKS.md](BLOCKS.md) map the effects and compositions to existing catalog IDs. For visual variety retain the approved Analog Editorial identity and explore pixel/dither, liquid, depth, particles and data-driven editorial patterns via distinct original layouts; avoid copying demo assets or making our site indistinguishable from the reference.
+
+Audit method: inspected 23 public component pages, linked TSX source headers/imports and selected effect internals on 2026-12-30; not a full line-by-line code/security review, live interaction replay, browser compatibility test or performance benchmark. All 23 source headers declare MIT (Md Eftakher, 2026); see [upstream LICENSE](https://github.com/easiblu/motion-brew-components/blob/main/LICENSE), [credits](https://motion-brew.com/credits), [upstream introduction](https://motion-brew.com/education/introducing-motion-brew). MIT permits modification/distribution with copyright and permission notice retained in copies/substantial portions. Dependency credits distinguish Motion (MIT), GSAP (Standard No Charge License, not MIT), Lucide (ISC), lucide-animated (MIT), fonts (OFL) and sample media (separate provenance). Before reuse, pin upstream revision and review exact code, media and transitive terms; no GSAP integration/distribution without explicit compatibility review. No upstream source or assets copied in this PR. Independent implementations with original geometry, styling and content are preferred; preserve notices if any licensed code is later reused. This audit grants no permission to reuse unrelated assets or trademarks.
+
+### Delivery gates (after CMS)
+
+1. Complete CMS/publication and current CI remediation first; preserve routes and all site/content commitments.
+2. Build small native variants on existing catalog primitives (disclosure, tabs, contact, search, project index, activity); reuse existing IDs. Capture Astro static build, dark/light and keyboard/mobile evidence.
+3. Prove a minimal registry slice with one static card, one stateful control and one block in Astro, Svelte, Nuxt and a Capacitor host. Record build/SSR/runtime compatibility, actual compressed costs and a11y before extracting an independent library repo.
+4. Expand curated blocks/templates across editorial, SaaS/dashboard, industry, forms, commerce and other user-approved themes; costly motion remains opt-in Lab experiments. No publication or new dependency is part of this documentation change.
+
+All new reference variants remain P (planned). Existing statuses, tokens, budgets (section 20), security and CMS gates take precedence. No implementation, release or validated cross-framework compatibility is implied. 
