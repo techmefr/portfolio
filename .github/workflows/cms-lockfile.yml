@@ -1,0 +1,40 @@
+name: CMS lockfile candidate
+on:
+  pull_request:
+    paths:
+      - 'apps/cms/package.json'
+      - '.github/workflows/cms-lockfile.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lockfile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/cms
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.19.0'
+      - run: npm --version
+      - run: npm install --package-lock-only --include=optional --ignore-scripts --no-audit --no-fund
+      - run: npm ci --include=optional --no-audit --no-fund
+      - run: node -e "require('rollup')"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cms-lockfile-candidate
+          path: apps/cms/package-lock.json
+          if-no-files-found: error
+          retention-days: 7
+      # Strapi searches ancestor directories for tsconfig.json. Build in an
+      # isolated copy, matching the Docker context, without Astro ancestors.
+      - name: Build isolated CMS
+        run: |
+          isolated=$(mktemp -d "$RUNNER_TEMP/gcompi-cms.XXXXXX")
+          trap 'rm -rf "$isolated"' EXIT
+          cp -a . "$isolated/"
+          cd "$isolated"
+          npm run build -- --debug
