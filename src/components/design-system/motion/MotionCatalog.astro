@@ -1,0 +1,51 @@
+---
+import MotionCard from './MotionCard.astro';
+import MotionGraphic from './MotionGraphic.astro';
+import ProjectIndex from './ProjectIndex.astro';
+import MotionGallery from './MotionGallery.astro';
+import DotCalendar from '../graphics/DotCalendar.astro';
+import DotPlot from '../graphics/DotPlot.astro';
+import {motionRegistry} from '../../../lib/design-system/motion-registry';
+import '../../../styles/design-system/motion.css';
+const examples=[{title:'Matrix',description:'Géométrie et contraste'},{title:'Surface',description:'Matière et profondeur'},{title:'Signal',description:'Information et rythme'}];
+const calendar=Array.from({length:28},(_,i)=>({date:new Date(Date.UTC(2026,0,i+1)).toISOString().slice(0,10),value:i%7===0?null:i%4}));
+const growth=[{x:1,y:2},{x:2,y:4},{x:3,y:7},{x:4,y:9},{x:5,y:12}];
+---
+<div class="gm-catalog" data-gm-host>
+  <p>23 variantes natives inspirées de la sélection Motion Brew, avec données de démonstration explicitement fictives. Les animations élaborées restent des pistes d’expérimentation.</p>
+  <nav aria-label="Index des effets"><ul class="gm-catalog-nav">{motionRegistry.map(entry=><li><a href={'#gm-'+entry.id}>{entry.title}</a></li>)}</ul></nav>
+  <div class="gm-catalog-grid">
+  {motionRegistry.map(entry=><article class="gm-example" id={'gm-'+entry.id}>
+    <header><h3>{entry.title}</h3><span class="ds-meta">{entry.catalogId} · {entry.renderer} · prototype</span></header>
+    <p>{entry.description}</p>
+    {entry.id==='pixel-feature-card'&&<MotionCard title="Matrice éditoriale" description="Motif SVG déterministe et lien accessible." kind="pixel" href="#gm-pixel-blast"/>}
+    {entry.id==='recap-card'&&<div class="gm-recap"><strong>3</strong><span>exemples fictifs</span><details><summary>Voir le détail</summary><p>Matrice, surface, signal.</p></details></div>}
+    {entry.id==='contact-card'&&<details class="gm-disclosure"><summary>Contacter l’auteur</summary><p><a href="https://github.com/techmefr">GitHub</a> · <a href="https://linkedin.com/in/gaetancompigni">LinkedIn</a></p></details>}
+    {entry.id==='liquid-card'&&<MotionCard title="Niveau de test" description="68 % · valeur fictive" kind="liquid"><progress aria-label="Niveau de test" value="68" max="100"/></MotionCard>}
+    {entry.id==='flux-card'&&<MotionCard title="Champ de signal" description="Texture variable au survol ou au focus du lien." kind="flux" href="#gm-pixel-scroll"/>}
+    {entry.id==='particle-card'&&<MotionCard title="Constellation" description="Points calculés au build." kind="particle" href="#gm-pixel-blast"/>}
+    {entry.id==='search-modal'&&<div><button type="button" class="gm-button" data-gm-open hidden>Rechercher</button><a href="#gm-reference-list">Index accessible</a><dialog data-gm-dialog aria-labelledby="gm-search-title"><h4 id="gm-search-title">Rechercher un exemple</h4><label>Mot-clé <input type="search" data-gm-query/></label><p data-gm-count role="status">23 résultat(s)</p><ul>{motionRegistry.map(r=><li data-gm-result><form method="dialog"><button value={r.id} type="submit">{r.title}</button></form></li>)}</ul><form method="dialog"><button class="gm-button" value="">Fermer</button></form></dialog><div id="gm-reference-list"><details><summary>Liste sans script</summary><ul>{motionRegistry.map(r=><li><a href={'#gm-'+r.id}>{r.title}</a></li>)}</ul></details></div></div>}
+    {entry.id==='message-composer'&&<div class="gm-composer"><label for="gm-draft">Brouillon de démonstration</label><textarea id="gm-draft" data-gm-draft maxlength="280" rows="3" placeholder="Écrire ici…"></textarea><div class="gm-row"><span data-gm-draft-count>280 caractères maximum</span><button class="gm-button" type="button" data-gm-clear hidden>Effacer</button></div><small>Aucune transmission ou sauvegarde.</small></div>}
+    {entry.id==='blur-accordion'&&<div class="gm-disclosure"><details><summary>Pourquoi le statique ?</summary><p>Le contenu reste lisible sans moteur d’animation.</p></details><details><summary>Et le mouvement ?</summary><p>Des transitions courtes, selon les préférences.</p></details></div>}
+    {entry.id==='liquid-tabs'&&<fieldset class="gm-tabs"><legend>Choisir une vue</legend><input id="gm-tab-one" type="radio" name="gm-tab" checked/><label for="gm-tab-one">Tokens</label><input id="gm-tab-two" type="radio" name="gm-tab"/><label for="gm-tab-two">Motion</label><div class="gm-tab-content"><p data-tab="one">Variables CSS et thèmes.</p><p data-tab="two">Transitions et réduction du mouvement.</p></div></fieldset>}
+    {entry.id==='sidebar-nav'&&<details class="gm-sidebar"><summary>Navigation du catalogue</summary><nav aria-label="Navigation de démonstration"><a href="#foundations">Tokens</a><a href="#components">Composants</a><a href="#graphics">Graphiques</a></nav></details>}
+    {entry.id==='fuse-button'&&<div class="gm-row"><button type="button" class="gm-button" data-gm-fuse disabled>Marquer l’exemple</button><button type="button" class="gm-button" data-gm-undo disabled>Annuler</button><p data-gm-fuse-status role="status">Action locale réversible.</p><noscript>Le catalogue reste lisible sans action dynamique.</noscript></div>}
+    {entry.id==='hold-to-confirm'&&<div class="gm-confirm"><div class="gm-row"><button type="button" class="gm-button" data-gm-hold disabled>Maintenir</button><button type="button" class="gm-button" data-gm-confirm disabled>Confirmer</button></div><progress data-gm-hold-progress max="1" value="0" aria-label="Maintien en cours"/><p data-gm-hold-status role="status">Action locale, sans suppression.</p></div>}
+    {entry.id==='bell-toggle'&&<label class="gm-bell"><input type="checkbox" role="switch"/><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5zM10 20h4"/></svg><span>Notifications (aperçu local)</span></label>}
+    {entry.id==='toast-stack'&&<div><button type="button" class="gm-button" data-gm-toast disabled>Ajouter un message</button><p class="gm-screen-reader" data-gm-announce role="status"></p><ul class="gm-toast-stack" data-gm-stack></ul></div>}
+    {entry.id==='pixel-scroll'&&<figure class="gm-scroll-art"><MotionGraphic kind="pixel" label="Matrice décorative"/><figcaption>Révélation progressive si prise en charge.</figcaption></figure>}
+    {entry.id==='pixel-blast'&&<div class="gm-blast"><a href="#gm-pixel-feature-card"><MotionGraphic kind="blast"/><span>Explorer la matrice</span></a></div>}
+    {entry.id==='depth-carousel'&&<MotionGallery kind="depth" label="Galerie profondeur" items={examples}/>}
+    {entry.id==='duo-flip'&&<MotionGallery kind="duo" label="Comparaison de deux surfaces" items={examples.slice(0,2)}/>}
+    {entry.id==='project-index'&&<ProjectIndex label="Exemples fictifs" items={examples.map((x,i)=>({...x,href:['#gm-pixel-feature-card','#gm-liquid-card','#gm-flux-card'][i]}))}/>}
+    {entry.id==='ribbon-gallery'&&<MotionGallery kind="ribbon" label="Ruban de démonstration" items={examples}/>}
+    {entry.id==='deploy-streak'&&<DotCalendar title="Activité fictive, janvier 2026" days={calendar} max={3}/>}
+    {entry.id==='growth-stream'&&<DotPlot title="Croissance fictive" data={growth} xDomain={[1,5]} yDomain={[0,12]} xLabel="Période" yLabel="Unités" kind="area"/>}
+    <details class="gm-implementation"><summary>Implémentation</summary><p>{entry.description} Fallback : {entry.fallback}. Adaptateur Astro uniquement à ce stade ; aucune dépendance d’animation.</p></details>
+  </article>)}
+  </div>
+</div>
+<script>
+import {initMotionDemos} from '../../../lib/design-system/motion-demos';
+document.querySelectorAll<HTMLElement>('[data-gm-host]').forEach(root=>initMotionDemos(root));
+</script>
