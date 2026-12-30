@@ -3,7 +3,7 @@ WORKDIR /app
 COPY package*.json ./
 # npm can omit platform-specific optional packages (npm/cli#4828).
 # Resolve the native binary from the installed Rollup version, not a floating version.
-RUN npm install --include=optional --no-audit --no-fund && \
+RUN npm ci --include=optional --no-audit --no-fund && \
     if ! node -e "require('rollup')" ; then \
       case "$(node -p 'process.arch')" in x64) arch=x64 ;; arm64) arch=arm64 ;; *) exit 1 ;; esac; \
       version="$(node -p "require('rollup/package.json').version")"; \
