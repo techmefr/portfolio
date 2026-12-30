@@ -1,0 +1,51 @@
+# Spécification — bibliothèque UI, Blocks et Templates
+À exécuter après le gate CMS. La vision est inspirée du modèle de distribution de shadcn (source copiée dans le projet consommateur, contrôlée et personnalisable), pas une copie de son interface ni du code Motion Brew. Code original et évolutif. Le nom commercial, la licence de la future bibliothèque et le dépôt dédié ne sont pas encore confirmés. Commencer en espace isolé dans le repo portfolio, puis extraire avec historique après preuve de réutilisation et décision de licence.
+
+## R1 — Architecture proposée et règles
+```
+packages/ui/
+  core/                # TS pur : types, state machines, calculs, contrats
+  tokens/              # CSS custom properties / thèmes / reset local
+  primitives/          # CSS + contrats HTML + contrôleurs DOM facultatifs
+  registry/            # JSON Schema, manifest versionné, sources, provenance
+  adapters/astro/      # composants .astro, zéro hydration par défaut
+  adapters/svelte/     # composants .svelte, événements / bind adaptés
+  adapters/vue/        # composants .vue pour Nuxt, SSR sûr
+  blocks/              # compositions en sections fonctionnelles
+  templates/           # starters et pages complètes, pas de fausses API
+  cli/                 # copie explicite et plan de migration, Node
+  fixtures/            # projets propres Astro / SvelteKit / Nuxt / Capacitor
+```
+Cette arborescence est une proposition, adapter aux modules existants ; ne pas déplacer les composants déjà utilisés sans migration additive. Aucun framework importé par core. CSS partagé, tokens sémantiques (background, surface, foreground, border, accent, focus, semantic states, spacing, radius, typography, motion). Thèmes éditorial clair/sombre et terminal/sci-fi Gcompi ; autres produits mappent leurs tokens (ex. Nidril violet/vert en accents sobres, pas un thème forcé). Densité et accents des sections paramétrables, contraste vérifié, pas de couleurs codées dans les contrôleurs. Spécifier état contrôlé/non contrôlé, événements typés, slots, attributs natifs, aria, ids uniques même instances multiples, aucun accès DOM au module import (SSR), mount/destroy idempotent. Aucun écouteur global sans cleanup, timer ou animation offscreen permanente. Web Components seulement si une nécessité démontrée (forms/Shadow DOM/SSR/styling à tester) ; Capacitor consomme un frontend et non un framework de rendu supplémentaire. Svelte et Vue comportent seulement le runtime nécessaire à leur app, aucune dépendance React.
+
+## R2 — Registry et CLI
+Une entrée versionnée doit pouvoir être lue par humain, générateur et validateur. JSON Schema strict avec id stable (référence des catalogues), slug unique, kind (primitive/component/graphic/motion/block/template), version semver, description, useWhen/avoidWhen, props (type/default/required/range), slots, events, states, accessibility (keyboard/focus/aria/touch/reduced-motion/fallback), performance budget, theme tokens, dependencies (inter-items, npm optionnel version/pin), target availability/status (planned/prototype/implemented/validated), files par target (source, destination relative, SHA-256), source provenance/licence, tests/evidence, examples, migration/changelog. Inclure source et attribution de chaque dépendance ; si licence ambiguë, inspiration seulement. Ne pas attribuer une licence de distribution avant décision utilisateur.
+Exemple indicatif :
+```json
+{"schemaVersion":1,"id":"UI-046","slug":"search-dialog","kind":"component","version":"0.1.0","status":"prototype","targets":{"astro":{"status":"prototype","files":[]},"svelte":{"status":"planned","files":[]},"nuxt":{"status":"planned","files":[]},"capacitor":{"status":"planned","files":[]}}}
+```
+Ne pas prendre ce stub pour une entrée validée : schema final exige les autres champs. CLI de type `list`, `info <id>`, `add <id> --target astro --dry-run`, `diff <id>`, `update <id> --dry-run`, `doctor` ; interface exacte à stabiliser. Installer local/offline par défaut, pas de registry public avant autorisation. Détection explicite du framework ou paramètre si ambigu, plan affiché (fichiers, dépendances, collisions), résolution topo avec cycles/versions incompatibles rejetés, hash source vérifié, destination confinée au projet (path absolu, .., lien symbolique et collisions détectés), écriture atomique, refus d'écraser les modifications sans accord, journal/rollback, aucune exécution de script arbitraire ni installation réseau silencieuse. Les exemples et templates suivent les mêmes règles. Tests de fixture CLI : chemin malveillant, symlink, fichier modifié, mismatch hash/version, cycle, dry-run no-write, répétition idempotente et restauration ; installation d'un block avec ses dépendances et theme. Pas de publication npm.
+
+## R3 — Socle et catalogue
+Recenser chaque ID de COMPONENTS, GRAPHICS, BLOCKS, MOTION ; ne pas dupliquer les primitives disponibles. Matrix couverture cible x validation. Faire évoluer les statuts selon preuves ; legacy conservé via adaptateur puis migration.
+- Priorité : buttons/links, input/select/checkbox/radio/switch, form states et feedback, dialog/disclosure/tabs/nav, toast, cards, table/filter/sort/pagination, layouts responsive, images/media et data-viz accessible. Puis Motion Lab (23 patterns, critères séparés).
+- Composant = UI, core/controller = logique locale déterministe, utils = pures, service = API, store = état partagé du produit ; jamais appels CMS au cœur UI. Les composants de démonstration peuvent prendre une fixture explicite ; les composants de production doivent recevoir des props/données.
+- Docs live : route de catalogue (conserver /design-system), aperçu tous états (long texte FR/EN, disabled/error/loading/empty/success, dark/light, mobile), code original par cible, prop table auto générée, Do/Don't, prérequis, test interactif, copier la source par commande documentée. Ne pas livrer de fixture fictive comme données réelles.
+
+## R4 — Blocks
+Créer blocs paramétrables en composant des primitives ; pas de doublon d'API ni de logique métier. Définir entrées, slots, données/no-data et comportement responsive. Chaque bloc doit être utilisable dans chaque cible validée via registry.
+- Éditorial/portfolio : hero éditorial et technique, bento, article teaser/list, sommaire article, guide et code, index projets, grille open source, activité réelle et galerie, recherche, footer et navigation.
+- SaaS : dashboard KPI avec valeurs réelles, filtre/table/pagination, détail d'objet, paramètres/ACL, onboarding, notifications, empty/loading/error, navigation.
+- Commerce : catalogue et filtre, produit, panier, confirmation (pas de paiement simulé comme réel). Forum : fils, discussion, composer, profil. Landing : hero, features, preuve réelle, FAQ, contact et CTA.
+- Ajouter variantes de style via tokens (éditeur clair/sombre, terminal, science-fiction, minimal, bento) ; références visuelles ne fournissent pas d'autorisation de reproduire des assets/layouts distinctifs. Priorité marketing/landing et dashboard ; blocks mobiles tactiles avant effets ornementaux.
+- DoD : rendu des fixtures données/empty, aucune boucle JS inutile, liens fonctionnels, responsive et keyboard, schema/registry et docs, test d'installation dans projet vide.
+
+## R5 — Templates
+Assembler des pages complètes à partir des blocks validés : publication/portfolio Gcompi, landing, dashboard SaaS, forum, e-commerce, mobile-first app. Au minimum une fixture complète par famille avec routes, navigation, vrais états, données locales ou adaptateur clairement mocké ; aucune saisie de credentials réelle, promesse commerciale ou service backend fictif. Prévoir thème interchangeable et manifeste des composants/token overrides. Générateur limité au scaffold compatible, non écrasant. Valider chaque template au moins sur Astro et un framework interactif, puis les 4 cibles en fonction de la matrice ; toute cible non testée reste planned/prototype.
+
+## R6 — Compatibilité, accessibilité et performance
+- Astro build/check et HTML sans JS pour contenu/CTA/navigation ; SvelteKit SSR/prerender et hydratation sans mismatch ; Nuxt SSR/generate et client; Capacitor Android et iOS, au moins build/sync et smoke test WebView réelle sur chaque plateforme disponible ; les plateformes non testables signalées, pas de validation fictive. Tester navigateur Chromium/Firefox/WebKit, touch, 320/390/768/1280 px, 200% zoom, FR/EN, plusieurs instances, mount/unmount, navigation client et SSR sans window. Préférer controls natifs ; focus visible/restauré, ordre logique et clavier, contrastes WCAG 2.2 AA visés, reduced-motion sans disparition de contenu. Axe + test manuel lecteur d'écran/keyboard/touch ; aucune certification revendiquée.
+- Budgets provisoires : aucun JS ajouté aux blocs purement statiques, module interactif initial <=8 KiB gzip cible par interaction, pas de dépendance animation obligatoire, <=50 ms long-task à éviter, pas de layout shift imputable au composant ; mesurer sur page de référence mobile (LCP <=2,5 s, INP <=200 ms, CLS <=0,1 quand mesure terrain disponible ; lab ≠ terrain), documenter environnement et variance. Comparer à DESIGN.md et utiliser la contrainte la plus stricte. Profilage réellement réalisé, SVG groupés et budget DOM, arrêt des effets hors écran, CSS transforms/opacity préférés. Lighthouse CI, tests E2E et a11y automatisés en CI ; pas de rapport fabriqué.
+
+## R7 — Agents IA
+Créer AGENTS.md dans futur registry + un guide consommateur avec ordre : identifier stack et design tokens > choisir block/template compatible via manifest > composer primitives validées > compléter domaine local > test. Fournir catalogue compact généré (JSON et markdown) pour lookup par usage, états et dépendances, exemples réels, interdictions : ne pas inventer ID, API, statut, données ou composant si équivalent validé ; respecter les tokens ; ne pas copier un design protégé ; ne pas transformer une suggestion de registry en action réseau ou écrasement. Format de plan IA (target, component IDs, props, states, accessibility, interactions, data adapter, tests) vérifié par schema. Test génération de 3 applications de référence (publication, dashboard, mobile), vérifier manifest/compatibilité et composer via CLI. Un agent doit pouvoir produire une page cohérente sans connaître Gcompi ni dépendre de son CMS.
