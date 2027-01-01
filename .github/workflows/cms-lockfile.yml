@@ -38,3 +38,6 @@ jobs:
           cp -a . "$isolated/"
           cd "$isolated"
           npm run build -- --debug
+
+      - name: Audit candidate dependencies
+        run: npm audit --audit-level=high
